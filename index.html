@@ -150,10 +150,6 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
   .row{padding:14px 0}
   .metrics{gap:10px}
 }
-  .cardtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.chip{font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
-.chip.ok{color:#8fe06a}
-.chip.no{color:#f0b23c}}
   .modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(4,6,4,.94);backdrop-filter:blur(6px);overflow-y:auto}
 .modal.open{display:block}
 body.modal-open{overflow:hidden}
@@ -204,7 +200,7 @@ body.modal-open{overflow:hidden}
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#top"><svg viewBox="0 0 160 160"><img src="logo.png" alt="Master CHL Oficial" width="34" height="34"><span id="brandTxt">Master CHL Oficial</span>
+    <a class="brand" href="#top"><img src="logo.png" alt="Master CHL Oficial" width="34" height="34"><span id="brandTxt">Master CHL Oficial</span></a>
     <nav>
       <a href="#servicios">Cuentas</a>
       <a href="#descuentos">Descuentos</a>
@@ -413,7 +409,7 @@ body.modal-open{overflow:hidden}
   queja();
   window.CHL_WA = CFG.wa;
 })();
-<script>
+</script>
       <div class="modal" id="modalDidi" role="dialog" aria-modal="true" aria-labelledby="tituloDidi">
   <div class="modal-in">
     <div class="modal-head">
@@ -448,6 +444,6 @@ body.modal-open{overflow:hidden}
   const num = window.CHL_WA || '56955555555';
   document.getElementById('waDidi').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta DiDi. Mando las fotos de la lista de requisitos.');
 })();
-<script>
+</script>
 </body>
 </html>
