@@ -154,6 +154,19 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
 .chip{font-size:11px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
 .chip.ok{color:#8fe06a}
 .chip.no{color:#f0b23c}}
+  .modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(4,6,4,.94);backdrop-filter:blur(6px);overflow-y:auto}
+.modal.open{display:block}
+body.modal-open{overflow:hidden}
+.modal-in{max-width:640px;margin:0 auto;background:var(--bg);min-height:100%;padding:0 18px calc(20px + env(safe-area-inset-bottom));border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--bg);padding:16px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px;z-index:2}
+.modal-head h2{font-size:20px}
+.close{width:44px;height:44px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line-hi);background:var(--panel);color:var(--fg);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.req{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.req h3{display:flex;align-items:center;gap:10px;font-size:16px}
+.num{width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:13px;font-weight:700}
+.req p{font-size:14px;color:var(--muted)}
+.req img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--panel-2)}
+.modal-cta{position:sticky;bottom:0;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 45%)}
 </style>
 </head>
 <body>
@@ -398,6 +411,41 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
   }
   [nombre, pedido, detalle].forEach(el => el.addEventListener('input', queja));
   queja();
+  window.CHL_WA = CFG.wa;
+})();
+<script>
+      <div class="modal" id="modalDidi" role="dialog" aria-modal="true" aria-labelledby="tituloDidi">
+  <div class="modal-in">
+    <div class="modal-head">
+      <h2 id="tituloDidi">Requisitos para cuenta DiDi</h2>
+      <button class="close" id="cerrarDidi" aria-label="Cerrar">×</button>
+    </div>
+    <p class="muted" style="margin-bottom:18px">Manda todo junto y en el orden de la lista. Cada foto nítida, sin recortes ni dedos encima.</p>
+    <div class="req"><h3><span class="num">1</span>Foto de frente</h3><p>Selfie de frente, cara despejada, sin lentes, gorra ni filtros.</p><img src="req-1.png" alt="Ejemplo de foto de frente"></div>
+    <div class="req"><h3><span class="num">2</span>Misma persona, otra ropa</h3><p>Dos o tres fotos con poleras de distinto color, mismo encuadre.</p><img src="req-2.png" alt="Ejemplo de foto con otra ropa"></div>
+    <div class="req"><h3><span class="num">3</span>Foto del auto</h3><p>De frente y de lado, con la patente visible, a luz de día.</p><img src="req-3.png" alt="Ejemplo de foto del auto"></div>
+    <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Documento completo y plano, sin tapar nada.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
+    <div class="req"><h3><span class="num">5</span>Carnet chileno</h3><p>Frente y dorso sobre una superficie plana. Si no tienes, avísame y vemos alternativa.</p><img src="req-5.png" alt="Ejemplo de carnet chileno"></div>
+    <div class="modal-cta"><a class="btn" id="waDidi" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
+  </div>
+<script>
+(function(){
+  const old = document.querySelector('[data-serv="Cuenta de conductor DiDi"]');
+  if(!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
+
+  const m = document.getElementById('modalDidi');
+  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
+  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
+
+  btn.addEventListener('click', abrir);
+  document.getElementById('cerrarDidi').addEventListener('click', cerrar);
+  m.addEventListener('click', e => { if (e.target === m) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  const num = window.CHL_WA || '56955555555';
+  document.getElementById('waDidi').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta DiDi. Mando las fotos de la lista de requisitos.');
 })();
 </script>
 </body>
