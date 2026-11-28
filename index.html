@@ -146,6 +146,10 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
   .row{padding:14px 0}
   .metrics{gap:10px}
 }
+  .cardtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.chip{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid;white-space:nowrap}
+.chip.ok{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
+.chip.no{color:#f0b23c;border-color:#5a441c;background:#221a0b}
 </style>
 </head>
 <body>
@@ -226,12 +230,12 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
 <section id="servicios"><div class="wrap">
   <div class="head"><h2>Cuentas por aplicación</h2><p class="muted" style="margin-top:8px">Precios base. Cada caso se confirma antes de empezar, según ciudad y documentos.</p></div>
   <div class="grid">
-    <div class="card"><div class="app">UBER</div><h3>Cuenta de conductor Uber</h3><p>Cuenta activa y lista para recibir viajes, con perfil y documentos cargados.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor Uber">Consultar</button></div>
-    <div class="card"><div class="app">DIDI</div><h3>Cuenta de conductor DiDi</h3><p>Activación completa para empezar a trabajar el mismo día de la entrega.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor DiDi">Consultar</button></div>
-    <div class="card"><div class="app">CABIFY</div><h3>Cuenta de conductor Cabify</h3><p>Alta verificada para operar en las ciudades donde la app está habilitada.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor Cabify">Consultar</button></div>
-    <div class="card"><div class="app">INDRIVE</div><h3>Cuenta de conductor InDrive</h3><p>Perfil creado y aprobado, con negociación de tarifa ya habilitada.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor InDrive">Consultar</button></div>
-    <div class="card"><div class="app">ARRIENDO</div><h3>Arriendo de cuenta</h3><p>Por días o semanas, con condiciones por escrito y entrega en minutos.</p><div class="price">a convenir</div><button class="btn sm" data-serv="Arriendo de cuenta de conductor">Consultar</button></div>
-    <div class="card"><div class="app">RECUPERACIÓN</div><h3>Cuenta caída o bloqueada</h3><p>Reviso el caso, apelo o reemplazo según lo que la plataforma permita.</p><div class="price">a convenir</div><button class="btn sm" data-serv="Recuperación de cuenta caída">Consultar</button></div>
+    <div class="cardtop"><span class="app">UBER</span><span class="chip no">Sin cupos</span></div>
+   <div class="cardtop"><span class="app">DIDI</span><span class="chip ok">Cupos disponibles</span></div>
+    <div class="cardtop"><span class="app">CABIFY</span><span class="chip no">Sin cupos</span></div>
+    <div class="cardtop"><span class="app">INDRIVE</span><span class="chip ok">Cupos disponibles</span></div>
+    <div class="cardtop"><span class="app">ARRIENDO</span><span class="chip ok">Cupos disponibles</span></div>
+    <div class="cardtop"><span class="app">RECUPERACIÓN</span><span class="chip ok">Cupos disponibles</span></div>
   </div>
 </div></section>
 
