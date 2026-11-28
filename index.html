@@ -33,7 +33,7 @@ img,svg{max-width:100%}
 header.bar{position:sticky;top:0;z-index:40;background:rgba(10,12,10,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 .bar-in{max-width:var(--max);margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;min-height:44px}
-.brand svg{width:34px;height:34px;flex:0 0 auto}
+.brand svg,.brand img{width:34px;height:34px;flex:0 0 auto;object-fit:contain}
 nav{display:none;gap:18px;flex-wrap:wrap}
 nav a{font-size:14px;color:var(--muted);text-decoration:none;padding:10px 0}
 nav a:hover{color:var(--brand)}
@@ -68,7 +68,7 @@ section .head{max-width:560px}
 .price small{font-size:13px;font-weight:400;color:var(--muted)}
 
 .about{display:flex;flex-direction:column;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-top:20px}
-.about svg{width:58px;height:58px;flex:0 0 auto}
+.about svg,.about img{width:58px;height:58px;flex:0 0 auto;object-fit:contain;border-radius:12px}
 
 .calc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:20px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);min-height:52px}
@@ -115,7 +115,7 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
   body{padding-bottom:0}
   nav{display:flex}
   .hero{padding:44px 0 40px}
-  .emblem{width:170px;height:170px}
+  .emblem{width:170px;height:170px;object-fit:contain}
   .btns{display:flex;justify-content:center}
   .btn{width:auto}
   .grid{grid-template-columns:1fr 1fr;gap:14px}
@@ -170,7 +170,7 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
 
 <header class="bar">
   <div class="bar-in">
-    <a class="brand" href="#top"><svg viewBox="0 0 160 160"><use href="#emb"/></svg><span id="brandTxt">Master CHL Oficial</span></a>
+    <a class="brand" href="#top"><svg viewBox="0 0 160 160"><img src="logo.png" alt="Master CHL Oficial" width="34" height="34"><span id="brandTxt">Master CHL Oficial</span>
     <nav>
       <a href="#servicios">Cuentas</a>
       <a href="#descuentos">Descuentos</a>
@@ -183,7 +183,7 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
 <main id="top">
 <section class="hero">
   <div class="wrap">
-    <svg class="emblem" viewBox="0 0 160 160"><use href="#emb"/></svg>
+    <img class="emblem" src="logo.png" alt="Master CHL Oficial">
     <span class="tag"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#d52b1e"/><rect width="10" height="10" fill="#0039a6"/><path d="M5 2.2 l1.1 3.3 h3.5l-2.8 2 1.1 3.4L5 8.9 2.1 10.9l1.1-3.4-2.8-2h3.5z" fill="#fff"/></svg>Servicio para Chile · atención directa</span>
     <h1>Cuentas de conductor activas para Uber, DiDi, Cabify e InDrive</h1>
     <p class="lead">Creación, arriendo y recuperación de cuentas de conductor, con documentos listos y trato directo. Elige, revisa las guías y aplica tu descuento antes de escribir.</p>
@@ -202,7 +202,7 @@ footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
 <section id="quien"><div class="wrap">
   <h2>Quién te atiende</h2>
   <div class="about">
-    <svg viewBox="0 0 160 160"><use href="#emb"/></svg>
+    <img src="logo.png" alt="" width="58" height="58">
     <div>
       <h3>Master CHL Oficial</h3>
       <p class="muted small" style="margin-top:6px">Cuentas de conductor para quien no puede activarlas por su cuenta. Trabajo con volumen, entrego con documentos listos y respondo por cada cuenta: si falla por mi parte, se reemplaza.</p>
