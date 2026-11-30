@@ -512,9 +512,12 @@ body.modal-open{overflow:hidden}
   const btn = old.cloneNode(true);
   old.replaceWith(btn);
 
-  const m = document.getElementById('modalUber');
-  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
-  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
+  const abrir = () => {
+    document.getElementById('fullApp').textContent = 'Uber';
+    document.getElementById('waUber').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para cuenta Uber.');
+    m.classList.add('open');
+    document.body.classList.add('modal-open');
+  };
 
   btn.addEventListener('click', abrir);
   document.getElementById('cerrarUber').addEventListener('click', cerrar);
