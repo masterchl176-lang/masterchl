@@ -169,6 +169,13 @@ body.modal-open{overflow:hidden}
 .info div:last-child{border-bottom:0;padding-bottom:0}
 .info span{color:var(--muted)}
 .info b{font-weight:600;text-align:right}
+  .modal-alert .modal-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(30px + env(safe-area-inset-bottom));border:none;max-width:560px}
+.alert-mark{width:74px;height:74px;border-radius:50%;border:2px solid #5a441c;background:#221a0b;color:#f0b23c;display:grid;place-items:center;font-size:38px;font-weight:700;margin-bottom:18px}
+.alert-big{font-size:clamp(40px,13vw,64px);line-height:.98;letter-spacing:-1.5px;font-weight:700;color:#f0b23c;margin:0 0 10px}
+.alert-sub{font-size:clamp(18px,4.6vw,22px);font-weight:600;margin-bottom:14px}
+.alert-txt{font-size:15px;color:var(--muted);max-width:400px;margin-bottom:24px}
+.modal-alert .btns{width:100%;max-width:400px}
+.modal-alert .close{position:absolute;top:16px;right:16px}
 </style>
 </head>
 <body>
@@ -471,6 +478,44 @@ body.modal-open{overflow:hidden}
 
   const num = window.CHL_WA || '56955555555';
   document.getElementById('waDidi').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta DiDi. Mando las fotos de la lista de requisitos.');
+})();
+</script>
+  <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
+  <div class="modal-in">
+    <button class="close" id="cerrarUber" aria-label="Cerrar">×</button>
+    <div class="alert-mark">!</div>
+    <div class="alert-big" id="tituloUber">SIN CUPOS</div>
+    <div class="alert-sub">Opción no disponible</div>
+    <p class="alert-txt">Esta sección está llena y por ahora no podemos crear más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.</p>
+    <div class="btns">
+      <a class="btn" id="waUber" target="_blank" rel="noopener">Avisarme cuando haya cupo</a>
+      <button class="btn ghost" id="verOtras">Ver otras cuentas</button>
+    </div>
+  </div>
+</div>
+  <script>
+(function(){
+  const card = [...document.querySelectorAll('.card')].find(c => {
+    const a = c.querySelector('.app');
+    return a && a.textContent.trim().toUpperCase() === 'UBER';
+  });
+  const old = card && card.querySelector('button');
+  if(!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
+
+  const m = document.getElementById('modalUber');
+  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
+  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
+
+  btn.addEventListener('click', abrir);
+  document.getElementById('cerrarUber').addEventListener('click', cerrar);
+  document.getElementById('verOtras').addEventListener('click', () => { cerrar(); document.getElementById('servicios').scrollIntoView(); });
+  m.addEventListener('click', e => { if (e.target === m) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  const num = window.CHL_WA || '56955555555';
+  document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero que me avises cuando haya cupo para cuenta Uber.');
 })();
 </script>
 </body>
