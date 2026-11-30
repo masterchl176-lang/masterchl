@@ -462,16 +462,24 @@ body.modal-open{overflow:hidden}
 </div>
 <script>
 (function(){
+  const HAY_CUPOS = true;
   const old = document.querySelector('[data-serv="Cuenta de conductor DiDi"]');
   if(!old) return;
   const btn = old.cloneNode(true);
   old.replaceWith(btn);
 
   const m = document.getElementById('modalDidi');
-  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
+  const abrir = () => { document.getElementById('fullApp').textContent = 'Uber'; m.classList.add('open'); document.body.classList.add('modal-open'); };
   const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
 
-  btn.addEventListener('click', abrir);
+  btn.addEventListener('click', () => {
+    if (HAY_CUPOS) { abrir(); return; }
+    const f = document.getElementById('modalUber');
+    document.getElementById('fullApp').textContent = 'DiDi';
+    document.getElementById('waUber').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para cuenta DiDi.');
+    f.classList.add('open');
+    document.body.classList.add('modal-open');
+  });
   document.getElementById('cerrarDidi').addEventListener('click', cerrar);
   m.addEventListener('click', e => { if (e.target === m) cerrar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
@@ -485,7 +493,7 @@ body.modal-open{overflow:hidden}
     <button class="close" id="cerrarUber" aria-label="Cerrar">×</button>
     <div class="alert-mark">!</div>
     <div class="alert-big" id="tituloUber">SIN CUPOS</div>
-    <div class="alert-sub">Opción no disponible</div>
+    <div class="alert-sub">Opción no disponible · <span id="fullApp">Uber</span></div>
     <p class="alert-txt">Esta sección está llena y por ahora no podemos crear más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.</p>
     <div class="btns">
       <a class="btn" id="waUber" target="_blank" rel="noopener">Avisarme cuando haya cupo</a>
