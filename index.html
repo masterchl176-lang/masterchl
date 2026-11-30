@@ -523,7 +523,39 @@ body.modal-open{overflow:hidden}
     <div class="modal-cta"><a class="btn" id="waUberReq" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
   </div>
 </div>
+<div class="modal" id="modalCabifyReq" role="dialog" aria-modal="true" aria-labelledby="tituloCabifyReq">
+  <div class="modal-in">
+    <div class="modal-head">
+      <h2 id="tituloCabifyReq">Requisitos para cuenta Cabify</h2>
+      <button class="close" id="cerrarCabifyReq" aria-label="Cerrar">×</button>
+    </div>
+    <p class="muted" style="margin-bottom:18px">Manda todo junto y en el orden de la lista. Cada foto nítida, sin recortes ni dedos encima. Si algo no lo tienes, pregunta antes de enviar.</p>
 
+    <div class="req"><h3><span class="num">1</span>Foto de frente</h3><p>Selfie de frente, cara despejada, sin lentes, gorra ni filtros.</p><img src="req-1.png" alt="Ejemplo de foto de frente"></div>
+    <div class="req"><h3><span class="num">2</span>Misma persona, otra ropa</h3><p>Dos o tres fotos con poleras de distinto color, mismo encuadre.</p><img src="req-2.png" alt="Ejemplo de foto con otra ropa"></div>
+    <div class="req"><h3><span class="num">3</span>Foto del auto</h3><p>De frente y de lado, con la patente visible, a luz de día.</p><img src="req-3.png" alt="Ejemplo de foto del auto"></div>
+    <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Documento completo y plano, sin tapar nada.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
+    <div class="req"><h3><span class="num">5</span>Carnet de identidad</h3><p>Frente y dorso sobre una superficie plana.</p><img src="req-5.png" alt="Ejemplo de carnet"></div>
+
+    <h3 style="margin:22px 0 4px">Dudas frecuentes</h3>
+    <details><summary>Cuánto demora la creación</summary><div class="body">Entre 1 y 2 semanas hábiles. Cabify revisa antecedentes, así que el plazo puede estirarse según tu comuna.</div></details>
+    <details><summary>La cuenta queda con mis datos</summary><div class="body">Sí. Se crea con tu nombre, tus fotos y tu auto. Tu correo y teléfono se cambian cuando canceles el total de la cuenta ya activa.</div></details>
+    <details><summary>Cómo se paga</summary><div class="body">Transferencia o caja vecina. El precio se acuerda por WhatsApp antes de empezar y no se cobra nada antes de la entrega.</div></details>
+    <details><summary>Cuánto dura la cuenta</summary><div class="body">Queda activa sin vencimiento.</div></details>
+    <details><summary>En qué ciudades opera</summary><div class="body">Solo donde la app está habilitada. Si estás fuera de esas zonas, escríbeme antes de pagar y te lo confirmo.</div></details>
+    <details><summary>El permiso tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de mandar las fotos.</div></details>
+
+    <h3 style="margin:22px 0 4px">SOLO SI VAS A ARRENDAR ENVÍAS ESTAS FOTOS</h3>
+    <div class="req"><h3><span class="num">1</span>Foto de ti</h3><p>Tu cara despejada, a luz de día y sin filtros.</p><img src="req-1.png" alt="Ejemplo de foto tuya"></div>
+    <div class="req"><h3><span class="num">2</span>Foto junto al auto</h3><p>De pie al lado del vehículo, con la patente a la vista.</p><img src="req-6.png" alt="Ejemplo de persona junto al auto"></div>
+    <div class="req"><h3><span class="num">3</span>Foto del auto</h3><p>De frente, con la patente legible.</p><img src="req-3.png" alt="Ejemplo de foto del auto"></div>
+    <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Vigente, entero y plano, sin dedos encima.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
+
+    <details style="margin-bottom:14px"><summary>Por qué estas fotos si solo se cambia el auto</summary><div class="body">Porque si con la cuenta cometen un delito o un fraude, yo sé qué persona la estaba usando.</div></details>
+
+    <div class="modal-cta"><a class="btn" id="waCabifyReq" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
+  </div>
+</div>
   <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
   <div class="modal-in">
     <button class="close" id="cerrarUber" aria-label="Cerrar">×</button>
@@ -579,6 +611,47 @@ body.modal-open{overflow:hidden}
   const num = window.CHL_WA || '56955555555';
   document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para cuenta Uber.');
   document.getElementById('waUberReq').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta Uber. Mando las fotos de la lista de requisitos.');
+})();
+</script>
+  <script>
+(function(){
+  const HAY_CUPOS = true;
+
+  const card = [...document.querySelectorAll('.card')].find(c => {
+    const a = c.querySelector('.app');
+    return a && a.textContent.trim().toUpperCase() === 'CABIFY';
+  });
+  const old = card && card.querySelector('button');
+  if(!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
+
+  const mReq = document.getElementById('modalCabifyReq');
+  const mFull = document.getElementById('modalUber');
+  const cerrar = () => {
+    mReq.classList.remove('open');
+    mFull.classList.remove('open');
+    document.body.classList.remove('modal-open');
+  };
+
+  const abrir = () => {
+    if (HAY_CUPOS) {
+      mReq.classList.add('open');
+    } else {
+      document.getElementById('fullApp').textContent = 'Cabify';
+      document.getElementById('waUber').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para cuenta Cabify.');
+      mFull.classList.add('open');
+    }
+    document.body.classList.add('modal-open');
+  };
+
+  btn.addEventListener('click', abrir);
+  document.getElementById('cerrarCabifyReq').addEventListener('click', cerrar);
+  mFull.addEventListener('click', e => { if (e.target === mFull) cerrar(); });
+  mReq.addEventListener('click', e => { if (e.target === mReq) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  document.getElementById('waCabifyReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta Cabify. Mando las fotos de la lista de requisitos.');
 })();
 </script>
 </body>
