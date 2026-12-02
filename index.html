@@ -666,6 +666,8 @@ body.modal-open{overflow:hidden}
       <label class="terms"><input type="checkbox" id="acepto"> Acepto los términos del arriendo</label>
       <p class="termserr" id="termsErr">Primero acepta los términos para continuar.</p>
     </div>
+  </div>
+</div>
   <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
   <div class="modal-in">
     <button class="close" id="cerrarUber" aria-label="Cerrar">×</button>
@@ -867,11 +869,6 @@ body.modal-open{overflow:hidden}
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
   const num = window.CHL_WA || '56955555555';
- const acepto = document.getElementById('acepto');
-  const termsErr = document.getElementById('termsErr');
-
-  acepto.addEventListener('change', () => { if (acepto.checked) termsErr.classList.remove('show'); });
-
  const acepto = document.getElementById('acepto');
   const termsErr = document.getElementById('termsErr');
 
