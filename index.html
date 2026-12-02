@@ -209,6 +209,7 @@ body.modal-open{overflow:hidden}
 .credlist{margin:0;padding-left:18px;display:grid;gap:8px}
 .credlist li{font-size:14px;color:var(--muted);line-height:1.5}
 .credlist li::marker{color:var(--brand);font-weight:600}
+  .credapp{display:inline-block;font-size:12px;font-weight:600;color:var(--brand);border:1px solid var(--line-hi);border-radius:99px;padding:4px 11px;margin-bottom:14px}
 </style>
 </head>
 <body>
@@ -680,8 +681,10 @@ body.modal-open{overflow:hidden}
   <div class="modal-in">
     <div class="modal-head">
       <h2 id="tituloCred">Ingresa tu usuario y contraseña</h2>
-      <button class="close" id="cerrarCred" aria-label="Cerrar">×</button>
+      <<button class="close" id="cerrarCred" aria-label="Cerrar">×</button>
     </div>
+
+    <div class="credapp" id="credApp">DiDi</div>
 
     <div class="credform">
       <label for="credUser">Usuario</label>
