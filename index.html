@@ -201,6 +201,14 @@ body.modal-open{overflow:hidden}
 .alert-txt{font-size:15px;color:var(--muted);max-width:400px;margin-bottom:24px}
 .modal-alert .btns{width:100%;max-width:400px}
 .modal-alert .close{position:absolute;top:16px;right:16px}
+  .credform{display:grid;gap:6px;margin-bottom:20px}
+.credform label{font-size:12px;color:var(--muted);margin-top:8px}
+.credform input{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:16px;color:var(--fg);font-family:inherit}
+.credform input:focus{outline:none;border-color:var(--brand)}
+.credsub{font-size:12px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.credlist{margin:0;padding-left:18px;display:grid;gap:8px}
+.credlist li{font-size:14px;color:var(--muted);line-height:1.5}
+.credlist li::marker{color:var(--brand);font-weight:600}
 </style>
 </head>
 <body>
@@ -668,17 +676,25 @@ body.modal-open{overflow:hidden}
     </div>
   </div>
 </div>
-  <div class="modal" id="modalCred" role="dialog" aria-modal="true" aria-labelledby="tituloCred">
+<div class="modal" id="modalCred" role="dialog" aria-modal="true" aria-labelledby="tituloCred">
   <div class="modal-in">
     <div class="modal-head">
       <h2 id="tituloCred">Ingresa tu usuario y contraseña</h2>
       <button class="close" id="cerrarCred" aria-label="Cerrar">×</button>
     </div>
-    <p class="muted" style="margin-bottom:18px">Para arrendar tu cuenta de <b id="credApp">DiDi</b> necesitamos entrar a ella una vez. Manda los tres pasos juntos por WhatsApp.</p>
 
-    <div class="req"><h3><span class="num">1</span>Usuario y contraseña</h3><p>Si no tienes con qué entrar al panel de arrendatarios, pídeselos al Master antes de seguir.</p></div>
-    <div class="req"><h3><span class="num">2</span>Capturas de la cuenta</h3><p>Perfil y panel, donde se vea que la cuenta es tuya.</p></div>
-    <div class="req"><h3><span class="num">3</span>Foto tuya</h3><p>De frente y con buena luz, para comparar con la foto del perfil.</p></div>
+    <div class="credform">
+      <label for="credUser">Usuario</label>
+      <input id="credUser" type="text" placeholder="Tu usuario de la cuenta" autocomplete="off">
+      <label for="credPass">Contraseña</label>
+      <input id="credPass" type="password" placeholder="Tu contraseña">
+    </div>
+
+    <h3 class="credsub">Antes de enviar</h3>
+    <ol class="credlist">
+      <li>Si no tienes usuario y contraseña para entrar al panel de arrendatarios, pídeselos al Master.</li>
+      <li>Envía captura de que la cuenta está activa y una foto tuya.</li>
+    </ol>
 
     <div class="modal-cta"><a class="btn" id="waCred" target="_blank" rel="noopener">Pedir usuario y contraseña por WhatsApp</a></div>
   </div>
@@ -891,13 +907,26 @@ body.modal-open{overflow:hidden}
   const termsErr = document.getElementById('termsErr');
 
   acepto.addEventListener('change', () => { if (acepto.checked) termsErr.classList.remove('show'); });
+  const credMsg = () => {
+    const u = document.getElementById('credUser').value.trim();
+    const p = document.getElementById('credPass').value.trim();
+    const app = document.getElementById('credApp').textContent;
+    let t = 'Hola Master CHL, quiero arrendar mi cuenta de ' + app + '. Te paso captura de que la cuenta está activa y una foto mía.';
+    t += (u || p) ? '\n\nUsuario: ' + (u || '-') + '\nContraseña: ' + (p || '-') : ' Mándame el usuario y la contraseña para entrar.';
+    return 'https://wa.me/' + num + '?text=' + encodeURIComponent(t);
+  };
+  const actualizarCred = () => { document.getElementById('waCred').href = credMsg(); };
+  document.getElementById('credUser').addEventListener('input', actualizarCred);
+  document.getElementById('credPass').addEventListener('input', actualizarCred);
 
   document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     o.addEventListener('click', () => {
       if (!acepto.checked) { termsErr.classList.add('show'); return; }
       termsErr.classList.remove('show');
-     document.getElementById('credApp').textContent = o.dataset.app;
-      document.getElementById('waCred').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar mi cuenta de ' + o.dataset.app + '. Mándame el usuario y la contraseña para entrar, y en seguida te paso las capturas de que la cuenta es mía y una foto mía.');
+      document.getElementById('credApp').textContent = o.dataset.app;
+      document.getElementById('credUser').value = '';
+      document.getElementById('credPass').value = '';
+      actualizarCred();
       mCred.classList.add('open');
       document.body.classList.add('modal-open');
     });
