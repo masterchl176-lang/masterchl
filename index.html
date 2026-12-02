@@ -668,6 +668,21 @@ body.modal-open{overflow:hidden}
     </div>
   </div>
 </div>
+  <div class="modal" id="modalCred" role="dialog" aria-modal="true" aria-labelledby="tituloCred">
+  <div class="modal-in">
+    <div class="modal-head">
+      <h2 id="tituloCred">Ingresa tu usuario y contraseña</h2>
+      <button class="close" id="cerrarCred" aria-label="Cerrar">×</button>
+    </div>
+    <p class="muted" style="margin-bottom:18px">Para arrendar tu cuenta de <b id="credApp">DiDi</b> necesitamos entrar a ella una vez. Manda los tres pasos juntos por WhatsApp.</p>
+
+    <div class="req"><h3><span class="num">1</span>Usuario y contraseña</h3><p>Si no tienes con qué entrar al panel de arrendatarios, pídeselos al Master antes de seguir.</p></div>
+    <div class="req"><h3><span class="num">2</span>Capturas de la cuenta</h3><p>Perfil y panel, donde se vea que la cuenta es tuya.</p></div>
+    <div class="req"><h3><span class="num">3</span>Foto tuya</h3><p>De frente y con buena luz, para comparar con la foto del perfil.</p></div>
+
+    <div class="modal-cta"><a class="btn" id="waCred" target="_blank" rel="noopener">Pedir usuario y contraseña por WhatsApp</a></div>
+  </div>
+</div>
   <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
   <div class="modal-in">
     <button class="close" id="cerrarUber" aria-label="Cerrar">×</button>
@@ -861,10 +876,13 @@ body.modal-open{overflow:hidden}
 
   const m = document.getElementById('modalArrienda');
   const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
-  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
+ const mCred = document.getElementById('modalCred');
+  const cerrar = () => { m.classList.remove('open'); mCred.classList.remove('open'); document.body.classList.remove('modal-open'); };
 
   btn.addEventListener('click', abrir);
   document.getElementById('cerrarArrienda').addEventListener('click', cerrar);
+  document.getElementById('cerrarCred').addEventListener('click', cerrar);
+  mCred.addEventListener('click', e => { if (e.target === mCred) cerrar(); });
   m.addEventListener('click', e => { if (e.target === m) cerrar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
@@ -878,7 +896,10 @@ body.modal-open{overflow:hidden}
     o.addEventListener('click', () => {
       if (!acepto.checked) { termsErr.classList.add('show'); return; }
       termsErr.classList.remove('show');
-      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar mi cuenta de ' + o.dataset.app + '. ¿Qué necesitas de mí?'), '_blank');
+     document.getElementById('credApp').textContent = o.dataset.app;
+      document.getElementById('waCred').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar mi cuenta de ' + o.dataset.app + '. Mándame el usuario y la contraseña para entrar, y en seguida te paso las capturas de que la cuenta es mía y una foto mía.');
+      mCred.classList.add('open');
+      document.body.classList.add('modal-open');
     });
   });
 })();
