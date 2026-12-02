@@ -176,10 +176,17 @@ body.modal-open{overflow:hidden}
 .alert-txt{font-size:15px;color:var(--muted);max-width:400px;margin-bottom:24px}
 .modal-alert .btns{width:100%;max-width:400px}
 .modal-alert .close{position:absolute;top:16px;right:16px}
-  .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px;cursor:pointer;font-size:16px;font-weight:600;color:var(--fg);width:100%;text-align:left;font-family:inherit}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.opt{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--fg);font-family:inherit}
 .opt:hover{border-color:var(--brand);color:var(--brand)}
-.opt::after{content:"→";color:var(--muted);font-weight:400}
-.opt:hover::after{color:var(--brand)}
+  .opt.indrive{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
+.opt.indrive:hover{background:#5bd12f;border-color:#5bd12f;color:#08130a}
+.opt.uber{color:#d7ddd8;border-color:#4a524c;background:#1a1e1b}
+.opt.uber:hover{background:#c9d1cc;border-color:#c9d1cc;color:#0a0c0a}
+.opt.didi{color:#f0a75c;border-color:#5a3f1c;background:#221806}
+.opt.didi:hover{background:#f08a2c;border-color:#f08a2c;color:#160c02}
+.opt.cabify{color:#c0a3ec;border-color:#4a3468;background:#1b1426}
+.opt.cabify:hover{background:#a97ee0;border-color:#a97ee0;color:#12081c}
 </style>
 </head>
 <body>
@@ -627,10 +634,11 @@ body.modal-open{overflow:hidden}
     </div>
     <p class="muted" style="margin-bottom:18px">Elige la app. El arrendatario paga 20.000 y tú recibes 15.000. De la verificación y del soporte nos encargamos nosotros.</p>
 
-    <button class="opt" data-app="DiDi">DiDi</button>
-    <button class="opt" data-app="Cabify">Cabify</button>
-    <button class="opt" data-app="InDrive">InDrive</button>
-    <button class="opt" data-app="Uber">Uber</button>
+    <button class="opt didi" data-app="DiDi">DiDi</button>
+      <button class="opt cabify" data-app="Cabify">Cabify</button>
+      <button class="opt indrive" data-app="InDrive">InDrive</button>
+      <button class="opt uber" data-app="Uber">Uber</button>
+    </div>
 
     <div class="info" style="margin-top:16px">
       <div><span>Paga el arrendatario</span><b>20.000</b></div>
