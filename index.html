@@ -176,6 +176,10 @@ body.modal-open{overflow:hidden}
 .alert-txt{font-size:15px;color:var(--muted);max-width:400px;margin-bottom:24px}
 .modal-alert .btns{width:100%;max-width:400px}
 .modal-alert .close{position:absolute;top:16px;right:16px}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px;cursor:pointer;font-size:16px;font-weight:600;color:var(--fg);width:100%;text-align:left;font-family:inherit}
+.opt:hover{border-color:var(--brand);color:var(--brand)}
+.opt::after{content:"→";color:var(--muted);font-weight:400}
+.opt:hover::after{color:var(--brand)}
 </style>
 </head>
 <body>
@@ -262,6 +266,7 @@ body.modal-open{overflow:hidden}
   <div class="card"><div class="cardtop"><span class="app">INDRIVE</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor InDrive</h3><p>Perfil creado y aprobado, con negociación de tarifa ya habilitada.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor InDrive">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">ARRIENDO</span><span class="chip no">Sin cupos</span></div><h3>Arriendo de cuenta</h3><p>Por días o semanas, con condiciones por escrito y entrega en minutos.</p><div class="price">a convenir</div><button class="btn sm" data-serv="Arriendo de cuenta de conductor">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">RECUPERACIÓN</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta caída o bloqueada</h3><p>Reviso el caso, apelo o reemplazo según lo que la plataforma permita.</p><div class="price">a convenir</div><button class="btn sm" data-serv="Recuperación de cuenta caída">Consultar</button></div>
+   <div class="card"><div class="cardtop"><span class="app">ARRIENDA TU CUENTA</span><span class="chip ok">Cupos disponibles</span></div><h3>Gana con la cuenta que no usas</h3><p>Si tienes DiDi, Cabify, InDrive o Uber parada, ponla a trabajar. Tú recibes 15.000 y nosotros nos encargamos de la verificación y el soporte, sin molestarte.</p><div class="price">20.000 fijo <small>recibes 15.000</small></div><button class="btn sm" data-serv="Arrienda tu cuenta">Consultar</button></div>
 </div>
 </div></section>
 
@@ -614,6 +619,27 @@ body.modal-open{overflow:hidden}
     <div class="modal-cta"><a class="btn" id="waRecuReq" target="_blank" rel="noopener">Enviar mi caso por WhatsApp</a></div>
   </div>
 </div>
+  <div class="modal" id="modalArrienda" role="dialog" aria-modal="true" aria-labelledby="tituloArrienda">
+  <div class="modal-in">
+    <div class="modal-head">
+      <h2 id="tituloArrienda">¿Qué cuenta quieres arrendar?</h2>
+      <button class="close" id="cerrarArrienda" aria-label="Cerrar">×</button>
+    </div>
+    <p class="muted" style="margin-bottom:18px">Elige la app. El arrendatario paga 20.000 y tú recibes 15.000. De la verificación y del soporte nos encargamos nosotros.</p>
+
+    <button class="opt" data-app="DiDi">DiDi</button>
+    <button class="opt" data-app="Cabify">Cabify</button>
+    <button class="opt" data-app="InDrive">InDrive</button>
+    <button class="opt" data-app="Uber">Uber</button>
+
+    <div class="info" style="margin-top:16px">
+      <div><span>Paga el arrendatario</span><b>20.000</b></div>
+      <div><span>Recibes tú</span><b>15.000</b></div>
+      <div><span>Verificación y soporte</span><b>A nuestro cargo</b></div>
+      <div><span>Cambios en la cuenta</span><b>No tienes que hacer nada</b></div>
+    </div>
+  </div>
+</div>
   <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
   <div class="modal-in">
     <button class="close" id="cerrarUber" aria-label="Cerrar">×</button>
@@ -794,5 +820,32 @@ body.modal-open{overflow:hidden}
   document.getElementById('waRecuReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero recuperar una cuenta caída. Mando la captura del error.');
 })();
 </script>
+  <script>
+(function(){
+  const card = [...document.querySelectorAll('.card')].find(c => {
+    const a = c.querySelector('.app');
+    return a && a.textContent.trim().toUpperCase() === 'ARRIENDA TU CUENTA';
+  });
+  const old = card && card.querySelector('button');
+  if(!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
+
+  const m = document.getElementById('modalArrienda');
+  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
+  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
+
+  btn.addEventListener('click', abrir);
+  document.getElementById('cerrarArrienda').addEventListener('click', cerrar);
+  m.addEventListener('click', e => { if (e.target === m) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  const num = window.CHL_WA || '56955555555';
+  document.querySelectorAll('#modalArrienda .opt').forEach(o => {
+    o.addEventListener('click', () => {
+      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar mi cuenta de ' + o.dataset.app + '. ¿Qué necesitas de mí?'), '_blank');
+    });
+  });
+})();
 </body>
 </html>
