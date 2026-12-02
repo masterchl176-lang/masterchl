@@ -176,9 +176,12 @@ body.modal-open{overflow:hidden}
 .alert-txt{font-size:15px;color:var(--muted);max-width:400px;margin-bottom:24px}
 .modal-alert .btns{width:100%;max-width:400px}
 .modal-alert .close{position:absolute;top:16px;right:16px}
-  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.opt{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600;color:var(--fg);font-family:inherit}
+  ..opts{display:grid;gap:9px;margin-bottom:8px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font-size:16px;font-weight:600;color:var(--fg);font-family:inherit;text-align:left}
+.opt b{font-size:13px;font-weight:600;opacity:.85;text-align:right}
 .opt:hover{border-color:var(--brand);color:var(--brand)}
+.terms{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted);margin-top:14px}
+.terms input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto;margin-top:1px}
   .opt.indrive{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
 .opt.indrive:hover{background:#5bd12f;border-color:#5bd12f;color:#08130a}
 .opt.uber{color:#d7ddd8;border-color:#4a524c;background:#1a1e1b}
@@ -639,14 +642,15 @@ body.modal-open{overflow:hidden}
       <h2 id="tituloArrienda">¿Qué cuenta quieres arrendar?</h2>
       <button class="close" id="cerrarArrienda" aria-label="Cerrar">×</button>
     </div>
-    <p class="muted" style="margin-bottom:18px">Elige la app. El arrendatario paga 20.000 y tú recibes 15.000. De la verificación y del soporte nos encargamos nosotros.</p>
 
     <div class="opts">
-      <button class="opt didi" data-app="DiDi">DiDi</button>
-      <button class="opt cabify" data-app="Cabify">Cabify</button>
-      <button class="opt indrive" data-app="InDrive">InDrive</button>
-      <button class="opt uber" data-app="Uber">Uber</button>
+      <button class="opt didi" data-app="DiDi"><span>DiDi</span><b>20.000</b></button>
+      <button class="opt cabify" data-app="Cabify"><span>Cabify</span><b>15.000</b></button>
+      <button class="opt indrive" data-app="InDrive"><span>InDrive</span><b>A nuestro cargo</b></button>
+      <button class="opt uber" data-app="Uber"><span>Uber</span><b>No tienes que hacer nada</b></button>
     </div>
+
+    <label class="terms"><input type="checkbox" id="acepto"> Acepto los términos y condiciones del arriendo</label>
 
     <div class="info" style="margin-top:16px">
       <div><span>Paga el arrendatario</span><b>20.000</b></div>
