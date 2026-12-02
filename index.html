@@ -182,6 +182,9 @@ body.modal-open{overflow:hidden}
 .termsbox{margin-top:16px}
 .terms{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
 .terms input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto}
+  .terms{margin-top:10px}
+.termserr{display:none;color:#f0b23c;font-size:13px;margin-top:8px}
+.termserr.show{display:block}
 .termsbox details{margin-top:10px}
   .opt.indrive{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
 .opt.indrive:hover{background:#5bd12f;border-color:#5bd12f;color:#08130a}
@@ -651,8 +654,7 @@ body.modal-open{overflow:hidden}
       <button class="opt uber" data-app="Uber">Uber</button>
     </div>
 
-    <div class="termsbox">
-      <label class="terms"><input type="checkbox" id="acepto"> Acepto los términos del arriendo</label>
+   <div class="termsbox">
       <details><summary>Leer los términos y condiciones</summary><div class="body">
         <p>1. El arriendo es semanal y se paga por adelantado.</p>
         <p>2. El dueño recibe 15.000 por semana; la agencia retiene el resto por verificación y soporte.</p>
@@ -661,6 +663,8 @@ body.modal-open{overflow:hidden}
         <p>5. Un atraso de una semana faculta a retirar la cuenta.</p>
         <p>6. Multas o fraudes corren por cuenta de quien usaba la cuenta en ese momento.</p>
       </div></details>
+      <label class="terms"><input type="checkbox" id="acepto"> Acepto los términos del arriendo</label>
+      <p class="termserr" id="termsErr">Primero acepta los términos para continuar.</p>
     </div>
   <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
   <div class="modal-in">
@@ -863,8 +867,20 @@ body.modal-open{overflow:hidden}
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
   const num = window.CHL_WA || '56955555555';
+ const acepto = document.getElementById('acepto');
+  const termsErr = document.getElementById('termsErr');
+
+  acepto.addEventListener('change', () => { if (acepto.checked) termsErr.classList.remove('show'); });
+
+ const acepto = document.getElementById('acepto');
+  const termsErr = document.getElementById('termsErr');
+
+  acepto.addEventListener('change', () => { if (acepto.checked) termsErr.classList.remove('show'); });
+
   document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     o.addEventListener('click', () => {
+      if (!acepto.checked) { termsErr.classList.add('show'); return; }
+      termsErr.classList.remove('show');
       window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar mi cuenta de ' + o.dataset.app + '. ¿Qué necesitas de mí?'), '_blank');
     });
   });
