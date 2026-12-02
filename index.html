@@ -176,12 +176,13 @@ body.modal-open{overflow:hidden}
 .alert-txt{font-size:15px;color:var(--muted);max-width:400px;margin-bottom:24px}
 .modal-alert .btns{width:100%;max-width:400px}
 .modal-alert .close{position:absolute;top:16px;right:16px}
-  ..opts{display:grid;gap:9px;margin-bottom:8px}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;font-size:16px;font-weight:600;color:var(--fg);font-family:inherit;text-align:left}
-.opt b{font-size:13px;font-weight:600;opacity:.85;text-align:right}
+.opts{display:grid;gap:9px;margin-top:16px}
+.opt{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;cursor:pointer;font-size:16px;font-weight:600;color:var(--fg);font-family:inherit;text-align:left;width:100%}
 .opt:hover{border-color:var(--brand);color:var(--brand)}
-.terms{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted);margin-top:14px}
-.terms input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto;margin-top:1px}
+.termsbox{margin-top:16px}
+.terms{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.terms input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto}
+.termsbox details{margin-top:10px}
   .opt.indrive{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
 .opt.indrive:hover{background:#5bd12f;border-color:#5bd12f;color:#08130a}
 .opt.uber{color:#d7ddd8;border-color:#4a524c;background:#1a1e1b}
@@ -643,23 +644,24 @@ body.modal-open{overflow:hidden}
       <button class="close" id="cerrarArrienda" aria-label="Cerrar">×</button>
     </div>
 
-    <div class="opts">
-      <button class="opt didi" data-app="DiDi"><span>DiDi</span><b>20.000</b></button>
-      <button class="opt cabify" data-app="Cabify"><span>Cabify</span><b>15.000</b></button>
-      <button class="opt indrive" data-app="InDrive"><span>InDrive</span><b>A nuestro cargo</b></button>
-      <button class="opt uber" data-app="Uber"><span>Uber</span><b>No tienes que hacer nada</b></button>
+  <div class="opts">
+      <button class="opt didi" data-app="DiDi">DiDi</button>
+      <button class="opt cabify" data-app="Cabify">Cabify</button>
+      <button class="opt indrive" data-app="InDrive">InDrive</button>
+      <button class="opt uber" data-app="Uber">Uber</button>
     </div>
 
-    <label class="terms"><input type="checkbox" id="acepto"> Acepto los términos y condiciones del arriendo</label>
-
-    <div class="info" style="margin-top:16px">
-      <div><span>Paga el arrendatario</span><b>20.000</b></div>
-      <div><span>Recibes tú</span><b>15.000</b></div>
-      <div><span>Verificación y soporte</span><b>A nuestro cargo</b></div>
-      <div><span>Cambios en la cuenta</span><b>No tienes que hacer nada</b></div>
+    <div class="termsbox">
+      <label class="terms"><input type="checkbox" id="acepto"> Acepto los términos del arriendo</label>
+      <details><summary>Leer los términos y condiciones</summary><div class="body">
+        <p>1. El arriendo es semanal y se paga por adelantado.</p>
+        <p>2. El dueño recibe 15.000 por semana; la agencia retiene el resto por verificación y soporte.</p>
+        <p>3. La agencia responde por caídas mientras el arriendo esté vigente.</p>
+        <p>4. No se cambia correo ni contraseña sin avisar.</p>
+        <p>5. Un atraso de una semana faculta a retirar la cuenta.</p>
+        <p>6. Multas o fraudes corren por cuenta de quien usaba la cuenta en ese momento.</p>
+      </div></details>
     </div>
-  </div>
-</div>
   <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
   <div class="modal-in">
     <button class="close" id="cerrarUber" aria-label="Cerrar">×</button>
