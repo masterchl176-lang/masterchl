@@ -474,6 +474,8 @@ body.modal-open{overflow:hidden}
   [nombre, pedido, detalle].forEach(el => el.addEventListener('input', queja));
   queja();
   window.CHL_WA = CFG.wa;
+  window.TXT_CREAR = 'Esta sección está llena y por ahora no podemos crear más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.';
+  window.TXT_ARR = 'Esta sección está llena y por ahora no podemos arrendar más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.';
 })();
 </script>
     <div class="modal" id="modalDidi" role="dialog" aria-modal="true" aria-labelledby="tituloDidi">
@@ -521,10 +523,9 @@ body.modal-open{overflow:hidden}
   const btn = old.cloneNode(true);
   old.replaceWith(btn);
 
-  const m = document.getElementById('modalDidi');
-  const abrir = () => { document.getElementById('fullApp').textContent = 'Uber'; m.classList.add('open'); document.body.classList.add('modal-open'); };
-  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
-
+  cconst m = document.getElementById('modalDidi');
+const abrir = () => { document.getElementById('fullApp').textContent = 'Uber'; m.classList.add('open'); document.body.classList.add('modal-open'); };
+const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
   btn.addEventListener('click', () => {
     if (HAY_CUPOS) { abrir(); return; }
     const f = document.getElementById('modalUber');
@@ -739,7 +740,7 @@ body.modal-open{overflow:hidden}
     <div class="alert-mark">!</div>
     <div class="alert-big" id="tituloUber">SIN CUPOS</div>
     <div class="alert-sub">Opción no disponible · <span id="fullApp">Uber</span></div>
-    <p class="alert-txt">Esta sección está llena y por ahora no podemos crear más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.</p>
+    <p class="alert-txt" id="alertTxt">Esta sección está llena y por ahora no podemos crear más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.</p>
     <div class="btns">
       <a class="btn" id="waUber" target="_blank" rel="noopener">Avisarme cuando haya cupo</a>
       <button class="btn ghost" id="verOtras">Ver otras cuentas</button>
