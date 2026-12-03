@@ -1036,9 +1036,8 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 <script>
 (function(){
   const card = [...document.querySelectorAll('.card')].find(c => {
-    const a = c.querySelector('.app');
-  const b = c.querySelector('button');
-    return b && b.dataset.serv === 'Arriendo de cuenta de conductor';eturn a && a.textContent.trim().toUpperCase().includes('ARRIENDO');
+    cconst b = c.querySelector('button');
+    return b && b.dataset.serv === 'Arriendo de cuenta de conductor';
   });
   const old = card && card.querySelector('button');
   if(!old) return;
@@ -1203,9 +1202,9 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 </div>
 <p class="muted" id="dispSub" style="margin-bottom:16px">Cuenta del Master · cupo disponible.</p>
 
-<div class="precio">
+<div class="precio" id="dispPrecio">
 <span class="tach">20.000</span>
-<b>15.000</b>
+<b id="dispHoy">15.000</b>
 <i>5% de descuento</i>
 </div>
 
@@ -1221,14 +1220,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 </div>
 
 <script>
-  document.getElementById('waDisp').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero la cuenta de ' + appActual + ' disponible. En seguida le envío las fotos. No la arriende a otra persona por favor.');
-        const esMaster = origen === 'master';
-        const cajaPrecio = document.getElementById('dispPrecio');
-        cajaPrecio.classList.toggle('fijo', !esMaster);
-        document.getElementById('dispHoy').textContent = esMaster ? '15.000' : '20.000';
-        m.classList.remove('open');
-        mDisp.classList.add('open');
-        document.body.classList.add('modal-open');
+  
 (function(){
   // CUPOS separados por origen: lo que toques en Master no mueve Independientes.
   // true = con cupo · false = sin cupo. Cambia solo estos valores.
@@ -1328,6 +1320,14 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
           ? 'Cuenta del Master · cupo disponible.'
           : 'Cuenta de un dueño independiente verificado · cupo disponible.';
         document.getElementById('waDisp').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero la cuenta de ' + appActual + ' disponible. En seguida le envío las fotos. No la arriende a otra persona por favor.');
+       document.getElementById('waDisp').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero la cuenta de ' + appActual + ' disponible. En seguida le envío las fotos. No la arriende a otra persona por favor.');
+        const esMaster = origen === 'master';
+        const cajaPrecio = document.getElementById('dispPrecio');
+        cajaPrecio.classList.toggle('fijo', !esMaster);
+        document.getElementById('dispHoy').textContent = esMaster ? '15.000' : '20.000';
+        m.classList.remove('open');
+        mDisp.classList.add('open');
+        document.body.classList.add('modal-open');
         m.classList.remove('open');
         mDisp.classList.add('open');
         document.body.classList.add('modal-open');
