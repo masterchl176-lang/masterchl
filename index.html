@@ -1022,9 +1022,9 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   const num = window.CHL_WA || '56955555555';
   document.querySelectorAll('#modalArriendo .opt').forEach(o => {
     o.addEventListener('click', () => {
-      if (o.classList.contains('master')) {
+      if (o.classList.contains('master') || o.classList.contains('indep')) {
         m.classList.remove('open');
-        document.getElementById('modalMaster').classList.add('open');
+        document.getElementById(o.classList.contains('master') ? 'modalMaster' : 'modalIndep').classList.add('open');
         document.body.classList.add('modal-open');
         return;
       }
