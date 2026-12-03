@@ -864,7 +864,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   };
 
   const abrir = () => {
-    document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + ...
+    document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
     if (HAY_CUPOS) {
       mReq.classList.add('open');
     } else {
@@ -886,9 +886,6 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 </script>
   <script>
 ((function(){
-  const card = [...document.querySelectorAll('.card')].find(c => {
-
-DESPUÉS:
   const card = [...document.querySelectorAll('.card')].find(c => {
     const a = c.querySelector('.app');
     return a && a.textContent.trim().toUpperCase() === 'INDRIVE FAKE';
