@@ -692,8 +692,8 @@ body.modal-open{overflow:hidden}
       <label for="credUser">Usuario</label>
       <input id="credUser" type="text" placeholder="Tu usuario de la cuenta" autocomplete="off">
       <label for="credPass">Contraseña</label>
-      <input id="credPass" type="password" placeholder="Tu contraseña">
-      <button class="btn ghost" id="btnIngresar" type="button" style="margin-top:14px">Ingresar</button>
+     <input id="credPass" type="password" placeholder="Tu contraseña">
+      <button class="btn" id="btnIngresar" type="button" style="margin-top:14px">Ingresar</button>
       <p class="credok" id="credOk"></p>
     </div>
 
@@ -887,6 +887,7 @@ body.modal-open{overflow:hidden}
   document.getElementById('waRecuReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero recuperar una cuenta caída. Mando la captura del error.');
 })();
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
 (function(){
   const card = [...document.querySelectorAll('.card')].find(c => {
@@ -915,6 +916,22 @@ body.modal-open{overflow:hidden}
   const termsErr = document.getElementById('termsErr');
 
   acepto.addEventListener('change', () => { if (acepto.checked) termsErr.classList.remove('show'); });
+
+  const db = supabase.createClient('https://srmtecyklxtroqozdmyr.supabase.co', 'sb_publishable_2ZbYLZfBjSk4BB9mymnmSA_tVFESXks');
+
+  document.getElementById('btnIngresar').addEventListener('click', async () => {
+    const ok = document.getElementById('credOk');
+    const u = document.getElementById('credUser').value.trim();
+    const p = document.getElementById('credPass').value;
+    if (!u || !p) { ok.textContent = 'Escribe tu usuario y contraseña.'; ok.classList.add('show'); return; }
+    const email = u.includes('@') ? u : u + '@masterchl.local';
+    ok.textContent = 'Entrando...';
+    ok.classList.add('show');
+    const { error } = await db.auth.signInWithPassword({ email: email, password: p });
+    if (error) { ok.textContent = 'Usuario o contraseña incorrectos.'; return; }
+    ok.textContent = 'Listo, abriendo tu panel...';
+    location.href = 'panel.html';
+  });
   const credMsg = () => {
     const u = document.getElementById('credUser').value.trim();
     const p = document.getElementById('credPass').value.trim();
