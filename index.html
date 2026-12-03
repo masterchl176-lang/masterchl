@@ -228,6 +228,10 @@ body.modal-open{overflow:hidden}
 .opt .cup{margin-left:auto;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid;white-space:nowrap;text-align:right}
 .opt .cup.ok{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
 .opt .cup.no{color:#f0b23c;border-color:#5a441c;background:#221a0b}
+  .precio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,#12210c,#0e150f);border:1px solid #2f5a1e;border-radius:14px;padding:14px 16px}
+.precio .tach{font-size:16px;color:var(--muted);text-decoration:line-through}
+.precio b{font-size:27px;font-weight:700;color:var(--brand);line-height:1}
+.precio i{font-style:normal;font-size:11px;font-weight:600;color:#8fe06a;border:1px solid #2f5a1e;background:#12210c;border-radius:99px;padding:3px 9px;margin-left:auto}
 </style>
 </head>
 <body>
@@ -1176,6 +1180,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   const num = window.CHL_WA || '56955555555';
   const caja = document.getElementById('modalMaster');
   const caja2 = document.getElementById('modalIndep');
+  const mDisp = document.getElementById('modalDisp');
   let appActual = 'DiDi';
   let origen = 'master';
 
@@ -1210,6 +1215,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 
   const cerrar = () => {
     m.classList.remove('open');
+    mDisp.classList.remove('open');
     mFull.classList.remove('open');
     caja.classList.remove('open');
     caja2.classList.remove('open');
@@ -1224,6 +1230,10 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   document.getElementById('cerrarGen').addEventListener('click', volver);
   m.addEventListener('click', e => { if (e.target === m) volver(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') volver(); });
+
+  const volverDisp = () => { mDisp.classList.remove('open'); m.classList.add('open'); };
+  document.getElementById('cerrarDisp').addEventListener('click', volverDisp);
+  mDisp.addEventListener('click', e => { if (e.target === mDisp) volverDisp(); });
 
   // Texto del cuadro según venga de arriendo o de creación.
   const cajaAlerta = document.getElementById('modalUber');
@@ -1240,9 +1250,15 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     o.addEventListener('click', () => {
       const gen = o.dataset.gen;
       const quien = origen === 'master' ? 'del Master' : 'de un usuario independiente verificado';
-      if (cupo(gen)) {
-        window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar una cuenta ' + appActual + ' para ' + gen + ' ' + quien + '. Mando los requisitos.'), '_blank');
-        cerrar();
+     if (cupo(gen)) {
+        document.getElementById('tituloDisp').textContent = 'Cuenta ' + appActual + ' para ' + gen;
+        document.getElementById('dispSub').textContent = origen === 'master'
+          ? 'Cuenta del Master · cupo disponible.'
+          : 'Cuenta de un dueño independiente verificado · cupo disponible.';
+        document.getElementById('waDisp').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero la cuenta de ' + appActual + ' disponible. En seguida le envío las fotos. No la arriende a otra persona por favor.');
+        m.classList.remove('open');
+        mDisp.classList.add('open');
+        document.body.classList.add('modal-open');
       } else {
         document.getElementById('fullApp').textContent = appActual + ' · ' + gen + (origen === 'master' ? '' : ' · independiente');
         document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para una cuenta ' + appActual + ' para ' + gen + ' ' + quien + '.');
