@@ -1000,7 +1000,7 @@ body.modal-open{overflow:hidden}
 (function(){
   const card = [...document.querySelectorAll('.card')].find(c => {
     const a = c.querySelector('.app');
-    return a && a.textContent.trim().toUpperCase() === 'ARRIENDO';
+    return a && a.textContent.trim().toUpperCase().includes('ARRIENDO');
   });
   const old = card && card.querySelector('button');
   if(!old) return;
