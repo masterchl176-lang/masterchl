@@ -970,16 +970,17 @@ body.modal-open{overflow:hidden}
   document.getElementById('credUser').addEventListener('input', actualizarCred);
   document.getElementById('credPass').addEventListener('input', actualizarCred);
   
-document.querySelectorAll('#modalArriendo .opt').forEach(o => {
+document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     o.addEventListener('click', () => {
-      if (o.classList.contains('master') || o.classList.contains('indep')) {
-        m.classList.remove('open');
-        document.getElementById(o.classList.contains('master') ? 'modalMaster' : 'modalIndep').classList.add('open');
-        document.body.classList.add('modal-open');
-        return;
-      }
-      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar ' + o.dataset.tipo + '. ¿Qué tienes disponible?'), '_blank');
-      cerrar();
+      if (!acepto.checked) { termsErr.classList.add('show'); return; }
+      termsErr.classList.remove('show');
+      document.getElementById('credApp').textContent = o.dataset.app;
+      document.getElementById('credUser').value = '';
+      document.getElementById('credPass').value = '';
+      document.getElementById('credOk').classList.remove('show');
+      actualizarCred();
+      mCred.classList.add('open');
+      document.body.classList.add('modal-open');
     });
   });
 })();
