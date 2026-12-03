@@ -978,8 +978,15 @@ body.modal-open{overflow:hidden}
         document.body.classList.add('modal-open');
         return;
       }
-      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar ' + o.dataset.tipo + '. ¿Qué tienes disponible?'), '_blank');
-      cerrar();
+      if (!acepto.checked) { termsErr.classList.add('show'); return; }
+      termsErr.classList.remove('show');
+      document.getElementById('credApp').textContent = o.dataset.app;
+      document.getElementById('credUser').value = '';
+      document.getElementById('credPass').value = '';
+      document.getElementById('credOk').classList.remove('show');
+      actualizarCred();
+      mCred.classList.add('open');
+      document.body.classList.add('modal-open');
     });
   });
 })();
@@ -1021,6 +1028,7 @@ body.modal-open{overflow:hidden}
   const num = window.CHL_WA || '56955555555';
   document.querySelectorAll('#modalArriendo .opt').forEach(o => {
     o.addEventListener('click', () => {
+      if (o.classList.contains('master')) return;
       window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar ' + o.dataset.tipo + '. ¿Qué tienes disponible?'), '_blank');
       cerrar();
     });
