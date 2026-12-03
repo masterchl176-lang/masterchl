@@ -527,7 +527,7 @@ body.modal-open{overflow:hidden}
   const btn = old.cloneNode(true);
   old.replaceWith(btn);
 
-  cconst m = document.getElementById('modalDidi');
+  const m = document.getElementById('modalDidi');
 const abrir = () => { document.getElementById('fullApp').textContent = 'Uber'; m.classList.add('open'); document.body.classList.add('modal-open'); };
 const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
   btn.addEventListener('click', () => {
@@ -1156,6 +1156,12 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 </div>
 </div>
 
+<div class="modal" id="modalDisp" role="dialog" aria-modal="true" aria-labelledby="tituloDisp">
+<div class="modal-in">
+... las 24 líneas que cortaste ...
+</div>
+</div>
+
 <script>
 (function(){
   // CUPOS separados por origen: lo que toques en Master no mueve Independientes.
@@ -1229,7 +1235,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 
   document.getElementById('cerrarGen').addEventListener('click', volver);
   m.addEventListener('click', e => { if (e.target === m) volver(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') volver(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') (mDisp.classList.contains('open') ? volverDisp() : volver()); });
 
   const volverDisp = () => { mDisp.classList.remove('open'); m.classList.add('open'); };
   document.getElementById('cerrarDisp').addEventListener('click', volverDisp);
@@ -1294,5 +1300,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 <div class="modal-cta"><a class="btn" id="waDisp" target="_blank" rel="noopener">Enviar requisitos</a></div>
 </div>
 </div>
+  })();
+</script>
 </body>
 </html>
