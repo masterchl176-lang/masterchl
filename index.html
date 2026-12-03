@@ -194,6 +194,13 @@ body.modal-open{overflow:hidden}
 .opt.didi:hover{background:#f08a2c;border-color:#f08a2c;color:#160c02}
 .opt.cabify{color:#c0a3ec;border-color:#4a3468;background:#1b1426}
 .opt.cabify:hover{background:#a97ee0;border-color:#a97ee0;color:#12081c}
+.opts.two .opt{flex-direction:column;align-items:flex-start;gap:3px}
+.opts.two .opt b{font-size:16px;font-weight:600}
+.opts.two .opt span{font-size:12.5px;font-weight:400;opacity:.85;line-height:1.4}
+.opt.master{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
+.opt.master:hover{background:#5bd12f;border-color:#5bd12f;color:#08130a}
+.opt.indep{color:#c8a24e;border-color:#5a441c;background:#221a0b}
+.opt.indep:hover{background:#c8a24e;border-color:#c8a24e;color:#160c02}
   .modal-alert .modal-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(30px + env(safe-area-inset-bottom));border:none;max-width:560px}
 .alert-mark{width:74px;height:74px;border-radius:50%;border:2px solid #5a441c;background:#221a0b;color:#f0b23c;display:grid;place-items:center;font-size:38px;font-weight:700;margin-bottom:18px}
 .alert-big{font-size:clamp(40px,13vw,64px);line-height:.98;letter-spacing:-1.5px;font-weight:700;color:#f0b23c;margin:0 0 10px}
@@ -972,6 +979,49 @@ body.modal-open{overflow:hidden}
       document.body.classList.add('modal-open');
     });
   });
+})();
+</script>
+    <div class="modal" id="modalArriendo" role="dialog" aria-modal="true" aria-labelledby="tituloArriendo">
+<div class="modal-in">
+<div class="modal-head">
+<h2 id="tituloArriendo">¿Qué cuenta quieres arrendar?</h2>
+<button class="close" id="cerrarArriendo" aria-label="Cerrar">×</button>
+</div>
+<p class="muted" style="margin-bottom:6px">Elige el origen de la cuenta. En los dos casos el trato y el respaldo son conmigo.</p>
+<div class="opts two">
+<button class="opt master" data-tipo="Cuentas de driver del Master">Cuentas de driver del Master<span>Propias, con entrega inmediata y respaldo directo.</span></button>
+<button class="opt indep" data-tipo="Cuentas de driver de usuarios independientes verificados">Cuentas de driver de usuarios independientes<span>Verificadas por mí antes de publicarlas.</span></button>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+constcard=[...document.querySelectorAll('.card')].find(c=>{
+consta=c.querySelector('.app');
+returna&&a.textContent.trim().toUpperCase()==='ARRIENDO';
+});
+constold=card&&card.querySelector('button');
+if(!old)return;
+constbtn=old.cloneNode(true);
+old.replaceWith(btn);
+
+constm=document.getElementById('modalArriendo');
+constabrir=()=>{m.classList.add('open');document.body.classList.add('modal-open');};
+constcerrar=()=>{m.classList.remove('open');document.body.classList.remove('modal-open');};
+
+btn.addEventListener('click',abrir);
+document.getElementById('cerrarArriendo').addEventListener('click',cerrar);
+m.addEventListener('click',e=>{if(e.target===m)cerrar();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();});
+
+constnum=window.CHL_WA||'56955555555';
+document.querySelectorAll('#modalArriendo .opt').forEach(o=>{
+o.addEventListener('click',()=>{
+window.open('https://wa.me/'+num+'?text='+encodeURIComponent('Hola Master CHL, quiero arrendar '+o.dataset.tipo+'. ¿Qué tienes disponible?'),'_blank');
+cerrar();
+});
+});
 })();
 </script>
 </body>
