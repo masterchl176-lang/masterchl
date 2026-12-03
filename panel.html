@@ -147,8 +147,7 @@ a.link{color:var(--brand);font-size:14px}
 
   $('salir').addEventListener('click', async () => {
     await db.auth.signOut();
-    panel.hidden = true; salir.hidden = true; login.hidden = false;
-    $('pass').value = '';
+    location.replace('index.html');
   });
 
   $('verClave').addEventListener('click', () => {
