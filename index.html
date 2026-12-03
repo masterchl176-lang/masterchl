@@ -998,31 +998,31 @@ body.modal-open{overflow:hidden}
 
 <script>
 (function(){
-constcard=[...document.querySelectorAll('.card')].find(c=>{
-consta=c.querySelector('.app');
-returna&&a.textContent.trim().toUpperCase()==='ARRIENDO';
-});
-constold=card&&card.querySelector('button');
-if(!old)return;
-constbtn=old.cloneNode(true);
-old.replaceWith(btn);
+  const card = [...document.querySelectorAll('.card')].find(c => {
+    const a = c.querySelector('.app');
+    return a && a.textContent.trim().toUpperCase() === 'ARRIENDO';
+  });
+  const old = card && card.querySelector('button');
+  if(!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
 
-constm=document.getElementById('modalArriendo');
-constabrir=()=>{m.classList.add('open');document.body.classList.add('modal-open');};
-constcerrar=()=>{m.classList.remove('open');document.body.classList.remove('modal-open');};
+  const m = document.getElementById('modalArriendo');
+  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
+  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
 
-btn.addEventListener('click',abrir);
-document.getElementById('cerrarArriendo').addEventListener('click',cerrar);
-m.addEventListener('click',e=>{if(e.target===m)cerrar();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();});
+  btn.addEventListener('click', abrir);
+  document.getElementById('cerrarArriendo').addEventListener('click', cerrar);
+  m.addEventListener('click', e => { if (e.target === m) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
-constnum=window.CHL_WA||'56955555555';
-document.querySelectorAll('#modalArriendo .opt').forEach(o=>{
-o.addEventListener('click',()=>{
-window.open('https://wa.me/'+num+'?text='+encodeURIComponent('Hola Master CHL, quiero arrendar '+o.dataset.tipo+'. ¿Qué tienes disponible?'),'_blank');
-cerrar();
-});
-});
+  const num = window.CHL_WA || '56955555555';
+  document.querySelectorAll('#modalArriendo .opt').forEach(o => {
+    o.addEventListener('click', () => {
+      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar ' + o.dataset.tipo + '. ¿Qué tienes disponible?'), '_blank');
+      cerrar();
+    });
+  });
 })();
 </script>
 </body>
