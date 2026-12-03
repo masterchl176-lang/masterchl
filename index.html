@@ -212,6 +212,12 @@ body.modal-open{overflow:hidden}
   .credapp{display:inline-block;font-size:12px;font-weight:600;color:var(--brand);border:1px solid var(--line-hi);border-radius:99px;padding:4px 11px;margin-bottom:14px}
   .credok{display:none;font-size:13px;color:var(--brand);margin-top:10px}
 .credok.show{display:block}
+.hook{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#12210c,#0e150f);border:1px solid #2f5a1e;border-radius:14px;padding:14px;margin-top:18px;box-shadow:0 0 24px rgba(91,209,47,.07) inset}
+.hook-ico{width:42px;height:42px;flex:0 0 auto;border-radius:50%;background:#1b2a12;border:1px solid #3a6a24;display:grid;place-items:center;font-size:21px;line-height:1}
+.hook b{display:block;font-size:15px;color:var(--fg);line-height:1.3}
+.hook span{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.hook-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hook-tags i{font-style:normal;font-size:11px;font-weight:600;color:#8fe06a;border:1px solid #2f5a1e;background:#12210c;border-radius:99px;padding:3px 9px}
 </style>
 </head>
 <body>
@@ -675,9 +681,18 @@ body.modal-open{overflow:hidden}
         <p>6. Multas o fraudes corren por cuenta de quien usaba la cuenta en ese momento.</p>
       </div></details>
       <label class="terms"><input type="checkbox" id="acepto"> Acepto los términos del arriendo</label>
-      <p class="termserr" id="termsErr">Primero acepta los términos para continuar.</p>
-    </div>
+
+<p class="termserr" id="termsErr">Primero acepta los términos para continuar.</p>
+
+<div class="hook">
+  <div class="hook-ico">💰</div>
+  <div>
+    <b>+100 cuentas ya puestas a trabajar</b>
+    <span>Dueños que no manejan y reciben su pago cada semana. Tú solo entregas la cuenta, nosotros la movemos y respondemos por ella.</span>
+    <div class="hook-tags"><i>Sin manejar</i><i>Pago semanal</i><i>Tú solo entregas</i></div>
   </div>
+</div>
+
 </div>
 <div class="modal" id="modalCred" role="dialog" aria-modal="true" aria-labelledby="tituloCred">
   <div class="modal-in">
