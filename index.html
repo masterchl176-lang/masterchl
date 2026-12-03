@@ -210,6 +210,8 @@ body.modal-open{overflow:hidden}
 .credlist li{font-size:14px;color:var(--muted);line-height:1.5}
 .credlist li::marker{color:var(--brand);font-weight:600}
   .credapp{display:inline-block;font-size:12px;font-weight:600;color:var(--brand);border:1px solid var(--line-hi);border-radius:99px;padding:4px 11px;margin-bottom:14px}
+  .credok{display:none;font-size:13px;color:var(--brand);margin-top:10px}
+.credok.show{display:block}
 </style>
 </head>
 <body>
@@ -691,12 +693,15 @@ body.modal-open{overflow:hidden}
       <input id="credUser" type="text" placeholder="Tu usuario de la cuenta" autocomplete="off">
       <label for="credPass">Contraseña</label>
       <input id="credPass" type="password" placeholder="Tu contraseña">
+      <button class="btn ghost" id="btnIngresar" type="button" style="margin-top:14px">Ingresar</button>
+      <p class="credok" id="credOk"></p>
     </div>
 
-    <h3 class="credsub">Antes de enviar</h3>
+    <h3 class="credsub">Si no tienes usuario y contraseña</h3>
     <ol class="credlist">
-      <li>Si no tienes usuario y contraseña para entrar al panel de arrendatarios, pídeselos al Master.</li>
-      <li>Envía captura de que la cuenta está activa y una foto tuya.</li>
+      <li>Solo los verificados por el masterchl pueden tener acceso, si no tienes usuario y contraseña para entrar al panel de arrendatarios, pídeselos al Master.</li>
+      <li>Envía al WhatsApp captura o video de la cuenta activa y una foto tuya para verificar que eres el dueño de la cuenta.</li>
+      <li>Enviado eso y aver pasado por la verificacion se te generara un usuario y una contraseña unica para que puedas acceder a los beneficios y empezar a ganar dinero.</li>
     </ol>
 
     <div class="modal-cta"><a class="btn" id="waCred" target="_blank" rel="noopener">Pedir usuario y contraseña por WhatsApp</a></div>
@@ -921,6 +926,15 @@ body.modal-open{overflow:hidden}
   const actualizarCred = () => { document.getElementById('waCred').href = credMsg(); };
   document.getElementById('credUser').addEventListener('input', actualizarCred);
   document.getElementById('credPass').addEventListener('input', actualizarCred);
+  document.getElementById('btnIngresar').addEventListener('click', () => {
+    const u = document.getElementById('credUser').value.trim();
+    const p = document.getElementById('credPass').value.trim();
+    const ok = document.getElementById('credOk');
+    if (!u || !p) { ok.textContent = 'Escribe tu usuario y contraseña.'; ok.classList.add('show'); return; }
+    ok.textContent = 'Datos listos. Ahora envía por WhatsApp.';
+    ok.classList.add('show');
+    actualizarCred();
+  });
 
   document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     o.addEventListener('click', () => {
@@ -929,6 +943,7 @@ body.modal-open{overflow:hidden}
       document.getElementById('credApp').textContent = o.dataset.app;
       document.getElementById('credUser').value = '';
       document.getElementById('credPass').value = '';
+      document.getElementById('credOk').classList.remove('show');
       actualizarCred();
       mCred.classList.add('open');
       document.body.classList.add('modal-open');
