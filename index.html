@@ -886,7 +886,15 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 </script>
   <script>
 (function(){
+  ANTES:
   const old = document.querySelector('[data-serv="Cuenta de conductor InDrive Fake"]');
+
+DESPUÉS:
+  const card = [...document.querySelectorAll('.card')].find(c => {
+    const a = c.querySelector('.app');
+    return a && a.textContent.trim().toUpperCase() === 'INDRIVE FAKE';
+  });
+  const old = card && card.querySelector('button');
   if(!old) return;
   const btn = old.cloneNode(true);
   old.replaceWith(btn);
@@ -1036,7 +1044,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 <script>
 (function(){
   const card = [...document.querySelectorAll('.card')].find(c => {
-    cconst b = c.querySelector('button');
+    const b = c.querySelector('button');
     return b && b.dataset.serv === 'Arriendo de cuenta de conductor';
   });
   const old = card && card.querySelector('button');
