@@ -1028,7 +1028,12 @@ body.modal-open{overflow:hidden}
   const num = window.CHL_WA || '56955555555';
   document.querySelectorAll('#modalArriendo .opt').forEach(o => {
     o.addEventListener('click', () => {
-      if (o.classList.contains('master')) return;
+      if (o.classList.contains('master')) {
+        m.classList.remove('open');
+        document.getElementById('modalMaster').classList.add('open');
+        document.body.classList.add('modal-open');
+        return;
+      }
       window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar ' + o.dataset.tipo + '. ¿Qué tienes disponible?'), '_blank');
       cerrar();
     });
