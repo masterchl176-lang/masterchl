@@ -1225,6 +1225,17 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   m.addEventListener('click', e => { if (e.target === m) volver(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') volver(); });
 
+  // Texto del cuadro según venga de arriendo o de creación.
+  const cajaAlerta = document.getElementById('modalUber');
+  const txtAlerta = document.getElementById('alertTxt');
+  new MutationObserver(() => {
+    if (!cajaAlerta.classList.contains('open')) return;
+    const esArriendo = document.getElementById('fullApp').textContent.includes('·');
+    txtAlerta.textContent = esArriendo
+      ? 'Esta sección está llena y por ahora no podemos arrendar más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.'
+      : 'Esta sección está llena y por ahora no podemos crear más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.';
+  }).observe(cajaAlerta, { attributes: true, attributeFilter: ['class'] });
+
   document.querySelectorAll('#modalGen .opt').forEach(o => {
     o.addEventListener('click', () => {
       const gen = o.dataset.gen;
