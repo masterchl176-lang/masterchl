@@ -1042,7 +1042,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 </div>
 <p class="muted" style="margin-bottom:6px">Elige la app. Donde no hay cupo te aviso en cuanto se libere.</p>
 <div class="opts">
-<button class="opt didi" data-app="DiDi">DiDi<span class="cup"></span></button>
+<button class="opt didi" id="didiMaster" data-app="DiDi">DiDi<span class="cup"></span></button>
 <button class="opt cabify" data-app="Cabify">Cabify<span class="cup"></span></button>
 <button class="opt indrive" data-app="InDrive">InDrive<span class="cup"></span></button>
 <button class="opt uber" data-app="Uber">Uber<span class="cup"></span></button>
@@ -1078,15 +1078,17 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   m.addEventListener('click', e => { if (e.target === m) cerrar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
+  // DiDi abre su propia pantalla de hombre / mujer
+  document.getElementById('didiMaster').addEventListener('click', () => {
+    m.classList.remove('open');
+    document.getElementById('modalDidiGen').classList.add('open');
+    document.body.classList.add('modal-open');
+  });
+
   document.querySelectorAll('#modalMaster .opt').forEach(o => {
+    if (o.id === 'didiMaster') return;
     o.addEventListener('click', () => {
-     const app = o.dataset.app;
-      if (app === 'DiDi' && CUPOS[app]) {
-        m.classList.remove('open');
-        document.getElementById('modalDidiGen').classList.add('open');
-        document.body.classList.add('modal-open');
-        return;
-      }
+      const app = o.dataset.app;
       if (CUPOS[app]) {
         window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar una cuenta ' + app + ' del Master. Mando los requisitos.'), '_blank');
         cerrar();
