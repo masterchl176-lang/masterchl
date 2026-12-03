@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Panel de arrendatarios · Master CHL Oficial</title>
+<meta name="theme-color" content="#0a0c0a">
+<style>
+:root{--bg:#0a0c0a;--panel:#131813;--panel-2:#1a2018;--line:#2a3327;--line-hi:#3d4a37;--fg:#eef3ea;--muted:#a3b09c;--brand:#5bd12f;--brand-ink:#08130a;--warn:#f0b23c;--bad:#f06a5c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;padding-bottom:30px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:520px;margin:0 auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;color:var(--fg)}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:var(--bg)}
+h1{font-size:24px;font-weight:600;letter-spacing:-.4px;margin-bottom:6px}
+h2{font-size:17px;font-weight:600;margin:22px 0 8px}
+p{font-size:15px;color:var(--muted)}
+label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+input{width:100%;background:var(--panel-2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:16px;font-family:inherit}
+input:focus{outline:none;border-color:var(--brand)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:11px;padding:14px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:none;margin-top:20px}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line-hi);min-height:44px;font-size:14px;margin-top:0;width:auto;padding:10px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted);font-size:14px}
+.row b{font-weight:600;text-align:right}
+.cred{font-family:ui-monospace,Menlo,monospace;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:8px;word-break:break-all}
+.cred button{background:none;border:0;color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;padding:6px}
+.msg{font-size:14px;margin-top:14px;min-height:20px}
+.msg.err{color:var(--bad)}
+.msg.ok{color:var(--brand)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid}
+.pill.ok{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
+.pill.warn{color:var(--warn);border-color:#5a441c;background:#221a0b}
+.pill.bad{color:#f06a5c;border-color:#5c2a25;background:#22100d}
+ol{padding-left:20px;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+ol li::marker{color:var(--brand);font-weight:600}
+a.link{color:var(--brand);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><img src="logo.png" alt="">Master CHL</a>
+    <button class="btn ghost" id="salir" hidden>Cerrar sesión</button>
+  </header>
+
+  <section id="login">
+    <h1>Panel de arrendatarios</h1>
+    <p>Entra con el usuario y la contraseña que te dio el Master.</p>
+    <label for="email">Usuario</label>
+    <input id="email" type="email" placeholder="tunombre@masterchl.local" autocomplete="username">
+    <label for="pass">Contraseña</label>
+    <input id="pass" type="password" placeholder="Tu contraseña" autocomplete="current-password">
+    <button class="btn" id="entrar">Ingresar</button>
+    <p class="msg" id="msgLogin"></p>
+  </section>
+
+  <section id="panel" hidden>
+    <h1>Hola, <span id="nom"></span></h1>
+    <p id="estadoLinea" style="margin-top:8px"></p>
+
+    <div class="card">
+      <div class="row"><span>App</span><b id="app"></b></div>
+      <div class="row"><span>Vence</span><b id="vence"></b></div>
+      <div class="row"><span>Estado</span><b id="estado"></b></div>
+    </div>
+
+    <h2>Credenciales de la cuenta</h2>
+    <p>Con esto entras a la app. No cambies el correo ni la contraseña mientras el arriendo esté vigente.</p>
+    <div class="cred"><span id="usuario">—</span><button id="copiarUser">copiar</button></div>
+    <div class="cred"><span id="clave">••••••</span><button id="verClave">ver</button></div>
+
+    <h2>Qué necesito de ti</h2>
+    <ol>
+      <li>Captura de que la cuenta está activa.</li>
+      <li>Foto tuya de frente, con luz de día.</li>
+      <li>Foto junto al auto, con la patente visible.</li>
+      <li>Permiso de circulación vigente.</li>
+    </ol>
+
+    <h2>Soporte</h2>
+    <p>Si la cuenta falla o no puedes entrar, escribe por WhatsApp con captura del error.</p>
+    <a class="btn" id="waSoporte" target="_blank" rel="noopener">Escribir al Master</a>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  const URL_DB = 'https://srmtecyklxtroqozdmyr.supabase.co';
+  const KEY = 'sb_publishable_2ZbYLZfBjSk4BB9mymnmSA_tVFESXks';
+  const NUM = '56939229459';
+  const db = supabase.createClient(URL_DB, KEY);
+
+  const $ = id => document.getElementById(id);
+  const login = $('login'), panel = $('panel'), salir = $('salir'), msg = $('msgLogin');
+
+  async function cargar(user){
+    const { data, error } = await db.from('clientes').select('*').eq('user_id', user.id).maybeSingle();
+    if (error || !data) {
+      panel.hidden = false; login.hidden = true; salir.hidden = false;
+      $('nom').textContent = 'cliente';
+      $('estadoLinea').textContent = 'Tu cuenta no tiene ficha cargada. Escribe al Master para que la complete.';
+      return;
+    }
+    $('nom').textContent = data.nombre || 'cliente';
+    $('app').textContent = data.app || '—';
+    $('usuario').textContent = data.usuario_app || '—';
+    $('clave').textContent = data.clave_app || '—';
+    $('clave').dataset.real = data.clave_app || '—';
+    $('clave').dataset.oculto = '1';
+
+    const v = data.vence ? new Date(data.vence + 'T12:00:00') : null;
+    const dias = v ? Math.ceil((v - new Date()) / 86400000) : null;
+    $('vence').textContent = v ? v.toLocaleDateString('es-CL') : '—';
+
+    const est = $('estado');
+    est.className = 'pill';
+    if (!v || dias < 0) { est.classList.add('bad'); est.textContent = 'Vencido'; }
+    else if (dias <= 3) { est.classList.add('warn'); est.textContent = 'Vence en ' + dias + ' día(s)'; }
+    else { est.classList.add('ok'); est.textContent = 'Activo'; }
+
+    $('estadoLinea').textContent = dias !== null && dias >= 0
+      ? 'Tu arriendo está vigente. Quedan ' + dias + ' día(s).'
+      : 'Tu arriendo está vencido. Escribe al Master para renovar.';
+
+    $('waSoporte').href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent('Hola Master CHL, soy ' + (data.nombre || '') + ' y necesito ayuda con mi cuenta de ' + (data.app || '') + '.');
+    $('clave').textContent = '••••••';
+
+    panel.hidden = false; login.hidden = true; salir.hidden = false;
+  }
+
+  $('entrar').addEventListener('click', async () => {
+    msg.className = 'msg';
+    msg.textContent = 'Entrando...';
+    const { data, error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pass').value });
+    if (error) { msg.className = 'msg err'; msg.textContent = 'Usuario o contraseña incorrectos.'; return; }
+    msg.textContent = '';
+    cargar(data.user);
+  });
+
+  $('salir').addEventListener('click', async () => {
+    await db.auth.signOut();
+    panel.hidden = true; salir.hidden = true; login.hidden = false;
+    $('pass').value = '';
+  });
+
+  $('verClave').addEventListener('click', () => {
+    const c = $('clave');
+    c.textContent = c.dataset.oculto === '1' ? c.dataset.real : '••••••';
+    c.dataset.oculto = c.dataset.oculto === '1' ? '0' : '1';
+  });
+
+  $('copiarUser').addEventListener('click', () => {
+    navigator.clipboard.writeText($('usuario').textContent);
+    $('copiarUser').textContent = 'copiado';
+    setTimeout(() => $('copiarUser').textContent = 'copiar', 1200);
+  });
+
+  db.auth.getSession().then(({ data }) => { if (data.session) cargar(data.session.user); });
+})();
+</script>
+</body>
+</html>
