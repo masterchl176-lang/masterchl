@@ -943,22 +943,7 @@ body.modal-open{overflow:hidden}
   const actualizarCred = () => { document.getElementById('waCred').href = credMsg(); };
   document.getElementById('credUser').addEventListener('input', actualizarCred);
   document.getElementById('credPass').addEventListener('input', actualizarCred);
-  const db = supabase.createClient('https://srmtecyklxtroqozdmyr.supabase.co', 'sb_publishable_2ZbYLZfBjSk4BB9mymnmSA_tVFESXks');
-
-  document.getElementById('btnIngresar').addEventListener('click', async () => {
-    const ok = document.getElementById('credOk');
-    const u = document.getElementById('credUser').value.trim();
-    const p = document.getElementById('credPass').value;
-    if (!u || !p) { ok.textContent = 'Escribe tu usuario y contraseña.'; ok.classList.add('show'); return; }
-    const email = u.includes('@') ? u : u + '@masterchl.local';
-    ok.textContent = 'Entrando...';
-    ok.classList.add('show');
-    const { error } = await db.auth.signInWithPassword({ email: email, password: p });
-    if (error) { ok.textContent = 'Usuario o contraseña incorrectos.'; return; }
-    ok.textContent = 'Listo, abriendo tu panel...';
-    location.href = 'panel.html';
-  });
-
+  
   document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     o.addEventListener('click', () => {
       if (!acepto.checked) { termsErr.classList.add('show'); return; }
