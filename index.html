@@ -318,7 +318,7 @@ body.modal-open{overflow:hidden}
 <section id="servicios"><div class="wrap">
   <div class="head"><h2>Cuentas por aplicación</h2><p class="muted" style="margin-top:8px">Precios base. Cada caso se confirma antes de empezar, según ciudad y documentos.</p></div>
  <div class="grid">
-  <div class="card"><div class="cardtop"><span class="app">UBER</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor Uber</h3><p>Cuenta activa y lista para recibir viajes, con perfil y documentos cargados.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor Uber">Consultar</button></div>
+  <div class="card"><div class="cardtop"><span class="app">UBER</span><span class="chip no">Sin cupos</span></div><h3>Cuenta de conductor Uber</h3><p>Cuenta activa y lista para recibir viajes, con perfil y documentos cargados.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor Uber">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">DIDI</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor DiDi</h3><p>Activación completa para empezar a trabajar el mismo día de la entrega.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor DiDi">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">CABIFY</span><span class="chip no">Sin cupos</span></div><h3>Cuenta de conductor Cabify</h3><p>Alta verificada para operar en las ciudades donde la app está habilitada.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor Cabify">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">INDRIVE</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor InDrive</h3><p>Perfil creado y aprobado, con negociación de tarifa ya habilitada.</p><div class="price">desde 1000 <small class="cur">CUP</small></div><button class="btn sm" data-serv="Cuenta de conductor InDrive">Consultar</button></div>
@@ -758,7 +758,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 </div>
   <script>
 (function(){
-  const HAY_CUPOS = true;
+  const HAY_CUPOS = false;
 
   const card = [...document.querySelectorAll('.card')].find(c => {
     const a = c.querySelector('.app');
@@ -802,7 +802,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 </script>
   <script>
 (function(){
-  const HAY_CUPOS = true;
+  const HAY_CUPOS = false;
 
   const card = [...document.querySelectorAll('.card')].find(c => {
     const a = c.querySelector('.app');
@@ -1069,7 +1069,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 <script>
 (function(){
   // true = con cupo · false = sin cupo. Cambia solo estos valores.
-  const CUPOS = { DiDi: true, Cabify: false, InDrive: true, Uber: false };
+  const CUPOS = { DiDi: false, Cabify: false, InDrive: false, Uber: false };
   const m = document.getElementById('modalMaster');
   const mFull = document.getElementById('modalUber');
   const num = window.CHL_WA || '56955555555';
@@ -1124,7 +1124,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 <script>
 (function(){
   // true = con cupo · false = sin cupo. Cambia solo estos valores.
-  const CUPOS = { DiDi: true, Cabify: false, InDrive: false, Uber: false };
+  const CUPOS = { DiDi: false, Cabify: false, InDrive: false, Uber: false };
   const m = document.getElementById('modalIndep');
   const mFull = document.getElementById('modalUber');
   const num = window.CHL_WA || '56955555555';
@@ -1201,15 +1201,15 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   // true = con cupo · false = sin cupo. Cambia solo estos valores.
   const CUPOS = {
     master: {
-      DiDi:    { hombre: true,  mujer: false },
+      DiDi:    { hombre: false,  mujer: false },
       Cabify:  { hombre: false, mujer: false },
-      InDrive: { hombre: true,  mujer: false },
-      Uber:    { hombre: false, mujer: true }
+      InDrive: { hombre: false,  mujer: false },
+      Uber:    { hombre: false, mujer: false }
     },
     indep: {
       DiDi:    { hombre: false, mujer: false },
-      Cabify:  { hombre: true,  mujer: true },
-      InDrive: { hombre: true,  mujer: false },
+      Cabify:  { hombre: false,  mujer: false },
+      InDrive: { hombre: false,  mujer: false },
       Uber:    { hombre: false, mujer: false }
     }
   };
