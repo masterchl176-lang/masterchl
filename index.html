@@ -321,7 +321,7 @@ body.modal-open{overflow:hidden}
   <div class="card"><div class="cardtop"><span class="app">UBER</span><span class="chip no">Sin cupos</span></div><h3>Cuenta de conductor Uber</h3><p>Cuenta activa y lista para recibir viajes, con perfil y tu auto cancelas una vez entregada no pedimos adelantos.</p><div class="price">Precio solo se publica cuendo ahi cupos <small class="cur">CL</small></div><button class="btn sm" data-serv="Cuenta de conductor Uber">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">DIDI</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor DiDi</h3><p>Activación completa para empezar a trabajar cancelas una vez entregada no pedimos adelantos.</p><div class="price">Precio 80.000 <small class="cur">CL</small></div><button class="btn sm" data-serv="Cuenta de conductor DiDi">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">CABIFY</span><span class="chip no">Sin cupos</span></div><h3>Cuenta de conductor Cabify</h3><p>Alta verificada para operar en las ciudades donde la app está habilitada cancelas una vez entregada no pedimos adelantos.</p><div class="price">Precio solo se publica cuendo ahi cupos <small class="cur">CL</small></div><button class="btn sm" data-serv="Cuenta de conductor Cabify">Consultar</button></div>
-  <div class="card"><div class="cardtop"><span class="app">INDRIVE ORIGINAL</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor InDrive</h3><p>Perfil creado y aprobado, con perdil tuyo y auto tuyo cancelas una vez entregada no pedimos adelantos.</p><div class="price">Precio 100.000<small class="cur">CL</small></div><button class="btn sm" data-serv="Cuenta de conductor InDrive">Consultar</button></div>
+  <div class="card"><div class="cardtop"><span class="app">INDRIVE ORIGINAL</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor InDrive</h3><p>Perfil creado y aprobado, con perdil tuyo y auto tuyo cancelas una vez entregada no pedimos adelantos.</p><div class="price">Precio 100.000<small class="cur">CL</small></div><button class="btn sm" data-serv="Cuenta de conductor InDrive Fake">Consultar</button></div>
      <div class="card"><div class="cardtop"><span class="app">INDRIVE FAKE</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor InDrive Fake</h3><p>Perfil creado y aprobado, con perdil tuyo y auto tuyo cancelas una vez entregada no pedimos adelantos leer descripción bien.</p><div class="price">Precio 50.000<small class="cur">CL</small></div><button class="btn sm" data-serv="Cuenta de conductor InDrive">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">Cuentas disponibles</span><span class="chip no">Sin cupos</span></div><h3>Buscar cuenta en arriendo</h3><p>Por semanas o mes con requisitos por escrito y entrega en horas cuentas disponibles del masterchl o usuarios idependientes.</p><div class="price">desde 15000</div><button class="btn sm" data-serv="Arriendo de cuenta de conductor">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">RECUPERACIÓN</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta con reenvio de documentos o bloqueada</h3><p>Reviso el caso, y soluciono.</p><div class="price">precio ajustable a lo que te falte</div><button class="btn sm" data-serv="Recuperación de cuenta caída">Consultar</button></div>
@@ -848,7 +848,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 
   const card = [...document.querySelectorAll('.card')].find(c => {
     const a = c.querySelector('.app');
-    return a && a.textContent.trim().toUpperCase() === 'INDRIVE';
+    return a && a.textContent.trim().toUpperCase() === 'INDRIVE ORIGINAL';
   });
   const old = card && card.querySelector('button');
   if(!old) return;
@@ -864,6 +864,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   };
 
   const abrir = () => {
+    document.getElementById('waIndriveReq').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
     if (HAY_CUPOS) {
       mReq.classList.add('open');
     } else {
@@ -881,6 +882,28 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
   document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
+})();
+</script>
+  <script>
+(function(){
+  const old = document.querySelector('[data-serv="Cuenta de conductor InDrive Fake"]');
+  if(!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
+
+  const mReq = document.getElementById('modalIndriveReq');
+  const mFull = document.getElementById('modalUber');
+  const cerrar = () => { mReq.classList.remove('open'); mFull.classList.remove('open'); document.body.classList.remove('modal-open'); };
+
+  btn.addEventListener('click', () => {
+    document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive Fake. Mando las fotos de la lista de requisitos.');
+    mReq.classList.add('open');
+    document.body.classList.add('modal-open');
+  });
+  document.getElementById('cerrarIndriveReq').addEventListener('click', cerrar);
+  mFull.addEventListener('click', e => { if (e.target === mFull) cerrar(); });
+  mReq.addEventListener('click', e => { if (e.target === mReq) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 })();
 </script>
   <script>
@@ -1014,7 +1037,8 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 (function(){
   const card = [...document.querySelectorAll('.card')].find(c => {
     const a = c.querySelector('.app');
-    return a && a.textContent.trim().toUpperCase().includes('ARRIENDO');
+  const b = c.querySelector('button');
+    return b && b.dataset.serv === 'Arriendo de cuenta de conductor';eturn a && a.textContent.trim().toUpperCase().includes('ARRIENDO');
   });
   const old = card && card.querySelector('button');
   if(!old) return;
@@ -1053,9 +1077,9 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 </div>
 <p class="muted" style="margin-bottom:12px">Elige la app. Donde no hay cupo te aviso en cuanto se libere.</p>
 
-<div class="precio" id="dispPrecio">
+<div class="precio">
 <span class="tach">20.000</span>
-<b id="dispHoy">15.000</b>
+<b>15.000</b>
 <i>5% de descuento</i>
 </div>
 <div class="opts">
@@ -1197,6 +1221,14 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 </div>
 
 <script>
+  document.getElementById('waDisp').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero la cuenta de ' + appActual + ' disponible. En seguida le envío las fotos. No la arriende a otra persona por favor.');
+        const esMaster = origen === 'master';
+        const cajaPrecio = document.getElementById('dispPrecio');
+        cajaPrecio.classList.toggle('fijo', !esMaster);
+        document.getElementById('dispHoy').textContent = esMaster ? '15.000' : '20.000';
+        m.classList.remove('open');
+        mDisp.classList.add('open');
+        document.body.classList.add('modal-open');
 (function(){
   // CUPOS separados por origen: lo que toques en Master no mueve Independientes.
   // true = con cupo · false = sin cupo. Cambia solo estos valores.
@@ -1256,10 +1288,6 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   const cerrar = () => {
     m.classList.remove('open');
     mDisp.classList.remove('open');
-    const esMaster = origen === 'master';
-        const cajaPrecio = document.getElementById('dispPrecio');
-        cajaPrecio.classList.toggle('fijo', !esMaster);
-        document.getElementById('dispHoy').textContent = esMaster ? '15.000' : '20.000';
     mFull.classList.remove('open');
     caja.classList.remove('open');
     caja2.classList.remove('open');
