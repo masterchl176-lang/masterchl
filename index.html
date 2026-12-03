@@ -52,6 +52,10 @@ nav a:hover{color:var(--brand)}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line-hi)}
 .btn.ghost:hover{border-color:var(--brand);color:var(--brand);filter:none}
 .btn.sm{min-height:44px;padding:11px 16px;font-size:15px}
+  .btn.fb{background:#1877f2;color:#fff}
+.btn.tt{background:#0d0f11;color:#fff;border:1px solid #33383d}
+.btn.tt:hover{border-color:#25f4ee;color:#25f4ee;filter:none}
+.btn svg{width:20px;height:20px;flex:0 0 auto;fill:currentColor}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:26px}
 .metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 8px}
 .metric b{display:block;font-size:16px;font-weight:600;color:var(--fg)}
@@ -288,7 +292,8 @@ body.modal-open{overflow:hidden}
     <h1>Cuentas de conductor activas para Uber, DiDi, Cabify e InDrive</h1>
     <p class="lead">Creación, arriendo y recuperación de cuentas de conductor, con documentos listos y trato directo. Elige, revisa las guías y aplica tu descuento antes de escribir.</p>
     <div class="btns">
-      <a class="btn" id="heroWa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn fb" href="https://www.facebook.com/share/1FrjUtVrBu/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.5H7.4V14h2.7v8h3.4z"/></svg>Facebook</a>
+      <a class="btn tt" href="https://www.tiktok.com/@elmasterchl?_r=1&amp;_t=ZS-9Bk6nZdM4l3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M19.6 7.2a6.6 6.6 0 0 1-3.9-1.3v7.9a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.2a2.5 2.5 0 1 0 1.7 2.4V2h3a4.9 4.9 0 0 0 3.9 5.2z"/></svg>TikTok</a>
       <a class="btn ghost" href="#descuentos">Ver descuentos</a>
     </div>
     <div class="metrics">
@@ -409,7 +414,6 @@ body.modal-open{overflow:hidden}
 
   const saludo = 'Hola Master CHL, vengo de la página. ';
   const msgBase = saludo + 'Quiero información sobre cuentas de conductor.';
-  document.getElementById('heroWa').href = waLink(msgBase);
   document.getElementById('barWa').href = waLink(msgBase);
   document.getElementById('waFloat').href = waLink(msgBase);
   document.getElementById('socWa').href = waLink(saludo);
