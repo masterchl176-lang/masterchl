@@ -970,23 +970,16 @@ body.modal-open{overflow:hidden}
   document.getElementById('credUser').addEventListener('input', actualizarCred);
   document.getElementById('credPass').addEventListener('input', actualizarCred);
   
- document.querySelectorAll('#modalArrienda .opt').forEach(o => {
+document.querySelectorAll('#modalArriendo .opt').forEach(o => {
     o.addEventListener('click', () => {
-      if (o.classList.contains('master')) {
+      if (o.classList.contains('master') || o.classList.contains('indep')) {
         m.classList.remove('open');
-        document.getElementById('modalMaster').classList.add('open');
+        document.getElementById(o.classList.contains('master') ? 'modalMaster' : 'modalIndep').classList.add('open');
         document.body.classList.add('modal-open');
         return;
       }
-      if (!acepto.checked) { termsErr.classList.add('show'); return; }
-      termsErr.classList.remove('show');
-      document.getElementById('credApp').textContent = o.dataset.app;
-      document.getElementById('credUser').value = '';
-      document.getElementById('credPass').value = '';
-      document.getElementById('credOk').classList.remove('show');
-      actualizarCred();
-      mCred.classList.add('open');
-      document.body.classList.add('modal-open');
+      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar ' + o.dataset.tipo + '. ¿Qué tienes disponible?'), '_blank');
+      cerrar();
     });
   });
 })();
@@ -1093,6 +1086,67 @@ body.modal-open{overflow:hidden}
       } else {
         document.getElementById('fullApp').textContent = app;
         document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para una cuenta ' + app + '.');
+        m.classList.remove('open');
+        mFull.classList.add('open');
+        document.body.classList.add('modal-open');
+      }
+    });
+  });
+})();
+</script>
+  <div class="modal" id="modalIndep" role="dialog" aria-modal="true" aria-labelledby="tituloIndep">
+<div class="modal-in">
+<div class="modal-head">
+<h2 id="tituloIndep">Cuentas de independientes</h2>
+<button class="close" id="cerrarIndep" aria-label="Cerrar">×</button>
+</div>
+<p class="muted" style="margin-bottom:6px">Cuentas de otros dueños, verificadas antes de publicarlas. Donde no hay cupo te aviso en cuanto se libere.</p>
+<div class="opts">
+<button class="opt didi" data-app="DiDi">DiDi<span class="cup"></span></button>
+<button class="opt cabify" data-app="Cabify">Cabify<span class="cup"></span></button>
+<button class="opt indrive" data-app="InDrive">InDrive<span class="cup"></span></button>
+<button class="opt uber" data-app="Uber">Uber<span class="cup"></span></button>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  // true = con cupo · false = sin cupo. Cambia solo estos valores.
+  const CUPOS = { DiDi: true, Cabify: false, InDrive: false, Uber: false };
+  const m = document.getElementById('modalIndep');
+  const mFull = document.getElementById('modalUber');
+  const num = window.CHL_WA || '56955555555';
+
+  const pintar = () => {
+    document.querySelectorAll('#modalIndep .opt').forEach(o => {
+      const hay = !!CUPOS[o.dataset.app];
+      const cup = o.querySelector('.cup');
+      cup.textContent = hay ? 'Cupo disponible' : 'Cupo no disponible';
+      cup.className = 'cup ' + (hay ? 'ok' : 'no');
+    });
+  };
+  pintar();
+
+  const cerrar = () => {
+    m.classList.remove('open');
+    mFull.classList.remove('open');
+    document.body.classList.remove('modal-open');
+  };
+
+  document.getElementById('cerrarIndep').addEventListener('click', cerrar);
+  m.addEventListener('click', e => { if (e.target === m) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  document.querySelectorAll('#modalIndep .opt').forEach(o => {
+    o.addEventListener('click', () => {
+      const app = o.dataset.app;
+      if (CUPOS[app]) {
+        window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar una cuenta ' + app + ' de un usuario independiente. Mando los requisitos.'), '_blank');
+        cerrar();
+      } else {
+        document.getElementById('fullApp').textContent = app + ' · independiente';
+        document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para una cuenta ' + app + ' de un usuario independiente.');
         m.classList.remove('open');
         mFull.classList.add('open');
         document.body.classList.add('modal-open');
