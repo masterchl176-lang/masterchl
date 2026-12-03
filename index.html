@@ -232,6 +232,7 @@ body.modal-open{overflow:hidden}
 .precio .tach{font-size:16px;color:var(--muted);text-decoration:line-through}
 .precio b{font-size:27px;font-weight:700;color:var(--brand);line-height:1}
 .precio i{font-style:normal;font-size:11px;font-weight:600;color:#8fe06a;border:1px solid #2f5a1e;background:#12210c;border-radius:99px;padding:3px 9px;margin-left:auto}
+  .precio.fijo .tach,.precio.fijo i{display:none}
 </style>
 </head>
 <body>
@@ -1045,7 +1046,13 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 <h2 id="tituloMaster">Cuentas del Master</h2>
 <button class="close" id="cerrarMaster" aria-label="Cerrar">×</button>
 </div>
-<p class="muted" style="margin-bottom:6px">Elige la app. Donde no hay cupo te aviso en cuanto se libere.</p>
+<p class="muted" style="margin-bottom:12px">Elige la app. Donde no hay cupo te aviso en cuanto se libere.</p>
+
+<div class="precio" id="dispPrecio">
+<span class="tach">20.000</span>
+<b id="dispHoy">15.000</b>
+<i>5% de descuento</i>
+</div>
 <div class="opts">
 <button class="opt didi" id="didiMaster" data-app="DiDi">DiDi<span class="cup"></span></button>
 <button class="opt cabify" data-app="Cabify">Cabify<span class="cup"></span></button>
@@ -1097,8 +1104,11 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 <h2 id="tituloIndep">Cuentas de independientes</h2>
 <button class="close" id="cerrarIndep" aria-label="Cerrar">×</button>
 </div>
-<p class="muted" style="margin-bottom:6px">Cuentas de otros dueños, verificadas antes de publicarlas. Donde no hay cupo te aviso en cuanto se libere.</p>
-<div class="opts">
+<p class="muted" style="margin-bottom:12px">Cuentas de otros dueños, verificadas antes de publicarlas. Donde no hay cupo te aviso en cuanto se libere.</p>
+
+<div class="precio">
+<b>20.000</b>
+</div><div class="opts">
 <button class="opt didi" data-app="DiDi">DiDi<span class="cup"></span></button>
 <button class="opt cabify" data-app="Cabify">Cabify<span class="cup"></span></button>
 <button class="opt indrive" data-app="InDrive">InDrive<span class="cup"></span></button>
@@ -1241,6 +1251,10 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   const cerrar = () => {
     m.classList.remove('open');
     mDisp.classList.remove('open');
+    const esMaster = origen === 'master';
+        const cajaPrecio = document.getElementById('dispPrecio');
+        cajaPrecio.classList.toggle('fijo', !esMaster);
+        document.getElementById('dispHoy').textContent = esMaster ? '15.000' : '20.000';
     mFull.classList.remove('open');
     caja.classList.remove('open');
     caja2.classList.remove('open');
