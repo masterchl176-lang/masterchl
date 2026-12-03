@@ -1079,26 +1079,9 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
   // DiDi abre su propia pantalla de hombre / mujer
-  document.getElementById('didiMaster').addEventListener('click', () => {
-    m.classList.remove('open');
-    document.getElementById('modalDidiGen').classList.add('open');
-    document.body.classList.add('modal-open');
-  });
-
   document.querySelectorAll('#modalMaster .opt').forEach(o => {
-    if (o.id === 'didiMaster') return;
     o.addEventListener('click', () => {
-      const app = o.dataset.app;
-      if (CUPOS[app]) {
-        window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar una cuenta ' + app + ' del Master. Mando los requisitos.'), '_blank');
-        cerrar();
-      } else {
-        document.getElementById('fullApp').textContent = app;
-        document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para una cuenta ' + app + '.');
-        m.classList.remove('open');
-        mFull.classList.add('open');
-        document.body.classList.add('modal-open');
-      }
+      window.abrirGenero(o.dataset.app);
     });
   });
 })();
@@ -1162,39 +1145,56 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
       }
     });
   });
-})();
-</script>
-  <div class="modal" id="modalDidiGen" role="dialog" aria-modal="true" aria-labelledby="tituloDidiGen">
+})();<div class="modal" id="modalGen" role="dialog" aria-modal="true" aria-labelledby="tituloGen">
 <div class="modal-in">
 <div class="modal-head">
-<h2 id="tituloDidiGen">Cuenta DiDi</h2>
-<button class="close" id="cerrarDidiGen" aria-label="Cerrar">×</button>
+<h2 id="tituloGen">Cuenta <span id="genApp">DiDi</span></h2>
+<button class="close" id="cerrarGen" aria-label="Cerrar">×</button>
 </div>
 <p class="muted" style="margin-bottom:6px">Elige el tipo de cuenta que buscas.</p>
 <div class="opts">
-<button class="opt didi" data-gen="hombre">Cuenta DiDi para hombre<span class="cup"></span></button>
-<button class="opt didi" data-gen="mujer">Cuenta DiDi para mujer<span class="cup"></span></button>
+<button class="opt" data-gen="hombre"><span class="genlbl">Cuenta para hombre</span><span class="cup"></span></button>
+<button class="opt" data-gen="mujer"><span class="genlbl">Cuenta para mujer</span><span class="cup"></span></button>
 </div>
 </div>
 </div>
 
 <script>
 (function(){
-  // true = con cupo · false = sin cupo. Cambia solo estos valores.
-  const CUPOS = { hombre: true, mujer: false };
-  const m = document.getElementById('modalDidiGen');
+  // true = con cupo · false = sin cupo, por app y por tipo.
+  const CUPOS = {
+    DiDi:    { hombre: true,  mujer: false },
+    Cabify:  { hombre: false, mujer: false },
+    InDrive: { hombre: true,  mujer: false },
+    Uber:    { hombre: false, mujer: true }
+  };
+  const CLASE = { DiDi: 'didi', Cabify: 'cabify', InDrive: 'indrive', Uber: 'uber' };
+  const m = document.getElementById('modalGen');
   const mFull = document.getElementById('modalUber');
   const num = window.CHL_WA || '56955555555';
+  let appActual = 'DiDi';
 
   const pintar = () => {
-    document.querySelectorAll('#modalDidiGen .opt').forEach(o => {
-      const hay = !!CUPOS[o.dataset.gen];
+    document.querySelectorAll('#modalGen .opt').forEach(o => {
+      const hay = !!(CUPOS[appActual] || {})[o.dataset.gen];
       const cup = o.querySelector('.cup');
       cup.textContent = hay ? 'Cupo disponible' : 'Cupo no disponible';
       cup.className = 'cup ' + (hay ? 'ok' : 'no');
     });
   };
-  pintar();
+
+  window.abrirGenero = (app) => {
+    appActual = app;
+    document.getElementById('genApp').textContent = app;
+    document.querySelectorAll('#modalGen .opt').forEach(o => {
+      o.className = 'opt ' + (CLASE[app] || '');
+      o.querySelector('.genlbl').textContent = 'Cuenta ' + app + ' para ' + o.dataset.gen;
+    });
+    pintar();
+    document.getElementById('modalMaster').classList.remove('open');
+    m.classList.add('open');
+    document.body.classList.add('modal-open');
+  };
 
   const cerrar = () => {
     m.classList.remove('open');
@@ -1202,19 +1202,19 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     document.body.classList.remove('modal-open');
   };
 
-  document.getElementById('cerrarDidiGen').addEventListener('click', cerrar);
+  document.getElementById('cerrarGen').addEventListener('click', cerrar);
   m.addEventListener('click', e => { if (e.target === m) cerrar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
-  document.querySelectorAll('#modalDidiGen .opt').forEach(o => {
+  document.querySelectorAll('#modalGen .opt').forEach(o => {
     o.addEventListener('click', () => {
       const gen = o.dataset.gen;
-      if (CUPOS[gen]) {
-        window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar una cuenta DiDi para ' + gen + ' del Master. Mando los requisitos.'), '_blank');
+      if ((CUPOS[appActual] || {})[gen]) {
+        window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar una cuenta ' + appActual + ' para ' + gen + ' del Master. Mando los requisitos.'), '_blank');
         cerrar();
       } else {
-        document.getElementById('fullApp').textContent = 'DiDi · ' + gen;
-        document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para una cuenta DiDi para ' + gen + '.');
+        document.getElementById('fullApp').textContent = appActual + ' · ' + gen;
+        document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para una cuenta ' + appActual + ' para ' + gen + '.');
         m.classList.remove('open');
         mFull.classList.add('open');
         document.body.classList.add('modal-open');
