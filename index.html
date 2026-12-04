@@ -177,8 +177,6 @@ body.modal-open{overflow:hidden}
 .descbox p{margin:0 0 10px}
 .descbox p:last-child{margin-bottom:0}
 .descbox b{color:var(--brand)}
-.arriendo-aviso{background:var(--panel-2);border:1px dashed var(--line-hi);border-radius:12px;padding:12px 14px;margin:22px 0 4px;font-size:13.5px;color:var(--muted)}
-#bloqueArriendo{display:none}
   .modal-alert .modal-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(30px + env(safe-area-inset-bottom));border:none;max-width:560px}
 .alert-mark{width:74px;height:74px;border-radius:50%;border:2px solid #5a441c;background:#221a0b;color:#f0b23c;display:grid;place-items:center;font-size:38px;font-weight:700;margin-bottom:18px}
 .alert-big{font-size:clamp(40px,13vw,64px);line-height:.98;letter-spacing:-1.5px;font-weight:700;color:#f0b23c;margin:0 0 10px}
@@ -582,8 +580,6 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <details><summary>Cuánto demora el arriendo</summary><div class="body">Entre 6 y 12 horas desde el pago confirmado.</div></details>
     <details><summary>El permiso tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de mandar las fotos.</div></details>
 
-    <div class="arriendo-aviso" id="arriendoAviso">🔒 Cuentas en arriendo: sin cupo por ahora. Cuando se libere un cupo, aquí aparecen los requisitos.</div>
-    <div id="bloqueArriendo">
     <h3 style="margin:22px 0 4px">SOLO SI VAS A ARRENDAR ENVÍAS ESTAS FOTOS</h3>
     <div class="req"><h3><span class="num">1</span>Foto de ti</h3><p>Tu cara despejada, a luz de día y sin filtros.</p><img src="req-1.png" alt="Ejemplo de foto tuya"></div>
     <div class="req"><h3><span class="num">2</span>Foto junto al auto</h3><p>De pie al lado del vehículo, con la patente a la vista.</p><img src="req-6.png" alt="Ejemplo de persona junto al auto"></div>
@@ -591,7 +587,6 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Vigente, entero y plano, sin dedos encima.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
 
     <details style="margin-bottom:14px"><summary>Por qué estas fotos si solo se cambia el auto</summary><div class="body">Porque si con la cuenta cometen un delito o un fraude, yo sé qué persona la estaba usando.</div></details>
-    </div>
 
     <div class="modal-cta"><a class="btn" id="waUberReq" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
   </div>
@@ -625,23 +620,11 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Vigente, entero y plano, sin dedos encima.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
 
     <details style="margin-bottom:14px"><summary>Por qué estas fotos si solo se cambia el auto</summary><div class="body">Porque si con la cuenta cometen un delito o un fraude, yo sé qué persona la estaba usando.</div></details>
-    </div>
 
     <div class="modal-cta"><a class="btn" id="waCabifyReq" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
   </div>
-<script>
-(function(){
-  // true = hay cupos de arriendo · false = sin cupo. Cambia solo este valor.
- const HAY_ARRIENDO = false;
-  const bloques = document.querySelectorAll('#bloqueArriendo');
-  const avisos = document.querySelectorAll('.arriendo-aviso');
-  if (HAY_ARRIENDO) {
-    bloques.forEach(b => b.style.display = 'block');
-    avisos.forEach(a => a.style.display = 'none');
-  }
-})();
-</script>
-  <div class="modal" id="modalRecuReq" role="dialog" aria-modal="true" aria-labelledby="tituloRecuReq">
+</div>
+  <div class="modal" id="modalIndriveReq" role="dialog" aria-modal="true" aria-labelledby="tituloIndriveReq">
   <div class="modal-in">
     <div class="modal-head">
       <h2 id="tituloIndriveReq">Requisitos para cuenta InDrive</h2>
@@ -677,8 +660,6 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <details><summary>Se puede negociar la tarifa</summary><div class="body">Sí, en InDrive el pasajero propone y tú aceptas o contraofertas. La cuenta se entrega con esa función habilitada.</div></details>
     <details><summary>El permiso tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de mandar las fotos.</div></details>
 
-   <div class="arriendo-aviso" id="arriendoAviso">🔒 Cuentas en arriendo: sin cupo por ahora. Cuando se libere un cupo, aquí aparecen los requisitos.</div>
-    <div id="bloqueArriendo">
     <h3 style="margin:22px 0 4px">SOLO SI VAS A ARRENDAR ENVÍAS ESTAS FOTOS</h3>
     <div class="req"><h3><span class="num">1</span>Foto de ti</h3><p>Tu cara despejada, a luz de día y sin filtros.</p><img src="req-1.png" alt="Ejemplo de foto tuya"></div>
     <div class="req"><h3><span class="num">2</span>Foto junto al auto</h3><p>De pie al lado del vehículo, con la patente a la vista.</p><img src="req-6.png" alt="Ejemplo de persona junto al auto"></div>
@@ -686,15 +667,14 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Vigente, entero y plano, sin dedos encima.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
 
     <details style="margin-bottom:14px"><summary>Por qué estas fotos si solo se cambia el auto</summary><div class="body">Porque si con la cuenta cometen un delito o un fraude, yo sé qué persona la estaba usando.</div></details>
-    </div>
 
     <div class="modal-cta"><a class="btn" id="waIndriveReq" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
   </div>
 </div>
-  <div class="modal" id="modalIndriveReq" role="dialog" aria-modal="true" aria-labelledby="tituloIndriveReq">
+  <div class="modal" id="modalRecuReq" role="dialog" aria-modal="true" aria-labelledby="tituloRecuReq">
   <div class="modal-in">
     <div class="modal-head">
-      <h2 id="tituloIndriveReq">Requisitos para cuenta InDrive</h2>
+      <h2 id="tituloRecuReq">Requisitos para recuperar una cuenta</h2>
       <button class="close" id="cerrarRecuReq" aria-label="Cerrar">×</button>
     </div>
     <p class="muted" style="margin-bottom:18px">Manda todo junto. Sin la captura del error no puedo ni revisar el caso.</p>
