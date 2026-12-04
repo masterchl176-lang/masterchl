@@ -883,7 +883,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 
   const abrir = () => {
     document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
-    document.getElementById('descFake').style.display = 'none';
+})();
     if (HAY_CUPOS) {
       mReq.classList.add('open');
     } else {
@@ -918,10 +918,10 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   const mFull = document.getElementById('modalUber');
   const cerrar = () => { mReq.classList.remove('open'); mFull.classList.remove('open'); document.body.classList.remove('modal-open'); };
 
-  btn.addEventListener('click', () => {
+ btn.addEventListener('click', () => {
     document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive Fake. Mando las fotos de la lista de requisitos.');
+    document.getElementById('descFake').style.display = 'block';
     mReq.classList.add('open');
-    document.body.classList.add('modal-open');
   });
   document.getElementById('cerrarIndriveReq').addEventListener('click', cerrar);
   mFull.addEventListener('click', e => { if (e.target === mFull) cerrar(); });
