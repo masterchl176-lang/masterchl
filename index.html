@@ -86,6 +86,15 @@ section .head{max-width:560px}
 .botbar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3ea21e,#5bd12f)}
 .botmeta{display:flex;align-items:baseline;gap:8px;font-size:12px;color:var(--muted)}
 .botmeta b{font-size:20px;font-weight:700;color:var(--brand);line-height:1}
+.card-sell{grid-column:1/-1;border-color:#5a441c;background:linear-gradient(135deg,#1b1508,#0f120b)}
+.sellgrid{display:grid;gap:10px;margin-top:8px}
+@media(min-width:641px){.sellgrid{grid-template-columns:1fr 1fr}}
+.sellcity{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.25)}
+.sellcityname{display:block;font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
+.sellrow{display:flex;align-items:center;gap:7px;font-size:14px;padding:5px 0;border-top:1px dashed rgba(255,255,255,.08)}
+.selluser{display:flex;align-items:center;gap:6px;color:var(--fg);font-weight:600}
+.selluser svg{width:15px;height:15px;flex:0 0 auto;fill:var(--brand)}
+.cupolibre{color:var(--muted);font-style:italic}
 
 .about{display:flex;flex-direction:column;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-top:20px}
 .about svg,.about img{width:84px;height:84px;flex:0 0 auto;object-fit:cover;border-radius:50%;background:#0a0c0a}
@@ -363,6 +372,29 @@ body.modal-open{overflow:hidden}
 <div class="botbar"><span style="width:80%"></span></div>
 <div class="botmeta"><b>80%</b><span>armado · sé de los primeros revendedores</span></div>
 <button class="btn sm" data-serv="Robot revendedor">Consultar</button></div>
+  <div class="card card-sell"><div class="cardtop"><span class="app">VENDEDORES</span><span class="chip ok">Verificados</span></div><h3>Vendedores oficialmente verificados</h3><p>Revisados y con respaldo del Master CHL. Compra con ellos sin riesgo: cada venta queda respaldada.</p>
+<div class="sellgrid">
+<div class="sellcity"><span class="sellcityname">Iquique</span>
+<div class="sellrow"><span class="selluser"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.5 1.7-1 2.8 1 2.8-2.5 1.7-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3.1 15.9l1-2.8-1-2.8 2.5-1.7 1-2.8 3 .2z"/><path d="M8.6 12.2l2.2 2.2 4.4-4.6" fill="none" stroke="#08130a" stroke-width="2" stroke-linecap="round"/></svg>@orlando</span></div>
+<div class="sellrow"><span class="cupolibre">Cupo libre</span></div>
+<div class="sellrow"><span class="cupolibre">Cupo libre</span></div>
+</div>
+<div class="sellcity"><span class="sellcityname">Antofagasta</span>
+<div class="sellrow"><span class="cupolibre">Cupo libre</span></div>
+<div class="sellrow"><span class="cupolibre">Cupo libre</span></div>
+</div>
+<div class="sellcity"><span class="sellcityname">Santiago</span>
+<div class="sellrow"><span class="cupolibre">Cupo libre</span></div>
+<div class="sellrow"><span class="cupolibre">Cupo libre</span></div>
+</div>
+<div class="sellcity"><span class="sellcityname">La Serena</span>
+<div class="sellrow"><span class="cupolibre">Cupo libre</span></div>
+<div class="sellrow"><span class="cupolibre">Cupo libre</span></div>
+</div>
+</div>
+</div>
+</div>
+</div></section>
 </div>
 </div></section>
 
