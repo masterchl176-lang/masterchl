@@ -1523,5 +1523,36 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   });
 })();
 </script>
+<script>
+(function(){
+  const grid = document.querySelector('.card-sell .sellgrid');
+  if(!grid) return;
+  const db = supabase.createClient('https://srmtecyklxtroqozdmyr.supabase.co','sb_publishable_2ZbYLZfBjSk4BB9mymnmSA_tVFESXks');
+  const CIUDADES = ['Iquique','Antofagasta','Santiago','La Serena'];
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const AVATAR = '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4 0-7 2-7 4.5V20h14v-1.5c0-2.5-3-4.5-7-4.5Z"/></svg>';
+  const CHECK = '<svg class="check" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.5 1.7-1 2.8 1 2.8-2.5 1.7-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8L3.1 15.9l1-2.8-1-2.8 2.5-1.7 1-2.8 3 .2z"/><path d="M8.6 12.2l2.2 2.2 4.4-4.6" fill="none" stroke="#08130a" stroke-width="2" stroke-linecap="round"/></svg>';
+  const libre = () => '<div class="sellrow libre"><span class="avatar">' + AVATAR + '</span><span class="selluser"><b>Cupo libre</b><span>—</span></span>' + CHECK + '</div>';
+  const fila = v => {
+    const u = (v.usuario || '').replace(/^@/, '');
+    const ava = v.foto_url
+      ? '<span class="avatar"><img src="' + esc(v.foto_url) + '" alt="" loading="lazy"></span>'
+      : '<span class="avatar">' + AVATAR + '</span>';
+    return '<div class="sellrow">' + ava + '<span class="selluser"><b>@' + esc(u || 'vendedor') + '</b><span>' + esc(v.telefono || '—') + '</span></span>' + CHECK + '</div>';
+  };
+  db.from('vendedores').select('usuario,telefono,ciudad,foto_url').eq('activo', true).then(({ data }) => {
+    if (!data) return;
+    const porCiudad = {};
+    data.forEach(v => { const c = v.ciudad || 'Otra'; (porCiudad[c] = porCiudad[c] || []).push(v); });
+    const lista = CIUDADES.concat(Object.keys(porCiudad).filter(c => CIUDADES.indexOf(c) === -1));
+    grid.innerHTML = lista.map(c => {
+      const gente = porCiudad[c] || [];
+      const huecos = Math.max(0, 3 - gente.length);
+      return '<div class="sellcity"><span class="sellcityname">' + esc(c) + '</span>' +
+        gente.slice(0, 3).map(fila).join('') + libre().repeat(huecos) + '</div>';
+    }).join('');
+  });
+})();
+</script>
 </body>
 </html>
