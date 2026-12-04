@@ -254,6 +254,8 @@ body.modal-open{overflow:hidden}
   .credapp{display:inline-block;font-size:12px;font-weight:600;color:var(--brand);border:1px solid var(--line-hi);border-radius:99px;padding:4px 11px;margin-bottom:14px}
   .credok{display:none;font-size:13px;color:var(--brand);margin-top:10px}
 .credok.show{display:block}
+.credalt{font-size:13px;color:var(--muted);margin:-6px 0 20px}
+.linklike{background:none;border:0;padding:0;font:inherit;font-size:13px;color:var(--brand);text-decoration:underline;cursor:pointer}
 .hook{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(135deg,#12210c,#0e150f);border:1px solid #2f5a1e;border-radius:14px;padding:14px;margin-top:18px;box-shadow:0 0 24px rgba(91,209,47,.07) inset}
 .hook-ico{width:42px;height:42px;flex:0 0 auto;border-radius:50%;background:#1b2a12;border:1px solid #3a6a24;display:grid;place-items:center;font-size:21px;line-height:1}
 .hook b{display:block;font-size:15px;color:var(--fg);line-height:1.3}
@@ -823,6 +825,8 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
       <p class="credok" id="credOk"></p>
     </div>
 
+    <p class="credalt">¿Eres vendedor autorizado? <button type="button" class="linklike" id="irVend">Entra a tu panel de vendedor</button></p>
+
     <h3 class="credsub">Si no tienes usuario y contraseña</h3>
     <ol class="credlist">
       <li>Solo los verificados por el masterchl pueden tener acceso, si no tienes usuario y contraseña para entrar al panel de arrendatarios, pídeselos al Master.</li>
@@ -833,7 +837,37 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <div class="modal-cta"><a class="btn" id="waCred" target="_blank" rel="noopener">Pedir usuario y contraseña por WhatsApp</a></div>
   </div>
 </div>
-  <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
+  <div class="modal" id="modalVendCred" role="dialog" aria-modal="true" aria-labelledby="tituloVendCred">
+  <div class="modal-in">
+    <div class="modal-head">
+      <h2 id="tituloVendCred">Inscribe tu usuario y contraseña de vendedor</h2>
+      <button class="close" id="cerrarVendCred" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="credapp">Panel de vendedor autorizado</div>
+
+    <div class="credform">
+      <label for="vendUser">Usuario</label>
+      <input id="vendUser" type="text" placeholder="Tu usuario de vendedor" autocomplete="username">
+      <label for="vendPass">Contraseña</label>
+      <input id="vendPass" type="password" placeholder="Tu contraseña" autocomplete="current-password">
+      <button class="btn" id="btnIngresarVend" type="button" style="margin-top:14px">Ingresar</button>
+      <p class="credok" id="vendOk"></p>
+    </div>
+
+    <p class="credalt">¿Eres arrendatario? <button type="button" class="linklike" id="irRent">Entra a tu panel de arrendatario</button></p>
+
+    <h3 class="credsub">Si no tienes usuario y contraseña de vendedor</h3>
+    <ol class="credlist">
+      <li>Solo los vendedores verificados por el Master CHL tienen acceso a este panel.</li>
+      <li>Manda al WhatsApp captura de tu perfil y de una venta entregada, más una foto tuya, para que te verifique.</li>
+      <li>Pasada la verificación te genero un usuario y una contraseña únicos y quedas publicado en la tarjeta de vendedores de tu ciudad.</li>
+    </ol>
+
+    <div class="modal-cta"><a class="btn" id="waVendCred" target="_blank" rel="noopener">Pedir usuario y contraseña por WhatsApp</a></div>
+  </div>
+</div>
+<div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
   <div class="modal-in">
     <button class="close" id="cerrarUber" aria-label="Cerrar">×</button>
     <div class="alert-mark">!</div>
@@ -1427,6 +1461,65 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
         document.body.classList.add('modal-open');
       }
     });
+  });
+})();
+</script>
+<script>
+(function(){
+  const old = document.querySelector('[data-serv="Vendedor autorizado"]');
+  if(!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
+
+  const m = document.getElementById('modalVendCred');
+  const mRent = document.getElementById('modalCred');
+  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
+  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
+
+  btn.addEventListener('click', abrir);
+  document.getElementById('cerrarVendCred').addEventListener('click', cerrar);
+  m.addEventListener('click', e => { if (e.target === m) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  const num = window.CHL_WA || '56955555555';
+  document.getElementById('waVendCred').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero ser vendedor autorizado y necesito usuario y contraseña para el panel.');
+
+  const db = supabase.createClient('https://srmtecyklxtroqozdmyr.supabase.co', 'sb_publishable_2ZbYLZfBjSk4BB9mymnmSA_tVFESXks');
+
+  const entrar = async () => {
+    const ok = document.getElementById('vendOk');
+    const u = document.getElementById('vendUser').value.trim();
+    const p = document.getElementById('vendPass').value;
+    if (!u || !p) { ok.textContent = 'Escribe tu usuario y contraseña.'; ok.classList.add('show'); return; }
+    const email = u.includes('@') ? u : u + '@masterchl.local';
+    ok.textContent = 'Entrando...';
+    ok.classList.add('show');
+    const { error } = await db.auth.signInWithPassword({ email: email, password: p });
+    if (error) { ok.textContent = 'Usuario o contraseña incorrectos.'; return; }
+    ok.textContent = 'Listo, abriendo tu panel...';
+    location.href = 'panelvendedor.html';
+  };
+
+  document.getElementById('btnIngresarVend').addEventListener('click', entrar);
+  document.getElementById('vendPass').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
+
+  document.getElementById('irRent').addEventListener('click', () => {
+    cerrar();
+    document.getElementById('credApp').textContent = 'Mi cuenta';
+    document.getElementById('credUser').value = '';
+    document.getElementById('credPass').value = '';
+    document.getElementById('credOk').classList.remove('show');
+    mRent.classList.add('open');
+    document.body.classList.add('modal-open');
+    document.getElementById('credUser').focus();
+  });
+
+  document.getElementById('irVend').addEventListener('click', () => {
+    mRent.classList.remove('open');
+    document.getElementById('credUser').value = '';
+    document.getElementById('credPass').value = '';
+    document.getElementById('credOk').classList.remove('show');
+    abrir();
   });
 })();
 </script>
