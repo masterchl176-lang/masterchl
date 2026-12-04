@@ -883,7 +883,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 
   const abrir = () => {
     document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
-})();
+    document.getElementById('descFake').style.display = 'none';
     if (HAY_CUPOS) {
       mReq.classList.add('open');
     } else {
@@ -900,7 +900,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   mReq.addEventListener('click', e => { if (e.target === mReq) cerrar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
-  document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive Fake. Mando las fotos de la lista de requisitos.');
+  document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
 })();
 </script>
   <script>
