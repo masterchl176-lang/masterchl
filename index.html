@@ -646,8 +646,6 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 <p>¿Cuál quieres? Tienes tres opciones y me dices para el siguiente paso, o si no te interesa, por último responde "gracias por la explicación" 🙂 ATT EL MASTER DE CUENTAS 🤖</p>
 </div>
 
-    <div class="req"><h3><span class="num">1</span>Foto de frente</h3>
-
     <div class="req"><h3><span class="num">1</span>Foto de frente</h3><p>Selfie de frente, cara despejada, sin lentes, gorra ni filtros.</p><img src="req-1.png" alt="Ejemplo de foto de frente"></div>
     <div class="req"><h3><span class="num">2</span>Misma persona, otra ropa</h3><p>Dos o tres fotos con poleras de distinto color, mismo encuadre.</p><img src="req-2.png" alt="Ejemplo de foto con otra ropa"></div>
     <div class="req"><h3><span class="num">3</span>Foto del auto</h3><p>De frente y de lado, con la patente visible, a luz de día.</p><img src="req-3.png" alt="Ejemplo de foto del auto"></div>
@@ -903,7 +901,6 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
   document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive Fake. Mando las fotos de la lista de requisitos.');
-    document.getElementById('descFake').style.display = 'block';
 })();
 </script>
   <script>
@@ -1231,7 +1228,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 <div class="precio" id="dispPrecio">
 <span class="tach">20.000</span>
 <b id="dispHoy">15.000</b>
-<i>5% de descuento</i>
+<i>25% de descuento</i>
 </div>
 
 <h3 style="margin:22px 0 10px">Requisitos para enviar</h3>
