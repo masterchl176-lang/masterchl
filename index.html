@@ -173,6 +173,10 @@ body.modal-open{overflow:hidden}
 .info div:last-child{border-bottom:0;padding-bottom:0}
 .info span{color:var(--muted)}
 .info b{font-weight:600;text-align:right}
+.descbox{display:none;background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:12px;padding:14px;margin-bottom:18px;font-size:14px;line-height:1.55;color:var(--fg)}
+.descbox p{margin:0 0 10px}
+.descbox p:last-child{margin-bottom:0}
+.descbox b{color:var(--brand)}
   .modal-alert .modal-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(30px + env(safe-area-inset-bottom));border:none;max-width:560px}
 .alert-mark{width:74px;height:74px;border-radius:50%;border:2px solid #5a441c;background:#221a0b;color:#f0b23c;display:grid;place-items:center;font-size:38px;font-weight:700;margin-bottom:18px}
 .alert-big{font-size:clamp(40px,13vw,64px);line-height:.98;letter-spacing:-1.5px;font-weight:700;color:#f0b23c;margin:0 0 10px}
@@ -628,6 +632,22 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     </div>
     <p class="muted" style="margin-bottom:18px">Manda todo junto y en el orden de la lista. Cada foto nítida, sin recortes ni dedos encima. Si algo no lo tienes, pregunta antes de enviar.</p>
 
+<div class="descbox" id="descFake">
+<p><b>DESCRIPCIÓN</b></p>
+<p>HOLA, TE EXPLICO PARA QUE NO TE ESTAFEN OTROS QUE TE ENGAÑAN. YO TE DIGO LA VERDAD SOBRE LAS CUENTAS INDRIVE. LEE POR FAVOR DETALLADAMENTE.</p>
+<p>📋 CONOCE LAS 3 MODALIDADES DISPONIBLES ACTUALMENTE EN CHILE 🇨🇱<br>Aquí te explico los precios, condiciones y diferencias de cada una, para que elijas la que más te convenga.</p>
+<p>⏱️ CUENTA INDRIVE FAKE 50 MIL: la tienes lista en 3 a 7 días o menos y empiezas a trabajar en unos días o la semana. Queda a tu nombre, con tu foto, tu auto y tu ciudad.</p>
+<p>⚠️ Consecuencias: ❌ no es posible cambiar de auto ni de ciudad, si lo haces la cuenta se borra o falla ❌ y tienes que crear o pagar una cuenta de nuevo. También puede durar un año máximo antes de que el sistema de InDrive la detecte, o puede durar menos, como 1 mes, y si no la usas muchos días puede que el sistema detecte la cuenta fake y te pida los documentos de nuevo. (Ojo: si no cambias de auto ni de ciudad y además la usas todos los días, la cuenta funciona normal 🫠 pero si fallas en algo el sistema la detecta ❌ y luego falla tu cuenta ❌❌❌) ⚠️ POR ESO NO ES GARANTIZADA POR MÍ. En resumen: es una cuenta mal creada, que en cualquier momento fallará, o que el sistema de InDrive ya está detectando estos días y las da de baja 🔒</p>
+<p>✅ CUENTA INDRIVE ORIGINAL 100 MIL: la tienes lista en 1 mes o menos y queda a tu nombre, con tu foto, tu auto, tu ciudad. Aquí no tienes ninguna consecuencia: puedes cambiar de auto las veces que quieras y también de ciudad las veces que necesites ir a otra. La cuenta es 100% garantizada, nunca más vas a tener que crearte otra, y si no la usas en días, meses o años igual no habrá problema: la abres y sigue funcionando 🥳 El sistema de InDrive verá una cuenta original y estará todo normal ✅ con esta cuenta no tendrás problemas de reenvío de documentos, etc. 🔓</p>
+<p>🤖 YA QUE SOY EL ÚNICO QUE SABE CREARLAS ✅ Los demás 💩 que hacen cuentas 💩 solo saben la fake ❌ y ya es fácil, pero es una estafa para la gente ❌</p>
+<p>(OJO) (OJO) (OJO) ❌❌❌ Ahora todos los creadores te hacen la cuenta fake 💩 con el mismo precio de una cuenta original 🥇 y sin decirte las consecuencias, ya que es un buen negocio porque vuelves a pedir otra cuenta cada vez que falla 🫰 Solo que yo te digo la verdad, porque yo puedo crear ambas cuentas: la fake y la original. Por ese motivo ves que hay muchas personas buscando crearse cuentas todos los días, ya que son engañados con esas cuentas fake.</p>
+<p>AQUÍ TE EXPLIQUÉ TODO DETALLADO Y TÚ ERES LIBRE DE ELEGIR Y TAMBIÉN DE ESCOGER CON QUIÉN HACES TU CUENTA. TAMBIÉN TENEMOS LA OPCIÓN DE CUENTA INDRIVE EN ARRIENDO, PRECIO: 15 MIL POR 7 DÍAS. POR DÍA PUEDES GENERAR 80 MIL O MÁS Y NO PERDER DÍAS SIN TRABAJO.</p>
+<p>(IMPORTANTE: PARA LA CREACIÓN DE CUENTA NO NECESITO ADELANTO, PERO PARA LAS DE ARRIENDO SÍ SON LOS 15 MIL A LA HORA DE ENTREGA. EXPLICO: YA MUCHOS LA USAN Y DESPUÉS NO CANCELAN)</p>
+<p>¿Cuál quieres? Tienes tres opciones y me dices para el siguiente paso, o si no te interesa, por último responde "gracias por la explicación" 🙂 ATT EL MASTER DE CUENTAS 🤖</p>
+</div>
+
+    <div class="req"><h3><span class="num">1</span>Foto de frente</h3>
+
     <div class="req"><h3><span class="num">1</span>Foto de frente</h3><p>Selfie de frente, cara despejada, sin lentes, gorra ni filtros.</p><img src="req-1.png" alt="Ejemplo de foto de frente"></div>
     <div class="req"><h3><span class="num">2</span>Misma persona, otra ropa</h3><p>Dos o tres fotos con poleras de distinto color, mismo encuadre.</p><img src="req-2.png" alt="Ejemplo de foto con otra ropa"></div>
     <div class="req"><h3><span class="num">3</span>Foto del auto</h3><p>De frente y de lado, con la patente visible, a luz de día.</p><img src="req-3.png" alt="Ejemplo de foto del auto"></div>
@@ -865,6 +885,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 
   const abrir = () => {
     document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
+    document.getElementById('descFake').style.display = 'none';
     if (HAY_CUPOS) {
       mReq.classList.add('open');
     } else {
@@ -881,7 +902,8 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   mReq.addEventListener('click', e => { if (e.target === mReq) cerrar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
-  document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
+  document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive Fake. Mando las fotos de la lista de requisitos.');
+    document.getElementById('descFake').style.display = 'block';
 })();
 </script>
   <script>
