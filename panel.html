@@ -54,11 +54,20 @@ a.link{color:var(--brand);font-size:14px}
     <h1>Panel de arrendatarios</h1>
     <p>Entra con el usuario y la contraseña que te dio el Master.</p>
     <label for="email">Usuario</label>
-    <input id="email" type="email" placeholder="tunombre@masterchl.local" autocomplete="username">
+   <input id="email" type="text" placeholder="tunombre o tunombre@masterchl.local" autocomplete="username">
     <label for="pass">Contraseña</label>
     <input id="pass" type="password" placeholder="Tu contraseña" autocomplete="current-password">
-    <button class="btn" id="entrar">Ingresar</button>
+   <button class="btn" id="entrar">Ingresar</button>
     <p class="msg" id="msgLogin"></p>
+    <p style="margin-top:16px"><a class="link" href="index.html#vendedor">¿Eres vendedor autorizado? Entra a tu panel de vendedor</a></p>
+  </section>
+
+  <section id="sinFicha" hidden>
+    <h1>No tienes ficha de arrendatario</h1>
+    <p>Tu usuario existe, pero no tiene una cuenta en arriendo asociada. Pídeme la ficha por WhatsApp y te agrego.</p>
+    <a class="btn" id="waFicha" target="_blank" rel="noopener">Pedir mi ficha por WhatsApp</a>
+    <p style="margin-top:18px"><a class="link" href="index.html#vendedor">¿Eres vendedor autorizado? Entra a tu panel de vendedor</a></p>
+    <button class="btn ghost" id="salir2" style="margin-top:14px">Cerrar sesión</button>
   </section>
 
   <section id="panel" hidden>
@@ -101,13 +110,15 @@ a.link{color:var(--brand);font-size:14px}
   const $ = id => document.getElementById(id);
   const login = $('login'), panel = $('panel'), salir = $('salir'), msg = $('msgLogin');
 
+ const sinFicha = $('sinFicha');
+
   async function cargar(user){
     const { data, error } = await db.from('clientes').select('*').eq('user_id', user.id).maybeSingle();
     if (error || !data) {
-      panel.hidden = false; login.hidden = true; salir.hidden = false;
-      $('nom').textContent = 'cliente';
-      $('estadoLinea').textContent = 'Tu cuenta no tiene ficha cargada. Escribe al Master para que la complete.';
+      sinFicha.hidden = false; login.hidden = true; salir.hidden = false;
+      $('waFicha').href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent('Hola Master CHL, quiero una cuenta en arriendo y necesito mi ficha de arrendatario.');
       return;
+    }
     }
     $('nom').textContent = data.nombre || 'cliente';
     $('app').textContent = data.app || '—';
@@ -136,19 +147,28 @@ a.link{color:var(--brand);font-size:14px}
     panel.hidden = false; login.hidden = true; salir.hidden = false;
   }
 
-  $('entrar').addEventListener('click', async () => {
+ const entrar = async () => {
+    const u = $('email').value.trim();
+    const p = $('pass').value;
     msg.className = 'msg';
+    if (!u || !p) { msg.className = 'msg err'; msg.textContent = 'Escribe tu usuario y contraseña.'; return; }
     msg.textContent = 'Entrando...';
-    const { data, error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('pass').value });
+    const email = u.includes('@') ? u : u + '@masterchl.local';
+    const { data, error } = await db.auth.signInWithPassword({ email: email, password: p });
     if (error) { msg.className = 'msg err'; msg.textContent = 'Usuario o contraseña incorrectos.'; return; }
     msg.textContent = '';
     cargar(data.user);
-  });
+  };
 
-  $('salir').addEventListener('click', async () => {
+  $('entrar').addEventListener('click', entrar);
+  $('pass').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
+
+  const salirAhora = async () => {
     await db.auth.signOut();
     location.replace('index.html');
-  });
+  };
+  $('salir').addEventListener('click', salirAhora);
+  $('salir2').addEventListener('click', salirAhora);
 
   $('verClave').addEventListener('click', () => {
     const c = $('clave');
