@@ -856,7 +856,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
       <p class="credok" id="vendOk"></p>
     </div>
 
-    <p class="credalt">¿Eres arrendatario? <button type="button" class="linklike" id="irRent">Entra a tu panel de arrendatario</button></p>
+    <p class="credalt" id="rentLink">¿Eres arrendatario? <button type="button" class="linklike" id="irRent">Entra a tu panel de arrendatario</button></p>
 
     <h3 class="credsub">Si no tienes usuario y contraseña de vendedor</h3>
     <ol class="credlist">
@@ -1522,6 +1522,10 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     document.getElementById('credOk').classList.remove('show');
     abrir();
   });
+
+  const enlaceRent = document.getElementById('rentLink');
+  const cardRent = document.querySelector('[data-serv="Arrienda tu cuenta"]');
+  if (enlaceRent && (!cardRent || cardRent.closest('[hidden]'))) enlaceRent.hidden = true;
 
   if (location.hash === '#vendedor') abrir();
 })();
