@@ -858,14 +858,14 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 
     <p class="credalt" id="rentLink">¿Eres arrendatario? <button type="button" class="linklike" id="irRent">Entra a tu panel de arrendatario</button></p>
 
-    <h3 class="credsub">Si no tienes usuario y contraseña de vendedor</h3>
-    <ol class="credlist">
+   <h3 class="credsub" hidden>Si no tienes usuario y contraseña de vendedor</h3>
+    <ol class="credlist" hidden>
       <li>Solo los vendedores verificados por el Master CHL tienen acceso a este panel.</li>
       <li>Manda al WhatsApp captura de tu perfil y de una venta entregada, más una foto tuya, para que te verifique.</li>
       <li>Pasada la verificación te genero un usuario y una contraseña únicos y quedas publicado en la tarjeta de vendedores de tu ciudad.</li>
     </ol>
 
-    <div class="modal-cta"><a class="btn" id="waVendCred" target="_blank" rel="noopener">Pedir usuario y contraseña por WhatsApp</a></div>
+    <div class="modal-cta" hidden><a class="btn" id="waVendCred" target="_blank" rel="noopener">Pedir usuario y contraseña por WhatsApp</a></div>
   </div>
 </div>
 <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
