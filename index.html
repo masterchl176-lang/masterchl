@@ -17,6 +17,7 @@
   --max:780px; --r:14px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 h1,h2,h3,p,ul{margin:0}
@@ -358,7 +359,7 @@ body.modal-open{overflow:hidden}
      <div class="card"><div class="cardtop"><span class="app">INDRIVE FAKE</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor InDrive Fake</h3><p>Perfil creado y aprobado, con tu foto de perfil y auto tuyo, tu cancelas una vez entregada no pedimos adelantos leer descripción bien.</p><div class="price">Precio 50.000<small class="cur">CL</small></div><button class="btn sm" data-serv="Cuenta de conductor InDrive Fake">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">Cuentas disponibles</span><span class="chip no">Sin cupos</span></div><h3>Buscar cuenta en arriendo</h3><p>Por semanas o mes con requisitos por escrito y entrega en horas cuentas disponibles del masterchl o usuarios idependientes.</p><div class="price">desde 15000</div><button class="btn sm" data-serv="Arriendo de cuenta de conductor">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">RECUPERACIÓN</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta caida o con reenvio de documentos o bloqueada</h3><p>Reviso el caso, y te digo si tiene solucionon o no no se cobra nada la revision totalmente gratis.</p><div class="price">precio ajustable</div><button class="btn sm" data-serv="Recuperación de cuenta caída">Consultar</button></div>
-   <div class="card"><div class="cardtop"><span class="app">ARRIENDA TU CUENTA</span><span class="chip ok">Cupos disponibles</span></div><h3>Gana con la cuenta que no usas</h3><p>Si tienes DiDi, Cabify, InDrive o Uber parada, ponla a trabajar. Tú recibes 15.000 y nosotros nos encargamos de la verificación y el soporte, sin molestarte totalemte transparentes en todo.</p><div class="price">recibes 15.000 <small>semanal</small></div><button class="btn sm" data-serv="Arrienda tu cuenta">Consultar</button></div>
+   <div class="card" hidden><div class="cardtop"><span class="app">ARRIENDA TU CUENTA</span><span class="chip ok">Cupos disponibles</span></div><h3>Gana con la cuenta que no usas</h3><p>Si tienes DiDi, Cabify, InDrive o Uber parada, ponla a trabajar. Tú recibes 15.000 y nosotros nos encargamos de la verificación y el soporte, sin molestarte totalemte transparentes en todo.</p><div class="price">recibes 15.000 <small>semanal</small></div><button class="btn sm" data-serv="Arrienda tu cuenta">Consultar</button></div>
 <<div class="card card-bot"><div class="cardtop"><span class="app">VENDEDOR AUTORIZADO</span><span class="chip bot">En construcción</span></div><h3>Construyendo nuestro robot</h3><p>Sé revendedor: ingresa y obtén descuentos para ventas potenciales. Gana dinero revendiendo el bot.</p>
 <div class="botfig">
 <svg viewBox="0 0 220 150" role="img" aria-label="Robot en construcción al 80%">
