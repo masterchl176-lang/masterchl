@@ -1170,26 +1170,35 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   const btn = old.cloneNode(true);
   old.replaceWith(btn);
 
-  const m = document.getElementById('modalArriendo');
-  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
-  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
+ const m = document.getElementById('modalArriendo');
+  const mMaster = document.getElementById('modalMaster');
+  const mIndep = document.getElementById('modalIndep');
+  const hayIndep = !document.querySelector('#modalArriendo .opt.indep[hidden]');
+
+  const cerrar = () => {
+    m.classList.remove('open');
+    mMaster.classList.remove('open');
+    mIndep.classList.remove('open');
+    document.body.classList.remove('modal-open');
+  };
+
+  const abrir = () => {
+    (hayIndep ? m : mMaster).classList.add('open');
+    document.body.classList.add('modal-open');
+  };
 
   btn.addEventListener('click', abrir);
   document.getElementById('cerrarArriendo').addEventListener('click', cerrar);
   m.addEventListener('click', e => { if (e.target === m) cerrar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
-  const num = window.CHL_WA || '56955555555';
   document.querySelectorAll('#modalArriendo .opt').forEach(o => {
     o.addEventListener('click', () => {
-      if (o.classList.contains('master') || o.classList.contains('indep')) {
-        m.classList.remove('open');
-        document.getElementById(o.classList.contains('master') ? 'modalMaster' : 'modalIndep').classList.add('open');
-        document.body.classList.add('modal-open');
-        return;
-      }
-      window.open('https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero arrendar ' + o.dataset.tipo + '. ¿Qué tienes disponible?'), '_blank');
-      cerrar();
+      const destino = o.classList.contains('indep') ? mIndep : mMaster;
+      if (!destino) return;
+      m.classList.remove('open');
+      destino.classList.add('open');
+      document.body.classList.add('modal-open');
     });
   });
 })();
