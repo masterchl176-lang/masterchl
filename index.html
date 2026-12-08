@@ -237,6 +237,8 @@ body.modal-open{overflow:hidden}
 .opt.indep:hover{background:#c8a24e;border-color:#c8a24e;color:#160c02}
 #btnArriendoDidi .cup.no{color:#f0a75c;border-color:#5a3f1c;background:rgba(0,0,0,.3)}
 #btnArriendoDidi .cup.ok{color:#08130a;border-color:#f0a75c;background:#f0a75c}
+#btnArriendoIndrive .cup.no{color:#8fe06a;border-color:#2f5a1e;background:rgba(0,0,0,.3)}
+#btnArriendoIndrive .cup.ok{color:#08130a;border-color:#5bd12f;background:#5bd12f}
   .modal-alert .modal-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(30px + env(safe-area-inset-bottom));border:none;max-width:560px}
 .alert-mark{width:74px;height:74px;border-radius:50%;border:2px solid #5a441c;background:#221a0b;color:#f0b23c;display:grid;place-items:center;font-size:38px;font-weight:700;margin-bottom:18px}
 .alert-big{font-size:clamp(40px,13vw,64px);line-height:.98;letter-spacing:-1.5px;font-weight:700;color:#f0b23c;margin:0 0 10px}
@@ -766,6 +768,9 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <details><summary>Puedo trabajar con auto arrendado</summary><div class="body">Sí, puedes trabajar con autos arrendados sin problemas.</div></details>
     <details><summary>Quisera una rebaja</summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
     <details><summary>Adquirir una cuenta en arriendo. indriver</summary><div class="body">Hay un boton mas abajo que te informa si hay cuentas disponible si lo hay precionalo y te dira el precio y los requisito si no hay cupos puedes revisar mañana.</div></details>
+
+    <button class="opt indrive" id="btnArriendoIndrive" type="button" style="margin-top:14px">Cuenta en arriendo InDrive<span class="cup"></span></button>
+<div id="bloqueArriendoIndrive" hidden>
     
     <h3 style="margin:22px 0 4px">SOLO SI VAS A ARRENDAR ENVÍAS ESTAS FOTOS</h3>
     
@@ -779,6 +784,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <details><summary>En cuanto tiempo entregan la cuenta en arriendo</summary><div class="body">Demora entre 6 horas a 12 horas.</div></details>
     <details><summary>La cuenta de arriendo queda con mis datos</summary><div class="body">Solo se cambia el auto nada mas</div></details>
     <details style="margin-bottom:14px"><summary>Porque estas fotos si solo se cambia el auto</summary><div class="body">Es porque si en el trascurso del uso de la cuenta, cometen un delito o algun fraude con la cuenta yo sabre que persona utilizo la cuenta.</div></details>
+</div>
 
     <div class="modal-cta"><a class="btn" id="waIndriveReq" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
   </div>
@@ -1044,6 +1050,26 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
   document.getElementById('waIndriveReq').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta InDrive. Mando las fotos de la lista de requisitos.');
+
+  const HAY_CUPO_ARR = false;
+  const btnArr = document.getElementById('btnArriendoIndrive');
+  const cupArr = btnArr.querySelector('.cup');
+  const bloqueArr = document.getElementById('bloqueArriendoIndrive');
+  cupArr.textContent = HAY_CUPO_ARR ? 'Cupo libre' : 'Sin cupo';
+  cupArr.className = 'cup ' + (HAY_CUPO_ARR ? 'ok' : 'no');
+
+  btnArr.addEventListener('click', () => {
+    if (!HAY_CUPO_ARR) {
+      mReq.classList.remove('open');
+      document.getElementById('fullApp').textContent = 'Arriendo · InDrive';
+      document.getElementById('waUber').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para arrendar una cuenta InDrive.');
+      mFull.classList.add('open');
+      document.body.classList.add('modal-open');
+      return;
+    }
+    bloqueArr.hidden = false;
+    bloqueArr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 })();
 </script>
   <script>
