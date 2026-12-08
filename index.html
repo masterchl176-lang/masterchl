@@ -1156,19 +1156,21 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   old.replaceWith(btn);
 
  const m = document.getElementById('modalArriendo');
-  const mMaster = document.getElementById('modalMaster');
-  const mIndep = document.getElementById('modalIndep');
   const hayIndep = !document.querySelector('#modalArriendo .opt.indep[hidden]');
 
   const cerrar = () => {
     m.classList.remove('open');
-    mMaster.classList.remove('open');
-    mIndep.classList.remove('open');
+    ['modalMaster','modalIndep'].forEach(id => {
+      const caja = document.getElementById(id);
+      if (caja) caja.classList.remove('open');
+    });
     document.body.classList.remove('modal-open');
   };
 
   const abrir = () => {
-    (hayIndep ? m : mMaster).classList.add('open');
+    const destino = hayIndep ? m : document.getElementById('modalMaster');
+    if (!destino) return;
+    destino.classList.add('open');
     document.body.classList.add('modal-open');
   };
 
@@ -1179,7 +1181,7 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
 
   document.querySelectorAll('#modalArriendo .opt').forEach(o => {
     o.addEventListener('click', () => {
-      const destino = o.classList.contains('indep') ? mIndep : mMaster;
+      const destino = document.getElementById(o.classList.contains('indep') ? 'modalIndep' : 'modalMaster');
       if (!destino) return;
       m.classList.remove('open');
       destino.classList.add('open');
