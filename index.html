@@ -52,8 +52,10 @@ nav a:hover{color:var(--brand)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line-hi)}
 .btn.ghost:hover{border-color:var(--brand);color:var(--brand);filter:none}
-.btn.blanco{background:#eef3ea;color:#0a0c0a}
-.btn.rojo{background:#d2452f;color:#fff}
+.btn.gold{background:transparent;color:var(--gold);border:1px solid #5a441c}
+.btn.gold:hover{background:var(--gold);border-color:var(--gold);color:#160c02;filter:none}
+.btn.rojo{background:transparent;color:#f0a396;border:1px solid #5c2a25}
+.btn.rojo:hover{background:#d2452f;border-color:#d2452f;color:#fff;filter:none}
 .btn.sm{min-height:44px;padding:11px 16px;font-size:15px}
   .btn.fb{background:#1877f2;color:#fff}
 .btn.tt{background:#0d0f11;color:#fff;border:1px solid #33383d}
@@ -110,6 +112,22 @@ section .head{max-width:560px}
 .sellrow a.wabtn:hover{filter:brightness(1.1)}
 .sellcity.mia{border-color:#5a441c;box-shadow:0 0 0 1px #5a441c inset}
 .sellcity.mia .sellcityname{color:#f0b23c}
+.sellacciones{display:grid;gap:8px;grid-column:1/-1;margin-top:4px}
+.sellpares{display:grid;gap:8px}
+@media(min-width:520px){.sellpares{grid-template-columns:1fr 1fr}}
+.card-voto{grid-column:1/-1;border-color:#3d5a1e;background:linear-gradient(135deg,#0f1a0b,#0d120c)}
+.votobtn{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid;border-radius:12px;padding:15px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;text-align:left;width:100%;margin-top:9px}
+.votobtn .votos{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid;white-space:nowrap}
+.votobtn.pedidosya{color:#ff5c74;border-color:#5c2230;background:#1f0d12}
+.votobtn.pedidosya .votos{color:#ff5c74;border-color:#5c2230}
+.votobtn.ubereats{color:#06c167;border-color:#1c4a33;background:#0b1a12}
+.votobtn.ubereats .votos{color:#06c167;border-color:#1c4a33}
+.votobtn.rappi{color:#ff7a45;border-color:#5a3120;background:#1f120b}
+.votobtn.rappi .votos{color:#ff7a45;border-color:#5a3120}
+.votobtn:hover{filter:brightness(1.15)}
+.votobtn.elegido{box-shadow:0 0 0 2px currentColor inset}
+.votobtn:disabled{cursor:default;opacity:.7}
+.votobtn.elegido:disabled{opacity:1}
 .about{display:flex;flex-direction:column;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:17px;margin-top:20px}
 .about svg,.about img{width:84px;height:84px;flex:0 0 auto;object-fit:cover;border-radius:50%;background:#0a0c0a}
 
@@ -370,6 +388,7 @@ body.modal-open{overflow:hidden}
      <div class="card"><div class="cardtop"><span class="app">INDRIVE FAKE</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta de conductor InDrive Fake</h3><p>Perfil creado y aprobado, con tu foto de perfil y auto tuyo, tu cancelas una vez entregada no pedimos adelantos esta cuenta no es garantizada leer descripción bien.</p><div class="price">Precio 50.000<small class="cur">CL</small></div><button class="btn sm" data-serv="Cuenta de conductor InDrive Fake">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">Cuentas disponibles</span><span class="chip no">Sin cupos</span></div><h3>Buscar cuenta en arriendo</h3><p>Por semanas o mes con requisitos por escrito y entrega en horas cuentas disponibles del Master CHL.</p><div class="price">Desde 15.000 <small class="cur">CL</small></div><button class="btn sm" data-serv="Arriendo de cuenta de conductor">Consultar</button></div>
   <div class="card"><div class="cardtop"><span class="app">RECUPERACIÓN</span><span class="chip ok">Cupos disponibles</span></div><h3>Cuenta caida o con reenvio de documentos o bloqueada</h3><p>Reviso el caso, y te digo si tiene solucionon o no no se cobra nada la revision totalmente gratis.</p><div class="price">Precio ajustable</div><button class="btn sm" data-serv="Recuperación de cuenta caída">Consultar</button></div>
+  <div class="card card-voto"><div class="cardtop"><span class="app">QUÉ CUENTAS QUIERES</span><span class="chip ok">Vota</span></div><h3>¿Qué cuentas quieres que hagamos?</h3><p>Vota por una de ellas y muy pronto estarán disponibles para su creación.</p><button class="btn sm" data-serv="Votar por cuentas nuevas">Consultar</button></div>
    <div class="card" hidden><div class="cardtop"><span class="app">ARRIENDA TU CUENTA</span><span class="chip ok">Cupos disponibles</span></div><h3>Gana con la cuenta que no usas</h3><p>Si tienes DiDi, Cabify, InDrive o Uber parada, ponla a trabajar. Tú recibes 15.000 y nosotros nos encargamos de la verificación y el soporte, sin molestarte totalemte transparentes en todo.</p><div class="price">recibes 15.000 <small>semanal</small></div><button class="btn sm" data-serv="Arrienda tu cuenta">Consultar</button></div>
 <div class="card card-bot"><div class="cardtop"><span class="app">VENDEDOR AUTORIZADO</span><span class="chip bot">En construcción</span></div><h3>Construyendo nuestro robot</h3><p>Sé revendedor: ingresa y obtén descuentos para ventas potenciales. Gana dinero revendiendo el bot.</p>
 <div class="botfig">
@@ -916,6 +935,21 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     </ol>
 
     <div class="modal-cta" hidden><a class="btn" id="waVendCred" target="_blank" rel="noopener">Pedir usuario y contraseña por WhatsApp</a></div>
+  </div>
+</div>
+<div class="modal" id="modalVoto" role="dialog" aria-modal="true" aria-labelledby="tituloVoto">
+  <div class="modal-in">
+    <div class="modal-head">
+      <h2 id="tituloVoto">¿Qué cuentas quieres que hagamos?</h2>
+      <button class="close" id="cerrarVoto" aria-label="Cerrar">×</button>
+    </div>
+    <p class="muted" style="margin-bottom:6px">Vota por una. La que junte más votos la hago primero.</p>
+    <button class="votobtn pedidosya" type="button" data-voto="PedidosYa"><span>PedidosYa</span><b class="votos" data-cont="PedidosYa">0 votos</b></button>
+    <button class="votobtn ubereats" type="button" data-voto="Uber Eats"><span>Uber Eats</span><b class="votos" data-cont="Uber Eats">0 votos</b></button>
+    <button class="votobtn rappi" type="button" data-voto="Rappi"><span>Rappi</span><b class="votos" data-cont="Rappi">0 votos</b></button>
+    <p class="estado" id="votoMsg" style="font-size:13px;min-height:18px;margin-top:12px"></p>
+    <p class="muted" style="font-size:13px;margin-top:16px">Un voto por persona. Los votos se cuentan solos.</p>
+    <div class="modal-cta"><a class="btn" id="waVoto" target="_blank" rel="noopener">Falta una opción · opina al Master</a></div>
   </div>
 </div>
 <div class="modal modal-alert" id="modalUber" role="dialog" aria-modal="true" aria-labelledby="tituloUber">
@@ -1714,6 +1748,71 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     datos = data || [];
     pintar(null);
   });
+})();
+</script>
+<script>
+(function(){
+  const old = document.querySelector('[data-serv="Votar por cuentas nuevas"]');
+  if(!old) return;
+  const btn = old.cloneNode(true);
+  old.replaceWith(btn);
+
+  const db = supabase.createClient('https://srmtecyklxtroqozdmyr.supabase.co','sb_publishable_2ZbYLZfBjSk4BB9mymnmSA_tVFESXks');
+  const m = document.getElementById('modalVoto');
+  const msg = document.getElementById('votoMsg');
+  const CLAVE = 'chl_voto';
+  const num = window.CHL_WA || '56955555555';
+
+  document.getElementById('waVoto').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, falta una cuenta en la lista de votación. Me gustaría que crearas: ');
+
+  const abrir = () => { m.classList.add('open'); document.body.classList.add('modal-open'); };
+  const cerrar = () => { m.classList.remove('open'); document.body.classList.remove('modal-open'); };
+
+  btn.addEventListener('click', abrir);
+  document.getElementById('cerrarVoto').addEventListener('click', cerrar);
+  m.addEventListener('click', e => { if (e.target === m) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+
+  const pintar = mapa => {
+    document.querySelectorAll('[data-cont]').forEach(e => {
+      const n = mapa[e.dataset.cont] || 0;
+      e.textContent = n + (n === 1 ? ' voto' : ' votos');
+    });
+  };
+
+  const marcar = app => {
+    document.querySelectorAll('[data-voto]').forEach(b => {
+      b.disabled = true;
+      if (b.dataset.voto === app) b.classList.add('elegido');
+    });
+  };
+
+  const cargar = async () => {
+    const { data } = await db.from('votos').select('app,total');
+    const mapa = {};
+    (data || []).forEach(v => { mapa[v.app] = v.total; });
+    pintar(mapa);
+    const ya = localStorage.getItem(CLAVE);
+    if (ya) { marcar(ya); msg.textContent = 'Ya votaste por ' + ya + '. Gracias.'; }
+  };
+
+  document.querySelectorAll('[data-voto]').forEach(b => {
+    b.addEventListener('click', async () => {
+      const app = b.dataset.voto;
+      if (localStorage.getItem(CLAVE)) return;
+      b.disabled = true;
+      msg.textContent = 'Guardando tu voto...';
+      const { data, error } = await db.rpc('votar', { p_app: app });
+      if (error) { b.disabled = false; msg.textContent = 'No se pudo guardar el voto, prueba de nuevo.'; return; }
+      const actual = document.querySelector('[data-cont="' + app + '"]');
+      if (actual) actual.textContent = data + (data === 1 ? ' voto' : ' votos');
+      localStorage.setItem(CLAVE, app);
+      marcar(app);
+      msg.textContent = 'Voto guardado por ' + app + '. Gracias.';
+    });
+  });
+
+  cargar();
 })();
 </script>
 </body>
