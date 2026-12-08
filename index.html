@@ -585,6 +585,9 @@ body.modal-open{overflow:hidden}
     <details><summary>Quisera una rebaja</summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
     <details><summary>Adquirir una cuenta en arriendo didi</summary><div class="body">Hay un boton mas abajo que te informa si hay cuentas disponible si lo hay precionalo y te dira el precio y los requisito si no hay cupos puedes revisar mañana.</div></details>
     
+   <button class="opt" id="btnArriendoDidi" type="button" style="margin-top:14px">Cuenta en arriendo DiDi<span class="cup"></span></button>
+
+<div id="bloqueArriendoDidi" hidden>
     <h3 style="margin:22px 0 4px">SOLO SI VAS ARRENDAR ENVIAS ESTAS FOTOS</h3>
 
 <div class="req"><h3><span class="num">1</span>Foto de ti</h3><p>tu cara despejada a luz de día y sin filtros.</p><img src="req-1.png" alt="Ejemplo de foto de cuerpo completo"></div>
@@ -597,6 +600,7 @@ body.modal-open{overflow:hidden}
     <details><summary>En cuanto tiempo entregan la cuenta en arriendo</summary><div class="body">Demora entre 6 horas a 12 horas.</div></details>
     <details><summary>La cuenta de arriendo queda con mis datos</summary><div class="body">Solo se cambia el auto nada mas</div></details>
     <details style="margin-bottom:14px"><summary>Porque estas fotos si solo se cambia el auto</summary><div class="body">Es porque si en el trascurso del uso de la cuenta, cometen un delito o algun fraude con la cuenta yo sabre que persona utilizo la cuenta.</div></details>
+</div>
 
     <div class="modal-cta"><a class="btn" id="waDidi" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
   </div>
@@ -624,8 +628,28 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   m.addEventListener('click', e => { if (e.target === m) cerrar(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
 
-  const num = window.CHL_WA || '56955555555';
+ const num = window.CHL_WA || '56955555555';
   document.getElementById('waDidi').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, quiero activar una cuenta DiDi. Mando las fotos de la lista de requisitos.');
+
+  const HAY_CUPO_ARR = false;
+  const btnArr = document.getElementById('btnArriendoDidi');
+  const cupArr = btnArr.querySelector('.cup');
+  const bloqueArr = document.getElementById('bloqueArriendoDidi');
+  cupArr.textContent = HAY_CUPO_ARR ? 'Cupo libre' : 'Cupo ocupado';
+  cupArr.className = 'cup ' + (HAY_CUPO_ARR ? 'ok' : 'no');
+
+  btnArr.addEventListener('click', () => {
+    if (!HAY_CUPO_ARR) {
+      m.classList.remove('open');
+      document.getElementById('fullApp').textContent = 'Arriendo · DiDi';
+      document.getElementById('waUber').href = 'https://wa.me/' + num + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para arrendar una cuenta DiDi.');
+      document.getElementById('modalUber').classList.add('open');
+      document.body.classList.add('modal-open');
+      return;
+    }
+    bloqueArr.hidden = false;
+    bloqueArr.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 })();
 </script>
   
