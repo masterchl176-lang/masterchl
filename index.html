@@ -235,6 +235,8 @@ body.modal-open{overflow:hidden}
 .opt.master:hover{background:#5bd12f;border-color:#5bd12f;color:#08130a}
 .opt.indep{color:#c8a24e;border-color:#5a441c;background:#221a0b}
 .opt.indep:hover{background:#c8a24e;border-color:#c8a24e;color:#160c02}
+#btnArriendoDidi .cup.no{color:#f0a75c;border-color:#5a3f1c;background:rgba(0,0,0,.3)}
+#btnArriendoDidi .cup.ok{color:#08130a;border-color:#f0a75c;background:#f0a75c}
   .modal-alert .modal-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 22px calc(30px + env(safe-area-inset-bottom));border:none;max-width:560px}
 .alert-mark{width:74px;height:74px;border-radius:50%;border:2px solid #5a441c;background:#221a0b;color:#f0b23c;display:grid;place-items:center;font-size:38px;font-weight:700;margin-bottom:18px}
 .alert-big{font-size:clamp(40px,13vw,64px);line-height:.98;letter-spacing:-1.5px;font-weight:700;color:#f0b23c;margin:0 0 10px}
@@ -585,7 +587,7 @@ body.modal-open{overflow:hidden}
     <details><summary>Quisera una rebaja</summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
     <details><summary>Adquirir una cuenta en arriendo didi</summary><div class="body">Hay un boton mas abajo que te informa si hay cuentas disponible si lo hay precionalo y te dira el precio y los requisito si no hay cupos puedes revisar mañana.</div></details>
     
-   <button class="opt" id="btnArriendoDidi" type="button" style="margin-top:14px">Cuenta en arriendo DiDi<span class="cup"></span></button>
+   <button class="opt didi" id="btnArriendoDidi" type="button" style="margin-top:14px">Cuenta en arriendo DiDi<span class="cup"></span></button>
 
 <div id="bloqueArriendoDidi" hidden>
     <h3 style="margin:22px 0 4px">SOLO SI VAS ARRENDAR ENVIAS ESTAS FOTOS</h3>
@@ -635,7 +637,7 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
   const btnArr = document.getElementById('btnArriendoDidi');
   const cupArr = btnArr.querySelector('.cup');
   const bloqueArr = document.getElementById('bloqueArriendoDidi');
-  cupArr.textContent = HAY_CUPO_ARR ? 'Cupo libre' : 'Cupo ocupado';
+  cupArr.textContent = HAY_CUPO_ARR ? 'Cupo libre' : 'Sin cupo';
   cupArr.className = 'cup ' + (HAY_CUPO_ARR ? 'ok' : 'no');
 
   btnArr.addEventListener('click', () => {
