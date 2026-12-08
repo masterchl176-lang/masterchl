@@ -581,9 +581,11 @@ body.modal-open{overflow:hidden}
     <details><summary>Cuánto demora la creación</summary><div class="body">Entre 1 y 3 semanas hábiles. La mayoría sale la segunda semana.</div></details>
      <details><summary>La cuenta queda con mis datos</summary><div class="body">Sí. Se crea con tu nombre,tu fotos de ti y del auto,así que los viajes y las ganancias quedan solo para ti y no dependes de nadie, tu correo y tu teléfono se cambian a los tuyos solo cuando canceles el total de la cuenta ya activa.</div></details>
      <details><summary>Cómo se paga</summary><div class="body">Transferencia o caja vecina, lo que tengas disponible. confirma por WhatsApp el precio antes de empezar y no se cobra nada de adelantos antes de la entrega.</div></details>
-    <details><summary>Cuánto se paga</summary><div class="body">Se paga una vez tengas la cuenta y verifiques que esta todo en orden</div></details>
-    <details><summary>Cuánto dura la cuenta personal</summary><div class="body">Queda activa sin vencimiento totalmente garantizada.</div></details>
-     <details><summary>El permiso de circulacion tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de subir las fotos para que yo los corrija.</div></details>
+    <details><summary>Cuando debo pagar</summary><div class="body">Se paga una vez tengas la cuenta y verifiques que esta todo en orden</div></details>
+    <details><summary>Cuanto dura la cuenta personal</summary><div class="body">Queda activa sin vencimiento totalmente garantizada.</div></details>
+   <details><summary>Puedo trabajar y ir pagando en cuotas la cuenta mia</summary><div class="body">No es posible ya que se gastan recursos para crearte una nueva y por ese motivo debes cancelar cuendo esta activada y entregada</div></details>
+    <details><summary>El permiso de circulacion tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de subir las fotos para que yo los corrija.</div></details>
+    <details><summary>Puedo trabajar con auto arrendado</summary><div class="body">Sí, puedes trabajar con autos arrendados sin problemas.</div></details>
     <details><summary>Quisera una rebaja</summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
     <details><summary>Adquirir una cuenta en arriendo didi</summary><div class="body">Hay un boton mas abajo que te informa si hay cuentas disponible si lo hay precionalo y te dira el precio y los requisito si no hay cupos puedes revisar mañana.</div></details>
     
@@ -745,26 +747,38 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
 </div>
 
     <div class="req"><h3><span class="num">1</span>Foto de frente</h3><p>Selfie de frente, cara despejada, sin lentes, gorra ni filtros.</p><img src="req-1.png" alt="Ejemplo de foto de frente"></div>
-    <div class="req"><h3><span class="num">2</span>Misma persona, otra ropa</h3><p>Dos o tres fotos con poleras de distinto color, mismo encuadre.</p><img src="req-2.png" alt="Ejemplo de foto con otra ropa"></div>
-    <div class="req"><h3><span class="num">3</span>Foto del auto</h3><p>De frente y de lado, con la patente visible, a luz de día.</p><img src="req-3.png" alt="Ejemplo de foto del auto"></div>
-    <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Documento completo y plano, sin tapar nada.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
-    <div class="req"><h3><span class="num">5</span>Carnet de identidad</h3><p>Frente y dorso sobre una superficie plana.</p><img src="req-5.png" alt="Ejemplo de carnet"></div>
+    <div class="req"><h3><span class="num">2</span>Misma persona, otra ropa</h3><p>Dos o tres fotos con poleras de distinto color, mismo encuadre y distinto fondo no uses el mismo fondo en tu segunda foto.</p><img src="req-2.png" alt="Ejemplo de foto con otra ropa"></div>
+    <div class="req"><h3><span class="num">3</span>Foto del auto</h3><p>De frente y de lado, con la patente visible, a luz de día no tomes fotos de noche.</p><img src="req-3.png" alt="Ejemplo de foto del auto"></div>
+    <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Documento completo y plano, sin tapar nada si el permiso esta divido envia ambos lados y si esta vencido avisame para corregirlo porfavor revisa la fecha de vencimiento.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
+    <div class="req"><h3><span class="num">5</span>Carnet de identidad si tienes de chile o si no tienes envia el de tu pais de origen</h3><p>De frente y anverso sobre una superficie plana con luz natural se debe leer toda la imformacion.</p><img src="req-5.png" alt="Ejemplo de carnet"></div>
+    <div class="req"><h3><span class="num">6</span>Foto con tu carnet de identidad chileno o el de tu pais en la mano</h3><p>De frente, con luz natural y el carnet legible, sin tomarla de muy lejos.</p><img src="req-7.png" alt="Ejemplo de foto con el carnet en la mano"></div>
 
+    
     <h3 style="margin:22px 0 4px">Dudas frecuentes</h3>
-    <details><summary>Cuánto demora la creación</summary><div class="body">Entre 1 y 2 semanas hábiles. InDrive aprueba rápido pero la verificación de documentos depende de ellos, no de mí.</div></details>
-    <details><summary>La cuenta queda con mis datos</summary><div class="body">Sí. Se crea con tu nombre, tus fotos y tu auto, así que las ganancias quedan solo para ti. Tu correo y teléfono se cambian cuando canceles el total de la cuenta ya activa.</div></details>
-    <details><summary>Cómo se paga</summary><div class="body">Transferencia o caja vecina. El precio se acuerda por WhatsApp antes de empezar y no se cobra nada antes de la entrega.</div></details>
-    <details><summary>Cuánto dura la cuenta</summary><div class="body">Queda activa sin vencimiento.</div></details>
-    <details><summary>Se puede negociar la tarifa</summary><div class="body">Sí, en InDrive el pasajero propone y tú aceptas o contraofertas. La cuenta se entrega con esa función habilitada.</div></details>
-    <details><summary>El permiso tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de mandar las fotos.</div></details>
-
+    <details><summary>Porque pedimos todas estas fotos</summary><div class="body">para iniciar la creacion de la cuenta y verificar que eres una persona real.</div></details>
+    <details><summary>Cuánto demora la creación</summary><div class="body">La cuenta original 1 mes o puede que salga en menos tiempo.</div></details>
+     <details><summary>La cuenta queda con mis datos</summary><div class="body">Sí. Se crea con tu nombre,tu fotos de ti y del auto,así que los viajes y las ganancias quedan solo para ti y no dependes de nadie.</div></details>
+     <details><summary>Cómo se paga</summary><div class="body">Transferencia o caja vecina, lo que tengas disponible. confirma por WhatsApp el precio antes de empezar y no se cobra nada de adelantos antes de la entrega.</div></details>
+    <details><summary>Cuando debo pagar</summary><div class="body">Se paga una vez tengas la cuenta y verifiques que esta todo en orden</div></details>
+    <details><summary>Puedo trabajar y ir pagando en cuotas la cuenta mia</summary><div class="body">No es posible ya que se gastan recursos para crearte una nueva y por ese motivo debes cancelar cuendo esta activada y entregada</div></details>
+    <details><summary>Cuanto dura la cuenta personal</summary><div class="body">Queda activa sin vencimiento totalmente garantizada.</div></details>
+    <details><summary>El permiso de circulacion tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de subir las fotos para que yo los corrija.</div></details>
+    <details><summary>Puedo trabajar con auto arrendado</summary><div class="body">Sí, puedes trabajar con autos arrendados sin problemas.</div></details>
+    <details><summary>Quisera una rebaja</summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
+    <details><summary>Adquirir una cuenta en arriendo. indriver</summary><div class="body">Hay un boton mas abajo que te informa si hay cuentas disponible si lo hay precionalo y te dira el precio y los requisito si no hay cupos puedes revisar mañana.</div></details>
+    
     <h3 style="margin:22px 0 4px">SOLO SI VAS A ARRENDAR ENVÍAS ESTAS FOTOS</h3>
+    
     <div class="req"><h3><span class="num">1</span>Foto de ti</h3><p>Tu cara despejada, a luz de día y sin filtros.</p><img src="req-1.png" alt="Ejemplo de foto tuya"></div>
     <div class="req"><h3><span class="num">2</span>Foto junto al auto</h3><p>De pie al lado del vehículo, con la patente a la vista.</p><img src="req-6.png" alt="Ejemplo de persona junto al auto"></div>
     <div class="req"><h3><span class="num">3</span>Foto del auto</h3><p>De frente, con la patente legible.</p><img src="req-3.png" alt="Ejemplo de foto del auto"></div>
     <div class="req"><h3><span class="num">4</span>Permiso de circulación</h3><p>Vigente, entero y plano, sin dedos encima.</p><img src="req-4.png" alt="Ejemplo de permiso de circulación"></div>
 
-    <details style="margin-bottom:14px"><summary>Por qué estas fotos si solo se cambia el auto</summary><div class="body">Porque si con la cuenta cometen un delito o un fraude, yo sé qué persona la estaba usando.</div></details>
+    <details><summary>Cuánto cuesta el arriendo de una cuenta indriver</summary><div class="body">Precio desde 15.000 CL y Puedes ganar hasta 80.000 CL por dia.</div></details>
+    <details><summary>Cómo se paga la cuenta en arriendo indriver</summary><div class="body">Transferencia, o caja vecina lo que tengas disponible. Se acuerda por WhatsApp el pago para pasarte la cuenta donde depositar.</div></details>
+    <details><summary>En cuanto tiempo entregan la cuenta en arriendo</summary><div class="body">Demora entre 6 horas a 12 horas.</div></details>
+    <details><summary>La cuenta de arriendo queda con mis datos</summary><div class="body">Solo se cambia el auto nada mas</div></details>
+    <details style="margin-bottom:14px"><summary>Porque estas fotos si solo se cambia el auto</summary><div class="body">Es porque si en el trascurso del uso de la cuenta, cometen un delito o algun fraude con la cuenta yo sabre que persona utilizo la cuenta.</div></details>
 
     <div class="modal-cta"><a class="btn" id="waIndriveReq" target="_blank" rel="noopener">Enviar mis fotos por WhatsApp</a></div>
   </div>
