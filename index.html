@@ -1678,13 +1678,14 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
     }).join('');
    const sinCiudad = chat(WA, 'Hola Master CHL, en mi ciudad no hay vendedor verificado. Vengo de la tarjeta de vendedores. Mi ciudad es: ');
     const quejaVend = chat(WA, 'Hola Master CHL, quiero dejar una queja de un vendedor. Vengo de la tarjeta de vendedores verificados. Ciudad: ' + (mia || '___') + ' · Vendedor: ');
-    grid.innerHTML = bloques +
-      '<div class="sellstate" style="grid-column:1/-1;margin-top:4px">' +
+   grid.innerHTML = bloques +
+      '<div class="sellacciones">' +
       '<button class="btn sm" type="button" data-buscar>Buscar un vendedor de mi ciudad</button>' +
       '<p class="sellaviso" id="sellNota" hidden></p>' +
-      '<a class="btn sm blanco" target="_blank" rel="noopener" href="' + sinCiudad + '">No hay vendedor en mi ciudad</a>' +
+      '<div class="sellpares">' +
+      '<a class="btn sm gold" target="_blank" rel="noopener" href="' + sinCiudad + '">No hay vendedor en mi ciudad</a>' +
       '<a class="btn sm rojo" target="_blank" rel="noopener" href="' + quejaVend + '">Quejas del vendedor</a>' +
-      '</div>';
+      '</div></div>';
   };
 
   const nota = txt => {
