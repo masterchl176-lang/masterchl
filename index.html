@@ -52,6 +52,8 @@ nav a:hover{color:var(--brand)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line-hi)}
 .btn.ghost:hover{border-color:var(--brand);color:var(--brand);filter:none}
+.btn.blanco{background:#eef3ea;color:#0a0c0a}
+.btn.rojo{background:#d2452f;color:#fff}
 .btn.sm{min-height:44px;padding:11px 16px;font-size:15px}
   .btn.fb{background:#1877f2;color:#fff}
 .btn.tt{background:#0d0f11;color:#fff;border:1px solid #33383d}
@@ -1674,10 +1676,15 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
         '<span class="sellcityname">' + esc(c) + (esMia ? ' · tu ciudad' : '') + '</span>' +
         filas + libre().repeat(huecos) + alta + '</div>';
     }).join('');
+   const sinCiudad = chat(WA, 'Hola Master CHL, en mi ciudad no hay vendedor verificado. Vengo de la tarjeta de vendedores. Mi ciudad es: ');
+    const quejaVend = chat(WA, 'Hola Master CHL, quiero dejar una queja de un vendedor. Vengo de la tarjeta de vendedores verificados. Ciudad: ' + (mia || '___') + ' · Vendedor: ');
     grid.innerHTML = bloques +
       '<div class="sellstate" style="grid-column:1/-1;margin-top:4px">' +
       '<button class="btn sm" type="button" data-buscar>Buscar un vendedor de mi ciudad</button>' +
-      '<p class="sellaviso" id="sellNota" hidden></p></div>';
+      '<p class="sellaviso" id="sellNota" hidden></p>' +
+      '<a class="btn sm blanco" target="_blank" rel="noopener" href="' + sinCiudad + '">No hay vendedor en mi ciudad</a>' +
+      '<a class="btn sm rojo" target="_blank" rel="noopener" href="' + quejaVend + '">Quejas del vendedor</a>' +
+      '</div>';
   };
 
   const nota = txt => {
