@@ -43,6 +43,9 @@ code{background:var(--panel-2);border-radius:5px;padding:1px 5px;font-size:13px}
 .previewlbl{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--gold);font-weight:600;margin:18px 0 6px}
 .sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
 .sec .sub{font-size:14px;color:var(--muted);margin:0 0 6px}
+.sec input[readonly],.sec select:disabled{opacity:.72;cursor:default;background:rgba(0,0,0,.25)}
+.sec input[readonly]:focus{border-color:var(--line)}
+.locknota{font-size:12px;color:var(--muted);margin:6px 0 0}
 label{display:block;font-size:12px;color:var(--muted);margin:16px 0 6px}
 input,select,textarea{background:var(--panel-2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:16px;font-family:inherit;width:100%}
 textarea{resize:vertical;min-height:70px}
@@ -124,7 +127,7 @@ td.notas{max-width:150px;overflow:hidden;text-overflow:ellipsis;color:var(--mute
 
     <section class="sec">
       <h2>Tu ficha</h2>
-      <p class="sub">Nombre, teléfono y foto son públicos. Si cambias el teléfono, avísame igual por WhatsApp.</p>
+      <p class="sub">Nombre y foto puedes cambiarlos cuando quieras. El teléfono y la ciudad los fija el Master.</p>
 
       <label for="nombre">Nombre o apodo</label>
       <input id="nombre" type="text" maxlength="40" placeholder="Cómo te conocen">
@@ -135,11 +138,11 @@ td.notas{max-width:150px;overflow:hidden;text-overflow:ellipsis;color:var(--mute
       <div class="two">
         <div>
           <label for="telefono">Teléfono</label>
-          <input id="telefono" type="tel" maxlength="20" placeholder="+56 9 1234 5678">
+          <input id="telefono" type="tel" maxlength="20" placeholder="+56 9 1234 5678" readonly>
         </div>
         <div>
           <label for="ciudad">Ciudad</label>
-          <select id="ciudad">
+          <select id="ciudad" disabled>
             <option>Iquique</option>
             <option>Antofagasta</option>
             <option>Santiago</option>
@@ -148,6 +151,7 @@ td.notas{max-width:150px;overflow:hidden;text-overflow:ellipsis;color:var(--mute
           </select>
         </div>
       </div>
+      <p class="locknota">Teléfono y ciudad quedan fijos. Para cambiarlos, escríbeme por WhatsApp.</p>
 
       <label for="fotoUrl">Foto (enlace)</label>
       <input id="fotoUrl" type="url" placeholder="https://...">
