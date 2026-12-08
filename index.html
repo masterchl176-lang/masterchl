@@ -1162,12 +1162,13 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   const btn = old.cloneNode(true);
   old.replaceWith(btn);
 
- const m = document.getElementById('modalArriendo');
+ const HAY_CUPOS = false;
+  const m = document.getElementById('modalArriendo');
   const hayIndep = !document.querySelector('#modalArriendo .opt.indep[hidden]');
 
   const cerrar = () => {
     m.classList.remove('open');
-    ['modalMaster','modalIndep'].forEach(id => {
+    ['modalMaster','modalIndep','modalUber'].forEach(id => {
       const caja = document.getElementById(id);
       if (caja) caja.classList.remove('open');
     });
@@ -1175,6 +1176,15 @@ document.querySelectorAll('#modalArrienda .opt').forEach(o => {
   };
 
   const abrir = () => {
+    if (!HAY_CUPOS) {
+      const alerta = document.getElementById('modalUber');
+      if (!alerta) return;
+      document.getElementById('fullApp').textContent = 'Arriendo · cuenta';
+      document.getElementById('waUber').href = 'https://wa.me/' + (window.CHL_WA || '56955555555') + '?text=' + encodeURIComponent('Hola Master CHL, avísame cuando haya cupo para arrendar una cuenta.');
+      alerta.classList.add('open');
+      document.body.classList.add('modal-open');
+      return;
+    }
     const destino = hayIndep ? m : document.getElementById('modalMaster');
     if (!destino) return;
     destino.classList.add('open');
