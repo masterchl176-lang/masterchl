@@ -52,8 +52,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 
   <section id="app" hidden>
     <h1>Nueva invitación</h1>
-    <p>Escribe la ciudad y pon tú la hora en que empieza a correr el conteo y la hora en que caduca. Nada es automático.</p>
-
+   <p>Escribe la ciudad y pon tú la hora en que empieza a correr el conteo y la hora en que caduca. Si aprietas Cerrar o Borrar, el link queda muerto para siempre.</p>
     <label for="ciudad">Nombre de la ciudad</label>
     <input id="ciudad" type="text" maxlength="30" placeholder="Ej: Iquique">
 
@@ -79,6 +78,8 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 (function(){
   const CLAVE = 'master2026';
   const BASE = new URL('invitacion.html', location.href).href;
+  const SB = 'https://srmtecyklxtroqozdmyr.supabase.co';
+  const KEY = 'sb_publishable_2ZbYLZfBjSk4BB9mymnmSA_tVFESXks';
   const LS = 'chl_inv';
   const CIUDADES = { iqq:'Iquique', antf:'Antofagasta', stgo:'Santiago', lser:'La Serena' };
   const paraInput = d => d.getFullYear() + '-' + dos(d.getMonth()+1) + '-' + dos(d.getDate()) + 'T' + dos(d.getHours()) + ':' + dos(d.getMinutes());
@@ -158,6 +159,19 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
     pintar();
   });
 
+  const matar = folio => {
+    fetch(SB + '/rest/v1/invitaciones_muertas', {
+      method: 'POST',
+      headers: {
+        apikey: KEY,
+        Authorization: 'Bearer ' + KEY,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify({ folio: folio })
+    }).catch(() => {});
+  };
+
   const copiar = async (texto, donde) => {
     try {
       await navigator.clipboard.writeText(texto);
@@ -175,8 +189,8 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
     const b = e.target.closest('[data-borrar]');
     const lista = leer();
     if (c) copiar(lista[+c.dataset.copiar].link, $('msgGen'));
-    if (x) { lista[+x.dataset.cerrar].cerrada = true; guardar(lista); pintar(); }
-    if (b) { lista.splice(+b.dataset.borrar, 1); guardar(lista); pintar(); }
+    if (x) { matar(lista[+x.dataset.cerrar].folio); lista[+x.dataset.cerrar].cerrada = true; guardar(lista); pintar(); }
+    if (b) { matar(lista[+b.dataset.borrar].folio); lista.splice(+b.dataset.borrar, 1); guardar(lista); pintar(); }
   });
 
  const ahoraPref = new Date();
