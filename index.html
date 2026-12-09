@@ -426,11 +426,17 @@ body.modal-open{overflow:hidden}
 <section id="descuentos"><div class="wrap">
   <div class="head"><h2>Nueva opcion gana hasta 5000 de descuento solo para los que se crean cuenta no para los arrendadores</h2><p class="muted" style="margin-top:8px">Esto debe hacerse antes que de inicio a la creacion si lo haces despues no se aceptara el descuento.</p></div>
   <div class="calc">
-    <div class="basebox"><label for="base">Precio base del servicio (<span class="cur">CL</span>)</label><input type="number" id="base" value="1000" min="0" step="100" inputmode="numeric"></div>
-    <div class="row"><label><input type="checkbox" data-d="500" data-txt="Seguir la página"><span>Seguir la página de facebook</span></label><span class="val">-500</span></div>
+    <div class="basebox"><label for="base">Coloca el Precio de la cuenta que elegiste y ve marcando las casillas al final tu descuento (<span class="cur">CL</span>)</label><input type="number" id="base" value="1000" min="0" step="100" inputmode="numeric"></div>
+    <div class="row"><label><input type="checkbox" data-d="1000" data-txt="Seguir la página"><span>Seguir la página de facebook</span></label><span class="val">-1000</span></div>
     <div class="row"><label><input type="checkbox" data-d="500" data-txt="Dar like a todos los videos y fotos de facebook a todos"><span>Dar like a todos los videos y fotos de facebook a todos</span></label><span class="val">-500</span></div>
-    <div class="row"><label><input type="checkbox" data-d="500" data-txt="Comentar videos y fotos facebook"><span>Comentar videos y fotos facebook</span></label><span class="val">-500</span></div>
-    <div class="row"><label><input type="checkbox" data-d="1000" data-txt="Like y comentario en TODOS los videos"><span>Like y comentario en todos los videos</span></label><span class="val">-1000</span></div>
+    <div class="row"><label><input type="checkbox" data-d="500" data-txt="Comentar videos y fotos facebook"><span>Comentar videos y fotos facebook los que puedas con mensajes positivos</span></label><span class="val">-500</span></div>
+    <div class="row"><label><input type="checkbox" data-d="1000" data-txt="Like y comentario en TODOS los videos"><span>Dejar una una breve reseña en la pagina facebook en la opcion de reseñas</span></label><span class="val">-1000</span></div>
+        <div class="row"><label><input type="checkbox" data-d="1000" data-txt="seguir a tik tok"><span>Seguir al perfil de TIK TOK</span></label><span class="val">-1000</span></div>
+            <div class="row"><label><input type="checkbox" data-d="500" data-txt="DAR LIKE A TODO A TODOS LOS VIDEOS"><span>Precionar me gusta en cada video de tik tok</span></label><span class="val">-500</span></div>
+                <div class="row"><label><input type="checkbox" data-d="500" data-txt="comentar tik tok"><span>Comentar positivos mensajes del masterchl en algunos videos</span></label><span class="val">-500</span></div>
+
+
+
     <div class="total">
       <div class="tbox"><span>Descuento acumulado</span><b id="desc">0</b></div>
       <div class="tbox final"><span>Precio final</span><b id="final">1000</b></div>
@@ -441,22 +447,22 @@ body.modal-open{overflow:hidden}
     </div>
     <div class="ok" id="okMsg"></div>
     <ul class="rules">
-      <li>Manda captura de pantalla de cada acción al escribir; sin captura no se aplica.</li>
-      <li>El descuento se resta del precio base y nunca deja el total por debajo de 0.</li>
+      <li>Manda captura de pantalla de cada acción al escribir; sin captura no se aplica el descuento.</li>
+            <li>tambien puedes escribir solo el usuario con el cual realizaste la acciones y yo verificare que lo isiste.</li>
+      <li>El descuento se resta del precio base de la cuenta que selecionaste.</li>
       <li>Se usa una vez por servicio y no se combina con otras promociones.</li>
-      <li>Vale para cualquier cuenta de la lista, salvo las marcadas "a convenir".</li>
+      <li>Vale para cualquier cuenta de la lista de arriba.</li>
     </ul>
   </div>
 </div></section>
 
 <section id="guias"><div class="wrap">
   <div class="head"><h2>Guías rápidas</h2><p class="muted" style="margin-top:8px">Lo que casi todos preguntan antes de pagar. Léelo y ahorramos media conversación.</p></div>
-  <details><summary>Qué documentos piden las apps</summary><div class="body">Licencia de conducir vigente, cédula de identidad, revisión técnica y permiso de circulación del vehículo, además de foto del auto y del odómetro. Cada app varía; te digo exactamente qué falta antes de cobrar nada.</div></details>
-  <details><summary>Puedo trabajar con auto arrendado</summary><div class="body">Sí, siempre que el dueño autorice el uso en la plataforma. Muchas apps piden una carta o el registro del vehículo a tu nombre; si no lo tienes, se resuelve con arriendo de cuenta en lugar de creación.</div></details>
-  <details><summary>Qué pasa si la cuenta se cae</summary><div class="body">Tienes garantía de reemplazo dentro del plazo acordado si la caída no viene de un mal uso tuyo. Mándame captura del error y te entrego otra cuenta o devuelvo lo proporcional.</div></details>
-  <details><summary>Cómo se paga</summary><div class="body">Se acuerda por WhatsApp antes de empezar: efectivo, transferencia o saldo, según lo que tengas disponible. Los precios de la página son base y se confirman al momento del pedido.</div></details>
-  <details><summary>Cuánto demora la activación</summary><div class="body">La mayoría salen el mismo día. Las que dependen de verificación de la plataforma pueden tardar más; en esos casos te doy un plazo realista antes de cobrar.</div></details>
-  <details><summary>En qué ciudades opero</summary><div class="body">Trabajo sobre Chile, con más salida en Santiago y regiones grandes. Si estás en una ciudad pequeña, escríbeme igual: te digo si la app está habilitada ahí antes de que pagues.</div></details>
+  <details><summary>Qué documentos piden las apps</summary><div class="body">Licencia de conducir vigente, cédula de identidad y permiso de circulación del vehículo, además de foto del auto. Cada app varía; te digo por WhatsApp que te falta antes de empezar.</div></details>
+  <details><summary>Puedo trabajar con auto arrendado</summary><div class="body">Sí, siempre que el dueño autorice.</div></details>
+  <details><summary>Qué pasa si la cuenta se cae</summary><div class="body">Tienes garantía hasta el dia de hoy todas las cuenta que se crearon por mi siguen estando activas y sin problemas.</div></details>
+  <details><summary>Cómo se paga</summary><div class="body"> transferencia o caja vecina.</div></details>
+  <details><summary>En qué ciudades opero</summary><div class="body">Trabajo sobre Chile, con más salida en Santiago y regiones grandes. Si estás en una ciudad pequeña, escríbeme igual te atendere lo mas rapido y con gusto.</div></details>
 </div></section>
 
 <section id="soporte"><div class="wrap">
@@ -616,7 +622,8 @@ body.modal-open{overflow:hidden}
    <details><summary>Puedo trabajar y ir pagando en cuotas la cuenta mia</summary><div class="body">No es posible ya que se gastan recursos para crearte una nueva y por ese motivo debes cancelar cuendo esta activada y entregada</div></details>
     <details><summary>El permiso de circulacion tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de subir las fotos para que yo los corrija.</div></details>
     <details><summary>Puedo trabajar con auto arrendado</summary><div class="body">Sí, puedes trabajar con autos arrendados sin problemas.</div></details>
-    <details><summary>Quisera una rebaja</summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
+    <details><summary>Puedo trabajar con auto antiguo</summary><div class="body">Sí, puedes trabajar yo me encargo de arreglar los datos del auto sin problemas.</div></details>
+    <details><summary>Quisera una descuento %</summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
     <details><summary>Adquirir una cuenta en arriendo didi</summary><div class="body">Hay un boton mas abajo que te informa si hay cuentas disponible si lo hay precionalo y te dira el precio y los requisito si no hay cupos puedes revisar mañana.</div></details>
     
    <button class="opt didi" id="btnArriendoDidi" type="button" style="margin-top:14px">Cuenta en arriendo DiDi<span class="cup"></span></button>
@@ -794,8 +801,9 @@ const cerrar = () => { m.classList.remove('open'); document.body.classList.remov
     <details><summary>Cuanto dura la cuenta personal</summary><div class="body">Queda activa sin vencimiento totalmente garantizada.</div></details>
     <details><summary>El permiso de circulacion tiene que estar vigente</summary><div class="body">Sí, la app rechaza permisos vencidos. Si el tuyo está vencido, avísame antes de subir las fotos para que yo los corrija.</div></details>
     <details><summary>Puedo trabajar con auto arrendado</summary><div class="body">Sí, puedes trabajar con autos arrendados sin problemas.</div></details>
-    <details><summary>Quisera una rebaja</summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
-    <details><summary>Adquirir una cuenta en arriendo. indriver</summary><div class="body">Hay un boton mas abajo que te informa si hay cuentas disponible si lo hay precionalo y te dira el precio y los requisito si no hay cupos puedes revisar mañana.</div></details>
+     <details><summary>Puedo trabajar con auto antiguo</summary><div class="body">Sí, puedes trabajar yo me encargo de arreglar los datos del auto sin problemas.</div></details>
+    <details><summary>Quisera un descuento % </summary><div class="body">Puedes seguirnos en nuestras redes y obtener rebajas.</div></details>
+    <details><summary>Adquirir una cuenta en arriendo indriver</summary><div class="body">Hay un boton mas abajo que te informa si hay cuentas disponible si lo hay precionalo y te dira el precio y los requisito si no hay cupos puedes revisar mañana.</div></details>
 
     <button class="opt indrive" id="btnArriendoIndrive" type="button" style="margin-top:14px">Cuenta en arriendo InDrive<span class="cup"></span></button>
 <div id="bloqueArriendoIndrive" hidden>
