@@ -236,7 +236,9 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-si
   const hora = d => dos(d.getHours()) + ':' + dos(d.getMinutes());
 
   const param = (qs.get('c') || 'iqq').toLowerCase();
-  const ciudad = CIUDADES[param] || (param.charAt(0).toUpperCase() + param.slice(1));
+  const nombreParam = (qs.get('n') || '').trim();
+  const porPrefijo = Object.keys(CIUDADES).find(k => k !== param && CIUDADES[k].toLowerCase().startsWith(param));
+  const ciudad = nombreParam || CIUDADES[param] || (porPrefijo ? CIUDADES[porPrefijo] : (param.charAt(0).toUpperCase() + param.slice(1)));
   const folioParam = qs.get('f');
   const iniParam = parseInt(qs.get('i') || '', 10);
   const finParam = parseInt(qs.get('x') || '', 10);
