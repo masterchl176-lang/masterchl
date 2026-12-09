@@ -89,7 +89,8 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
   const leer = () => { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch(e){ return []; } };
   const guardar = l => localStorage.setItem(LS, JSON.stringify(l));
 
-  const codigo = txt => txt.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z]/g,'').toUpperCase().slice(0,4) || 'OTRA';
+ const codigo = txt => txt.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z]/g,'').toUpperCase().slice(0,4) || 'OTRA';
+  const bonito = txt => txt.trim().toLowerCase().replace(/\s+/g,' ').replace(/(^|\s|-)([a-záéíóúñ])/g, (m,a,b) => a + b.toUpperCase());
 
   const estado = inv => {
     if (inv.cerrada) return 'off';
@@ -125,13 +126,14 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
     if (isNaN(ini) || isNaN(fin)) { $('msgGen').className = 'msg err'; $('msgGen').textContent = 'Pon la fecha y la hora de inicio y de caducidad.'; return; }
     if (fin <= ini) { $('msgGen').className = 'msg err'; $('msgGen').textContent = 'La caducidad tiene que ser después del inicio.'; return; }
 
-    const code = codigo(nombre);
+   const nombreOk = bonito(nombre);
+    const code = codigo(nombreOk);
     const folio = 'INV-' + code + '-' + dos(ini.getDate()) + dos(ini.getMonth()+1) + '-' + dos(Math.floor(Math.random()*100));
-    const link = BASE + '?c=' + code.toLowerCase() + '&d=' + ini.toISOString().slice(0,10) + '&f=' + folio + '&i=' + ini.getTime() + '&x=' + fin.getTime();
+    const link = BASE + '?c=' + code.toLowerCase() + '&n=' + encodeURIComponent(nombreOk) + '&d=' + ini.toISOString().slice(0,10) + '&f=' + folio + '&i=' + ini.getTime() + '&x=' + fin.getTime();
 
     const inv = {
       folio: folio,
-      ciudad: nombre,
+     ciudad: nombreOk,
       emitida: dos(ini.getDate()) + '-' + dos(ini.getMonth()+1) + ' ' + dos(ini.getHours()) + ':' + dos(ini.getMinutes()),
       vence: dos(fin.getDate()) + '-' + dos(fin.getMonth()+1) + ' ' + dos(fin.getHours()) + ':' + dos(fin.getMinutes()),
       fin: fin.toISOString(),
@@ -147,7 +149,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
     $('msgGen').textContent = 'Invitación creada: ' + folio;
     $('recien').innerHTML = '<div class="card nuevo">' +
       '<div class="folio">' + folio + '</div>' +
-     '<div class="meta">' + nombre + ' · desde ' + inv.emitida + ' · vence ' + inv.vence + '</div>' +
+     '<div class="meta">' + nombreOk + ' · desde ' + inv.emitida + ' · vence ' + inv.vence + '</div>' +
       '<div class="link">' + link + '</div>' +
       '<div class="acc"><button class="btn mini" id="copiarNuevo" type="button">Copiar link</button>' +
       '<a class="btn mini ghost" href="https://wa.me/?text=' + encodeURIComponent('Hola, te mando la invitación: ' + link) + '" target="_blank" rel="noopener">Mandar</a></div></div>';
