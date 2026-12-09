@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Invitación del Master CHL</title>
+<meta name="theme-color" content="#0a0c0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230a0c0a' stroke='%23c8a24e' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='22' font-weight='bold' fill='%23c8a24e' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0c0a;--panel:#12160f;--panel-2:#191e14;--line:#2a3327;--line-g:#5a441c;--fg:#eef3ea;--muted:#a3b09c;--brand:#5bd12f;--brand-ink:#08130a;--gold:#c8a24e;--gold-hi:#f3e0b0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,rgba(200,162,78,.12),transparent 55%),var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+h1,h2,h3,p,ul{margin:0}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(26px,7.4vw,38px);line-height:1.1;letter-spacing:-.8px;font-weight:700;margin:14px 0 10px}
+h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:19px;letter-spacing:-.3px;font-weight:600;margin:0 0 6px}
+p{font-size:15px;color:var(--muted)}
+b{color:var(--fg)}
+.cert{position:relative;margin-top:18px;border:1px solid var(--line-g);border-radius:18px;padding:16px;background:linear-gradient(160deg,rgba(200,162,78,.1),rgba(10,12,10,.4) 60%)}
+.cert::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,162,78,.22);border-radius:13px;pointer-events:none}
+.cab{display:flex;align-items:center;gap:10px;position:relative}
+.cab img.logo{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#0a0c0a;border:1px solid var(--line-g)}
+.cab .datos{flex:1;min-width:0}
+.cab .lbl{display:block;font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold)}
+.cab .folio{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--gold-hi);letter-spacing:.5px}
+.sello{width:62px;height:62px;flex:0 0 auto;border-radius:50%;object-fit:cover;filter:drop-shadow(0 0 10px rgba(200,162,78,.35))}
+.fechas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;position:relative}
+.fechas div{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fechas span{display:block;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+.fechas b{font-size:13px;color:var(--gold-hi)}
+.cont{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;padding:10px;border-radius:10px;background:rgba(200,162,78,.1);border:1px solid var(--line-g);font-size:13px;color:var(--gold-hi)}
+.cont b{font-variant-numeric:tabular-nums;font-size:15px;color:#fff}
+.bloque{margin-top:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.who{display:flex;gap:12px;align-items:center}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid var(--line-g)}
+.who b{display:block;font-size:15px}
+.who span{font-size:12.5px;color:var(--muted)}
+.robot{width:100%;display:block;border-radius:12px;border:1px solid var(--line-g);margin-top:10px}
+.estado{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--gold-hi)}
+.barra{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+.barra i{display:block;height:100%;width:80%;background:linear-gradient(90deg,#8a6a22,var(--gold))}
+.mock{border:1px solid var(--line-g);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.35);margin-top:10px}
+.mock .city{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--gold)}
+.mock .row{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px dashed rgba(255,255,255,.08)}
+.mock .row:first-of-type{border-top:0}
+.mock .av{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.06);border:1px dashed var(--line);display:grid;place-items:center;flex:0 0 auto;font-size:11px;color:var(--muted)}
+.mock .nm{flex:1;min-width:0;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock .nm span{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.mock .wab{width:30px;height:30px;border-radius:50%;background:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.mock .wab svg{width:15px;height:15px;fill:var(--brand-ink)}
+.cuentas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cuenta{background:var(--panel-2);border:1px solid var(--line);border-radius:11px;padding:10px}
+.cuenta span{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+.cuenta b{font-size:20px;line-height:1.2}
+.cuenta.o{border-color:var(--line-g);background:rgba(200,162,78,.08)}
+.cuenta.o b{color:var(--gold-hi)}
+.cuenta.ok b{color:var(--brand)}
+.si-no{display:grid;gap:8px;margin-top:10px}
+.linea{display:flex;gap:9px;font-size:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.linea i{font-style:normal;font-weight:700;flex:0 0 auto}
+.linea.si i{color:var(--brand)}
+.linea.no i{color:#f0a396}
+.conds{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px}
+.conds li{font-size:13.5px;color:var(--muted);padding-left:16px;position:relative}
+.conds li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+details{border:1px solid var(--line);border-radius:11px;margin-top:8px;background:var(--panel)}
+summary{list-style:none;cursor:pointer;padding:13px;font-size:14.5px;font-weight:500;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold)}
+details[open] summary::after{content:"–"}
+details .b{padding:0 13px 13px;font-size:14px;color:var(--muted)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:15px 18px;min-height:52px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;width:100%;background:var(--gold);color:#160c02}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line-g)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);filter:none}
+.acciones{display:grid;gap:9px;margin-top:24px}
+.verpag{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--muted)}
+.verpag a{color:var(--gold);text-decoration:underline}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:#6f7a69;text-align:center}
+.barra-fija{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1.35fr 1fr;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,10,.97);border-top:1px solid var(--line-g);backdrop-filter:blur(10px)}
+.barra-fija .btn{min-height:48px;font-size:14.5px;padding:11px}
+.exito{position:fixed;inset:0;z-index:40;display:none;background:rgba(4,6,4,.96);overflow-y:auto;padding:30px 16px calc(30px + env(safe-area-inset-bottom))}
+.exito.on{display:block}
+.exito .in{max-width:520px;margin:0 auto;text-align:center}
+.exito h2{font-size:26px;color:var(--gold-hi);margin:10px 0 6px}
+.pasos{text-align:left;display:grid;gap:8px;margin:18px 0 0}
+.paso{display:flex;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:14px;color:var(--muted)}
+.paso b{display:grid;place-items:center;width:24px;height:24px;flex:0 0 auto;border-radius:50%;background:var(--gold);color:#160c02;font-size:12px}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:41;overflow:hidden}
+.conf i{position:absolute;top:-14px;width:8px;height:14px;border-radius:2px;animation:caer linear forwards}
+@keyframes caer{to{transform:translateY(105vh) rotate(540deg);opacity:.9}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="cert">
+    <div class="cab">
+      <img class="logo" src="logo.png" alt="Master CHL Oficial">
+      <div class="datos">
+        <span class="lbl">Invitación oficial</span>
+        <span class="folio" id="folio">INV-IQQ-01</span>
+      </div>
+      <img class="sello" src="sello.png" alt="Verificado por Master CHL">
+    </div>
+    <h1>El Master CHL te eligió para vender su robot en <em id="ciudad">Iquique</em></h1>
+    <p>Eres una de las dos personas que se van a seleccionar en tu ciudad. Abajo te explico todo, sin letra chica.</p>
+    <div class="fechas">
+      <div><span>Emitida</span><b id="emitida">—</b></div>
+      <div><span>Responde antes de</span><b id="vence">—</b></div>
+    </div>
+    <div class="cont">Quedan <b id="reloj">48:00:00</b> para responder</div>
+  </div>
+
+  <section class="bloque">
+    <h2>Quién te elige</h2>
+    <div class="card who">
+      <img src="logo.png" alt="Master CHL">
+      <div>
+        <b>Master CHL Oficial</b>
+        <span>Más de 1.200 cuentas de conductor activadas en Chile. El robot es mío y respondo por él.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>El robot</h2>
+    <p>Ya casi está listo. Va en un 80% y sale entre el 14 y el 16 de diciembre.</p>
+    <img class="robot" src="robot.png" alt="Robot del Master CHL en construcción">
+    <div class="estado"><span class="barra"><i></i></span> 80% armado · entrega 14 al 16 de diciembre</div>
+  </section>
+
+  <section class="bloque">
+    <h2>Dónde vas a aparecer</h2>
+    <p>En la página del Master CHL, en la tarjeta de vendedores verificados de tu ciudad, con tu nombre, tu foto y tu WhatsApp.</p>
+    <div class="mock">
+      <span class="city" id="ciudadMock">Iquique</span>
+      <div class="row">
+        <span class="av">TÚ</span>
+        <span class="nm">@tuusuario<span>Verificado · escribe por WhatsApp</span></span>
+        <span class="wab"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></span>
+      </div>
+      <div class="row">
+        <span class="av">+</span>
+        <span class="nm" style="color:var(--muted);font-style:italic;font-weight:400">Cupo libre<span>—</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Cuánto ganas</h2>
+    <div class="cuentas">
+      <div class="cuenta"><span>Precio al público</span><b>17.000</b></div>
+      <div class="cuenta ok"><span>Tu costo</span><b>10.000</b></div>
+      <div class="cuenta o"><span>Ganas por venta</span><b>7.000</b></div>
+      <div class="cuenta o"><span>Margen</span><b>41%</b></div>
+    </div>
+    <p style="margin-top:10px">Con <b>3 ventas</b> la membresía de 20.000 ya se pagó. De ahí en adelante todo es tuyo, sin tope: 30 ventas al mes son 210.000.</p>
+  </section>
+
+  <section class="bloque">
+    <h2>Qué haces y qué no</h2>
+    <div class="si-no">
+      <div class="linea si"><i>✓</i><span>Vendes las membresías de 30 días del robot, las que quieras.</span></div>
+      <div class="linea si"><i>✓</i><span>Cobras en efectivo, transferencia o caja vecina. La ganancia es tuya.</span></div>
+      <div class="linea si"><i>✓</i><span>Das pruebas gratis de un día en tu grupo de conductores de InDrive.</span></div>
+      <div class="linea no"><i>✕</i><span>No creas usuarios ni contraseñas. Eso lo hago yo.</span></div>
+      <div class="linea no"><i>✕</i><span>No das soporte técnico. Si el robot falla, respondo yo.</span></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2>Las condiciones, claras</h2>
+    <ul class="conds">
+      <li>Membresía de <b>20.000</b>, una sola vez, para asegurar tu cupo.</li>
+      <li>Dura <b>60 días</b> y corre desde el día que te entrego el robot.</li>
+      <li>Solo <b>dos vendedores por ciudad</b>. No se aceptan más.</li>
+      <li>Si el robot no está listo al <b>20 de diciembre</b>, te devuelvo los 20.000 completos.</li>
+      <li>Al terminar los 60 días puedes renovar. Si ya fuiste vendedor, reservas antes que el público.</li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h2>Lo que preguntan siempre</h2>
+    <details><summary>¿Y si el robot falla?</summary><div class="b">Le dices al cliente que tú eres vendedor y que lo compró contigo, y me escribes. La falla la resuelvo yo, sin costo para ti.</div></details>
+    <details><summary>¿Cómo cobro?</summary><div class="b">Efectivo, transferencia o caja vecina, como te acomode. El precio al público es tuyo para manejar, el mínimo que te pido es el costo de 10.000.</div></details>
+    <details><summary>¿Cómo doy la prueba gratis?</summary><div class="b">Armas un grupo de tu ciudad con conductores de InDrive y ahí entregas pruebas de un día. El robot hace el resto.</div></details>
+    <details><summary>¿Qué pasa a los 60 días?</summary><div class="b">Se libera el cupo y puedes volver a entrar pagando la membresía. Si ya fuiste vendedor, tienes prioridad para reservarlo.</div></details>
+  </section>
+
+  <div class="acciones">
+    <a class="btn" id="si" href="#">Quiero ser vendedor, me interesa</a>
+    <a class="btn ghost" id="no" href="#">Master CHL, en estos momentos no</a>
+  </div>
+  <p class="verpag">Antes de decidir, <a href="index.html#servicios">mira la página del Master CHL</a>.</p>
+
+  <footer>Servicio independiente, sin vínculo oficial con InDrive. Precios en pesos chilenos.</footer>
+</div>
+
+<div class="barra-fija">
+  <a class="btn" id="si2" href="#">Quiero ser vendedor</a>
+  <a class="btn ghost" id="no2" href="#">No por ahora</a>
+</div>
+
+<div class="exito" id="exito">
+  <div class="in">
+    <img src="sello.png" alt="" style="width:96px;height:96px;border-radius:50%">
+    <h2>Cupo reservado en <span id="ciudadExito">Iquique</span></h2>
+    <p>Guardé tu lugar hasta el 20 de diciembre. Sigue estos pasos y quedas publicado.</p>
+    <div class="pasos">
+      <div class="paso"><b>1</b><span>Me escribes por WhatsApp desde el botón de abajo.</span></div>
+      <div class="paso"><b>2</b><span>Te paso los datos para los 20.000.</span></div>
+      <div class="paso"><b>3</b><span>Me mandas el comprobante y te verifico.</span></div>
+      <div class="paso"><b>4</b><span>Quedas en la tarjeta de tu ciudad y te aviso el día que el robot esté listo.</span></div>
+    </div>
+    <a class="btn" id="waExito" href="#" style="margin-top:18px">Escribir al Master CHL</a>
+    <button class="btn ghost" id="cerrarExito" type="button" style="margin-top:8px">Volver</button>
+  </div>
+</div>
+<div class="conf" id="conf"></div>
+
+<script>
+(function(){
+  const WA = '56939229459';
+  const CIUDADES = { iqq:'Iquique', antf:'Antofagasta', stgo:'Santiago', lser:'La Serena' };
+  const param = (new URLSearchParams(location.search).get('c') || 'iqq').toLowerCase();
+  const ciudad = CIUDADES[param] || (param.charAt(0).toUpperCase() + param.slice(1));
+  const folio = 'INV-' + param.toUpperCase().slice(0,4) + '-01';
+
+  const dos = n => String(n).padStart(2,'0');
+  const fecha = d => dos(d.getDate()) + '-' + dos(d.getMonth()+1) + '-' + d.getFullYear();
+  const hora = d => dos(d.getHours()) + ':' + dos(d.getMinutes());
+
+  const ahora = new Date();
+  const vence = new Date(ahora.getTime() + 48*3600*1000);
+
+  document.getElementById('ciudad').textContent = ciudad;
+  document.getElementById('ciudadMock').textContent = ciudad;
+  document.getElementById('ciudadExito').textContent = ciudad;
+  document.getElementById('folio').textContent = folio;
+  document.getElementById('emitida').textContent = fecha(ahora);
+  document.getElementById('vence').textContent = fecha(vence) + ' ' + hora(vence);
+
+  const reloj = document.getElementById('reloj');
+  const tic = () => {
+    const r = vence - new Date();
+    if (r <= 0) { reloj.textContent = 'expirada'; return; }
+    const s = Math.floor(r/1000);
+    reloj.textContent = dos(Math.floor(s/3600)) + ':' + dos(Math.floor(s%3600/60)) + ':' + dos(s%60);
+  };
+  tic(); setInterval(tic, 1000);
+
+  const msjSi = 'Hola Master CHL, acepto la invitación ' + folio + '. Quiero ser vendedor del robot en ' + ciudad + '.';
+  const msjNo = 'Hola Master CHL, gracias por la invitación ' + folio + '. Por ahora no puedo ser vendedor en ' + ciudad + '.';
+  const link = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+
+  ['si','si2'].forEach(id => document.getElementById(id).href = link(msjSi));
+  ['no','no2'].forEach(id => document.getElementById(id).href = link(msjNo));
+  document.getElementById('waExito').href = link(msjSi);
+
+  const conf = document.getElementById('conf');
+  const colores = ['#c8a24e','#f3e0b0','#5bd12f','#ffffff'];
+  const lluvia = () => {
+    conf.innerHTML = '';
+    for (let i = 0; i < 60; i++) {
+      const t = document.createElement('i');
+      t.style.left = Math.random()*100 + '%';
+      t.style.background = colores[i % colores.length];
+      t.style.animationDuration = (2 + Math.random()*1.8) + 's';
+      t.style.animationDelay = (Math.random()*.6) + 's';
+      t.style.transform = 'rotate(' + Math.random()*360 + 'deg)';
+      conf.appendChild(t);
+    }
+    setTimeout(() => { conf.innerHTML = ''; }, 4200);
+  };
+
+  ['si','si2'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      e.preventDefault();
+      lluvia();
+      document.getElementById('exito').classList.add('on');
+    });
+  });
+
+  document.getElementById('cerrarExito').addEventListener('click', () => {
+    document.getElementById('exito').classList.remove('on');
+  });
+})();
+</script>
+</body>
+</html>
