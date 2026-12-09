@@ -164,6 +164,11 @@ details .body{padding:0 16px 17px;font-size:15px;color:var(--muted)}
 .socials{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .soc{display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:13px;min-height:48px;background:var(--panel)}
 .soc:hover{border-color:var(--brand);color:var(--brand)}
+.sube{display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:13px;min-height:48px;font-size:14px;color:var(--muted);cursor:pointer;text-align:center}
+.sube:hover{border-color:var(--brand);color:var(--brand)}
+.fotos{display:flex;flex-wrap:wrap;gap:8px}
+.fotos img{width:64px;height:64px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.nota{font-size:12.5px;color:var(--brand);margin-top:2px}
 
 footer{padding:34px 0 30px;font-size:13px;color:var(--muted)}
 footer strong{color:var(--fg);font-size:15px;display:block;margin-bottom:8px}
@@ -466,20 +471,17 @@ body.modal-open{overflow:hidden}
 </div></section>
 
 <section id="soporte"><div class="wrap">
-  <div class="head"><h2>Soporte y quejas</h2><p class="muted" style="margin-top:8px">Si algo salió mal, dilo aquí con detalle. Las quejas se responden el mismo día.</p></div>
+  <div class="head"><h2>Soporte y quejas</h2><p class="muted" style="margin-top:8px">Si algo salió mal, escríbelo aquí y mándalo por WhatsApp. Las quejas se responden el mismo día.</p></div>
   <div class="form">
-    <div class="two"><input type="text" id="nombre" placeholder="Tu nombre"><input type="text" id="pedido" placeholder="Número o fecha del pedido"></div>
+    <input type="text" id="nombre" placeholder="Tu nombre">
     <textarea id="detalle" rows="4" placeholder="Cuéntame qué pasó, con la mayor precisión posible"></textarea>
+    <label class="sube" for="fotos">Subir fotos de lo que pasó</label>
+    <input type="file" id="fotos" accept="image/*" multiple hidden>
+    <div class="fotos" id="fotosPrev"></div>
+    <p class="nota" id="notaFotos" hidden>WhatsApp se abre con la queja escrita. Adjunta las fotos ahí mismo con el clip antes de enviar.</p>
     <div class="btns">
       <a class="btn" id="quejaWa" target="_blank" rel="noopener">Enviar queja por WhatsApp</a>
-      <a class="btn ghost" id="mailLink">Enviar por correo</a>
     </div>
-  </div>
-  <div class="socials">
-    <a class="soc" id="socWa" target="_blank" rel="noopener">WhatsApp</a>
-    <a class="soc" id="socTt" target="_blank" rel="noopener">TikTok</a>
-    <a class="soc" id="socFb" target="_blank" rel="noopener">Facebook</a>
-    <a class="soc" id="socIg" target="_blank" rel="noopener">Instagram</a>
   </div>
 </div></section>
 </main>
@@ -517,10 +519,6 @@ body.modal-open{overflow:hidden}
   const msgBase = saludo + 'Quiero información sobre cuentas de conductor.';
   document.getElementById('barWa').href = waLink(msgBase);
   document.getElementById('waFloat').href = waLink(msgBase);
-  document.getElementById('socWa').href = waLink(saludo);
-  document.getElementById('socTt').href = 'https://www.tiktok.com/@' + CFG.handle;
-  document.getElementById('socFb').href = 'https://www.facebook.com/' + CFG.handle;
-  document.getElementById('socIg').href = 'https://www.instagram.com/' + CFG.handle;
 
   document.querySelectorAll('[data-serv]').forEach(b => {
     b.addEventListener('click', () => {
@@ -570,19 +568,31 @@ body.modal-open{overflow:hidden}
   });
   calc();
 
-  const nombre = document.getElementById('nombre');
-  const pedido = document.getElementById('pedido');
+ const nombre = document.getElementById('nombre');
   const detalle = document.getElementById('detalle');
   const quejaWa = document.getElementById('quejaWa');
-  const mailLink = document.getElementById('mailLink');
+  const fotos = document.getElementById('fotos');
+  const fotosPrev = document.getElementById('fotosPrev');
+  const notaFotos = document.getElementById('notaFotos');
 
   function queja(){
-    const t = 'QUEJA / SOPORTE para Master CHL Oficial\n\nNombre: ' + (nombre.value || '-') + '\nPedido: ' + (pedido.value || '-') + '\n\nDetalle:\n' + (detalle.value || '-');
+    let t = 'QUEJA / SOPORTE para Master CHL Oficial\n\nNombre: ' + (nombre.value || '-') + '\n\nQué pasó:\n' + (detalle.value || '-');
+    if (fotos.files.length) t += '\n\nFotos: ' + fotos.files.length + ' (las adjunto en este chat)';
     quejaWa.href = waLink(t);
-    mailLink.href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent('Queja o soporte') + '&body=' + encodeURIComponent(t);
   }
-  [nombre, pedido, detalle].forEach(el => el.addEventListener('input', queja));
+  [nombre, detalle].forEach(el => el.addEventListener('input', queja));
   queja();
+
+  fotos.addEventListener('change', () => {
+    fotosPrev.innerHTML = '';
+    [...fotos.files].forEach(f => {
+      const img = document.createElement('img');
+      img.src = URL.createObjectURL(f);
+      fotosPrev.appendChild(img);
+    });
+    notaFotos.hidden = !fotos.files.length;
+    queja();
+  });
   window.CHL_WA = CFG.wa;
   window.TXT_CREAR = 'Esta sección está llena y por ahora no podemos crear más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.';
   window.TXT_ARR = 'Esta sección está llena y por ahora no podemos arrendar más cuentas. Vuelve más tarde o escríbeme para que te avise en cuanto se abra un cupo.';
