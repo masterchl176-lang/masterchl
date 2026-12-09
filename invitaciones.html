@@ -52,21 +52,16 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 
   <section id="app" hidden>
     <h1>Nueva invitación</h1>
-    <p>Cada link vence a las 48 horas o el 20 de diciembre, lo que llegue primero.</p>
+    <p>Escribe la ciudad y pon tú la hora en que empieza a correr el conteo y la hora en que caduca. Nada es automático.</p>
 
-    <label for="ciudad">Ciudad</label>
-    <select id="ciudad">
-      <option value="iqq">Iquique</option>
-      <option value="antf">Antofagasta</option>
-      <option value="stgo">Santiago</option>
-      <option value="lser">La Serena</option>
-      <option value="otra">Otra ciudad</option>
-    </select>
+    <label for="ciudad">Nombre de la ciudad</label>
+    <input id="ciudad" type="text" maxlength="30" placeholder="Ej: Iquique">
 
-    <div id="cajaOtra" hidden>
-      <label for="otra">Nombre de la ciudad</label>
-      <input id="otra" type="text" maxlength="30" placeholder="Ej: Concepción">
-    </div>
+    <label for="inicio">Empieza a contar</label>
+    <input id="inicio" type="datetime-local">
+
+    <label for="vence">Caduca</label>
+    <input id="vence" type="datetime-local">
 
     <button class="btn" id="generar" type="button">Generar invitación</button>
     <p class="msg" id="msgGen"></p>
@@ -85,8 +80,8 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
   const CLAVE = 'master2026';
   const BASE = new URL('invitacion.html', location.href).href;
   const LS = 'chl_inv';
-  const TOPE = new Date('2026-12-20T23:59:00');
   const CIUDADES = { iqq:'Iquique', antf:'Antofagasta', stgo:'Santiago', lser:'La Serena' };
+  const paraInput = d => d.getFullYear() + '-' + dos(d.getMonth()+1) + '-' + dos(d.getDate()) + 'T' + dos(d.getHours()) + ':' + dos(d.getMinutes());
 
   const $ = id => document.getElementById(id);
   const dos = n => String(n).padStart(2,'0');
@@ -98,7 +93,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
 
   const estado = inv => {
     if (inv.cerrada) return 'off';
-    if (new Date(inv.vence) < new Date()) return 'bad';
+    if (new Date(inv.fin) < new Date()) return 'bad';
     return 'ok';
   };
   const etiqueta = e => e === 'ok' ? 'activa' : (e === 'bad' ? 'vencida' : 'cerrada');
@@ -110,7 +105,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
       const e = estado(inv);
       return '<div class="card">' +
         '<div class="fila"><span class="folio">' + inv.folio + '</span><span class="pill ' + e + '">' + etiqueta(e) + '</span></div>' +
-        '<div class="meta">' + inv.ciudad + ' · emitida ' + inv.emitida + ' · vence ' + inv.vence + '</div>' +
+        '<div class="meta">' + inv.ciudad + ' · desde ' + inv.emitida + ' · vence ' + inv.vence + '</div>' +
         '<div class="link">' + inv.link + '</div>' +
         '<div class="acc">' +
         '<button class="btn mini" data-copiar="' + i + '" type="button">Copiar link</button>' +
@@ -121,34 +116,25 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
     }).join('');
   };
 
-  $('ciudad').addEventListener('change', () => {
-    $('cajaOtra').hidden = $('ciudad').value !== 'otra';
-  });
-
   $('generar').addEventListener('click', () => {
-    const val = $('ciudad').value;
-    let nombre, code;
-    if (val === 'otra') {
-      nombre = $('otra').value.trim();
-      if (!nombre) { $('msgGen').className = 'msg err'; $('msgGen').textContent = 'Escribe la ciudad.'; return; }
-      code = codigo(nombre);
-    } else {
-      nombre = CIUDADES[val];
-      code = val;
-    }
+    const nombre = $('ciudad').value.trim();
+    if (!nombre) { $('msgGen').className = 'msg err'; $('msgGen').textContent = 'Escribe la ciudad.'; return; }
 
-    const ahora = new Date();
-    let vence = new Date(ahora.getTime() + 48*3600*1000);
-    if (vence > TOPE) vence = TOPE;
+    const ini = new Date($('inicio').value);
+    const fin = new Date($('vence').value);
+    if (isNaN(ini) || isNaN(fin)) { $('msgGen').className = 'msg err'; $('msgGen').textContent = 'Pon la fecha y la hora de inicio y de caducidad.'; return; }
+    if (fin <= ini) { $('msgGen').className = 'msg err'; $('msgGen').textContent = 'La caducidad tiene que ser después del inicio.'; return; }
 
-    const folio = 'INV-' + code + '-' + dos(ahora.getDate()) + dos(ahora.getMonth()+1) + '-' + dos(Math.floor(Math.random()*100));
-    const link = BASE + '?c=' + code.toLowerCase() + '&d=' + ahora.toISOString().slice(0,10) + '&f=' + folio;
+    const code = codigo(nombre);
+    const folio = 'INV-' + code + '-' + dos(ini.getDate()) + dos(ini.getMonth()+1) + '-' + dos(Math.floor(Math.random()*100));
+    const link = BASE + '?c=' + code.toLowerCase() + '&d=' + ini.toISOString().slice(0,10) + '&f=' + folio + '&i=' + ini.getTime() + '&x=' + fin.getTime();
 
     const inv = {
       folio: folio,
       ciudad: nombre,
-      emitida: dos(ahora.getDate()) + '-' + dos(ahora.getMonth()+1) + ' ' + dos(ahora.getHours()) + ':' + dos(ahora.getMinutes()),
-      vence: dos(vence.getDate()) + '-' + dos(vence.getMonth()+1) + ' ' + dos(vence.getHours()) + ':' + dos(vence.getMinutes()),
+      emitida: dos(ini.getDate()) + '-' + dos(ini.getMonth()+1) + ' ' + dos(ini.getHours()) + ':' + dos(ini.getMinutes()),
+      vence: dos(fin.getDate()) + '-' + dos(fin.getMonth()+1) + ' ' + dos(fin.getHours()) + ':' + dos(fin.getMinutes()),
+      fin: fin.toISOString(),
       link: link,
       cerrada: false
     };
@@ -161,7 +147,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
     $('msgGen').textContent = 'Invitación creada: ' + folio;
     $('recien').innerHTML = '<div class="card nuevo">' +
       '<div class="folio">' + folio + '</div>' +
-      '<div class="meta">' + nombre + ' · vence ' + inv.vence + '</div>' +
+     '<div class="meta">' + nombre + ' · desde ' + inv.emitida + ' · vence ' + inv.vence + '</div>' +
       '<div class="link">' + link + '</div>' +
       '<div class="acc"><button class="btn mini" id="copiarNuevo" type="button">Copiar link</button>' +
       '<a class="btn mini ghost" href="https://wa.me/?text=' + encodeURIComponent('Hola, te mando la invitación: ' + link) + '" target="_blank" rel="noopener">Mandar</a></div></div>';
@@ -190,6 +176,10 @@ input:focus,select:focus{outline:none;border-color:var(--gold)}
     if (x) { lista[+x.dataset.cerrar].cerrada = true; guardar(lista); pintar(); }
     if (b) { lista.splice(+b.dataset.borrar, 1); guardar(lista); pintar(); }
   });
+
+ const ahoraPref = new Date();
+  $('inicio').value = paraInput(ahoraPref);
+  $('vence').value = paraInput(new Date(ahoraPref.getTime() + 48*3600*1000));
 
   $('entrar').addEventListener('click', () => {
     if ($('clave').value.trim() !== CLAVE) {
