@@ -32,6 +32,8 @@ b{color:var(--fg)}
 .fechas b{font-size:13px;color:var(--gold-hi)}
 .cont{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 0;padding:10px;border-radius:10px;background:rgba(200,162,78,.1);border:1px solid var(--line-g);font-size:13px;color:var(--gold-hi)}
 .cont b{font-variant-numeric:tabular-nums;font-size:15px;color:#fff}
+.cont.cad{background:rgba(240,104,74,.1);border-color:#5c2a25;color:#f0a396}
+.cad{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(240,104,74,.1);border:1px solid #5c2a25;font-size:13px;color:#f0c0b4}
 .bloque{margin-top:26px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
 .who{display:flex;gap:12px;align-items:center}
@@ -112,7 +114,8 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-si
       <div><span>Emitida</span><b id="emitida">—</b></div>
       <div><span>Responde antes de</span><b id="vence">—</b></div>
     </div>
-    <div class="cont">Quedan <b id="reloj">48:00:00</b> para responder</div>
+   <div class="cont" id="cajaReloj">Quedan <b id="reloj">48:00:00</b> <span id="txtReloj">para responder</span></div>
+    <div class="cad" id="cartelCad" hidden>Esta invitación caducó. Puedes pedir el próximo cupo de <b id="ciudadCad"></b> y te aviso cuando se libere.</div>
   </div>
 
   <section class="bloque">
@@ -208,8 +211,8 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-si
 <div class="exito" id="exito">
   <div class="in">
     <img src="sello.png" alt="" style="width:96px;height:96px;border-radius:50%">
-    <h2>Cupo reservado en <span id="ciudadExito">Iquique</span></h2>
-    <p>Guardé tu lugar hasta el 20 de diciembre. Sigue estos pasos y quedas publicado.</p>
+    <h2 id="tituloExito">Cupo reservado en <span id="ciudadExito">Iquique</span></h2>
+    <p id="textoExito">Guardé tu lugar hasta el 20 de diciembre. Sigue estos pasos y quedas publicado.</p>
     <div class="pasos">
       <div class="paso"><b>1</b><span>Me escribes por WhatsApp desde el botón de abajo.</span></div>
       <div class="paso"><b>2</b><span>Te paso los datos para los 20.000.</span></div>
@@ -226,40 +229,76 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-si
 (function(){
   const WA = '56939229459';
   const CIUDADES = { iqq:'Iquique', antf:'Antofagasta', stgo:'Santiago', lser:'La Serena' };
-  const param = (new URLSearchParams(location.search).get('c') || 'iqq').toLowerCase();
-  const ciudad = CIUDADES[param] || (param.charAt(0).toUpperCase() + param.slice(1));
-  const folio = 'INV-' + param.toUpperCase().slice(0,4) + '-01';
+  const qs = new URLSearchParams(location.search);
 
   const dos = n => String(n).padStart(2,'0');
   const fecha = d => dos(d.getDate()) + '-' + dos(d.getMonth()+1) + '-' + d.getFullYear();
   const hora = d => dos(d.getHours()) + ':' + dos(d.getMinutes());
 
+  const param = (qs.get('c') || 'iqq').toLowerCase();
+  const ciudad = CIUDADES[param] || (param.charAt(0).toUpperCase() + param.slice(1));
+  const folioParam = qs.get('f');
+  const iniParam = parseInt(qs.get('i') || '', 10);
+  const finParam = parseInt(qs.get('x') || '', 10);
+
   const ahora = new Date();
-  const vence = new Date(ahora.getTime() + 48*3600*1000);
+  const inicio = isNaN(iniParam) ? ahora : new Date(iniParam);
+  const vence = isNaN(finParam) ? new Date(ahora.getTime() + 48*3600*1000) : new Date(finParam);
+  const folio = folioParam || ('INV-' + param.toUpperCase().slice(0,4) + '-' + dos(inicio.getDate()) + dos(inicio.getMonth()+1));
 
   document.getElementById('ciudad').textContent = ciudad;
   document.getElementById('ciudadMock').textContent = ciudad;
   document.getElementById('ciudadExito').textContent = ciudad;
+  document.getElementById('ciudadCad').textContent = ciudad;
   document.getElementById('folio').textContent = folio;
-  document.getElementById('emitida').textContent = fecha(ahora);
+  document.getElementById('emitida').textContent = fecha(inicio) + ' ' + hora(inicio);
   document.getElementById('vence').textContent = fecha(vence) + ' ' + hora(vence);
 
   const reloj = document.getElementById('reloj');
-  const tic = () => {
-    const r = vence - new Date();
-    if (r <= 0) { reloj.textContent = 'expirada'; return; }
-    const s = Math.floor(r/1000);
-    reloj.textContent = dos(Math.floor(s/3600)) + ':' + dos(Math.floor(s%3600/60)) + ':' + dos(s%60);
-  };
-  tic(); setInterval(tic, 1000);
+  const txtReloj = document.getElementById('txtReloj');
+  let caducada = false;
 
   const msjSi = 'Hola Master CHL, acepto la invitación ' + folio + '. Quiero ser vendedor del robot en ' + ciudad + '.';
   const msjNo = 'Hola Master CHL, gracias por la invitación ' + folio + '. Por ahora no puedo ser vendedor en ' + ciudad + '.';
+  const msjEspera = 'Hola Master CHL, la invitación ' + folio + ' de ' + ciudad + ' caducó. Quiero entrar a la lista de espera para el próximo cupo.';
   const link = t => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+
+  const aplicarCaducada = () => {
+    reloj.textContent = 'caducada';
+    txtReloj.textContent = '';
+    document.getElementById('cajaReloj').classList.add('cad');
+    document.getElementById('cartelCad').hidden = false;
+    document.getElementById('tituloExito').textContent = 'Lista de espera en ' + ciudad;
+    document.getElementById('textoExito').textContent = 'El plazo de esta invitación terminó. Te anoto para el próximo cupo que se libere y te aviso cuando lo tenga.';
+    document.getElementById('waExito').href = link(msjEspera);
+    ['si','si2'].forEach(id => {
+      const a = document.getElementById(id);
+      a.textContent = 'Entrar a la lista de espera';
+      a.href = link(msjEspera);
+    });
+  };
+
+  const caducar = () => {
+    if (caducada) return;
+    caducada = true;
+    aplicarCaducada();
+  };
+
+  const tic = () => {
+    const ahoraTic = new Date();
+    if (ahoraTic >= vence) { caducar(); return; }
+    const ref = ahoraTic < inicio ? inicio : vence;
+    const s = Math.floor((ref - ahoraTic)/1000);
+    reloj.textContent = dos(Math.floor(s/3600)) + ':' + dos(Math.floor(s%3600/60)) + ':' + dos(s%60);
+    txtReloj.textContent = ahoraTic < inicio ? 'para que abra' : 'para responder';
+  };
+  tic(); setInterval(tic, 1000);
 
   ['si','si2'].forEach(id => document.getElementById(id).href = link(msjSi));
   ['no','no2'].forEach(id => document.getElementById(id).href = link(msjNo));
   document.getElementById('waExito').href = link(msjSi);
+
+  if (caducada) aplicarCaducada();
 
   const conf = document.getElementById('conf');
   const colores = ['#c8a24e','#f3e0b0','#5bd12f','#ffffff'];
