@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Generador de invitaciones · Master CHL</title>
+<meta name="theme-color" content="#0a0c0a">
+<style>
+:root{--bg:#0a0c0a;--panel:#131813;--panel-2:#1a2018;--line:#2a3327;--line-g:#5a441c;--fg:#eef3ea;--muted:#a3b09c;--brand:#5bd12f;--brand-ink:#08130a;--gold:#c8a24e;--gold-hi:#f3e0b0;--bad:#f0684a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;padding:0 16px 40px}
+h1{font-size:22px;letter-spacing:-.4px;margin:18px 0 4px}
+h2{font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}
+p{font-size:14px;color:var(--muted);margin:0 0 12px}
+.wrap{max-width:560px;margin:0 auto}
+label{display:block;font-size:12px;color:var(--muted);margin:14px 0 6px}
+input,select{width:100%;background:var(--panel-2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;font:inherit;font-size:16px}
+input:focus,select:focus{outline:none;border-color:var(--gold)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#160c02;border:0;border-radius:11px;padding:14px;min-height:50px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;width:100%;margin-top:12px;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line-g)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold);filter:none}
+.btn.mini{min-height:40px;padding:8px 12px;font-size:13px;margin:0;width:auto;border-radius:9px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.nuevo{border-color:var(--line-g);background:linear-gradient(160deg,rgba(200,162,78,.1),rgba(10,12,10,.5))}
+.folio{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--gold-hi)}
+.link{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--muted);word-break:break-all;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:8px}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.meta{font-size:12px;color:var(--muted)}
+.pill{font-size:10px;letter-spacing:.5px;text-transform:uppercase;font-weight:600;border-radius:99px;padding:3px 9px;border:1px solid}
+.pill.ok{color:#8fe06a;border-color:#2f5a1e;background:#12210c}
+.pill.bad{color:#f0b23c;border-color:#5a441c;background:#221a0b}
+.pill.off{color:#f0a396;border-color:#5c2a25;background:#22100d}
+.acc{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.msg{font-size:13px;min-height:18px;color:var(--brand);margin-top:10px}
+.msg.err{color:var(--bad)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="candado">
+    <h1>Generador de invitaciones</h1>
+    <p>Pon la clave para entrar.</p>
+    <label for="clave">Clave</label>
+    <input id="clave" type="password" autocomplete="current-password" placeholder="Clave">
+    <button class="btn" id="entrar" type="button">Entrar</button>
+    <p class="msg" id="msgClave"></p>
+  </section>
+
+  <section id="app" hidden>
+    <h1>Nueva invitación</h1>
+    <p>Cada link vence a las 48 horas o el 20 de diciembre, lo que llegue primero.</p>
+
+    <label for="ciudad">Ciudad</label>
+    <select id="ciudad">
+      <option value="iqq">Iquique</option>
+      <option value="antf">Antofagasta</option>
+      <option value="stgo">Santiago</option>
+      <option value="lser">La Serena</option>
+      <option value="otra">Otra ciudad</option>
+    </select>
+
+    <div id="cajaOtra" hidden>
+      <label for="otra">Nombre de la ciudad</label>
+      <input id="otra" type="text" maxlength="30" placeholder="Ej: Concepción">
+    </div>
+
+    <button class="btn" id="generar" type="button">Generar invitación</button>
+    <p class="msg" id="msgGen"></p>
+
+    <div id="recien"></div>
+
+    <h2>Emitidas</h2>
+    <div id="lista"></div>
+    <button class="btn ghost" id="salir" type="button" style="margin-top:22px">Cerrar sesión</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const CLAVE = 'master2026';
+  const BASE = new URL('invitacion.html', location.href).href;
+  const LS = 'chl_inv';
+  const TOPE = new Date('2026-12-20T23:59:00');
+  const CIUDADES = { iqq:'Iquique', antf:'Antofagasta', stgo:'Santiago', lser:'La Serena' };
+
+  const $ = id => document.getElementById(id);
+  const dos = n => String(n).padStart(2,'0');
+
+  const leer = () => { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch(e){ return []; } };
+  const guardar = l => localStorage.setItem(LS, JSON.stringify(l));
+
+  const codigo = txt => txt.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z]/g,'').toUpperCase().slice(0,4) || 'OTRA';
+
+  const estado = inv => {
+    if (inv.cerrada) return 'off';
+    if (new Date(inv.vence) < new Date()) return 'bad';
+    return 'ok';
+  };
+  const etiqueta = e => e === 'ok' ? 'activa' : (e === 'bad' ? 'vencida' : 'cerrada');
+
+  const pintar = () => {
+    const lista = leer();
+    if (!lista.length) { $('lista').innerHTML = '<p>Sin invitaciones todavía.</p>'; return; }
+    $('lista').innerHTML = lista.map((inv, i) => {
+      const e = estado(inv);
+      return '<div class="card">' +
+        '<div class="fila"><span class="folio">' + inv.folio + '</span><span class="pill ' + e + '">' + etiqueta(e) + '</span></div>' +
+        '<div class="meta">' + inv.ciudad + ' · emitida ' + inv.emitida + ' · vence ' + inv.vence + '</div>' +
+        '<div class="link">' + inv.link + '</div>' +
+        '<div class="acc">' +
+        '<button class="btn mini" data-copiar="' + i + '" type="button">Copiar link</button>' +
+        '<a class="btn mini ghost" href="https://wa.me/?text=' + encodeURIComponent('Hola, te mando la invitación: ' + inv.link) + '" target="_blank" rel="noopener">Mandar</a>' +
+        (inv.cerrada ? '' : '<button class="btn mini ghost" data-cerrar="' + i + '" type="button">Cerrar</button>') +
+        '<button class="btn mini ghost" data-borrar="' + i + '" type="button">Borrar</button>' +
+        '</div></div>';
+    }).join('');
+  };
+
+  $('ciudad').addEventListener('change', () => {
+    $('cajaOtra').hidden = $('ciudad').value !== 'otra';
+  });
+
+  $('generar').addEventListener('click', () => {
+    const val = $('ciudad').value;
+    let nombre, code;
+    if (val === 'otra') {
+      nombre = $('otra').value.trim();
+      if (!nombre) { $('msgGen').className = 'msg err'; $('msgGen').textContent = 'Escribe la ciudad.'; return; }
+      code = codigo(nombre);
+    } else {
+      nombre = CIUDADES[val];
+      code = val;
+    }
+
+    const ahora = new Date();
+    let vence = new Date(ahora.getTime() + 48*3600*1000);
+    if (vence > TOPE) vence = TOPE;
+
+    const folio = 'INV-' + code + '-' + dos(ahora.getDate()) + dos(ahora.getMonth()+1) + '-' + dos(Math.floor(Math.random()*100));
+    const link = BASE + '?c=' + code.toLowerCase() + '&d=' + ahora.toISOString().slice(0,10) + '&f=' + folio;
+
+    const inv = {
+      folio: folio,
+      ciudad: nombre,
+      emitida: dos(ahora.getDate()) + '-' + dos(ahora.getMonth()+1) + ' ' + dos(ahora.getHours()) + ':' + dos(ahora.getMinutes()),
+      vence: dos(vence.getDate()) + '-' + dos(vence.getMonth()+1) + ' ' + dos(vence.getHours()) + ':' + dos(vence.getMinutes()),
+      link: link,
+      cerrada: false
+    };
+
+    const lista = leer();
+    lista.unshift(inv);
+    guardar(lista);
+
+    $('msgGen').className = 'msg';
+    $('msgGen').textContent = 'Invitación creada: ' + folio;
+    $('recien').innerHTML = '<div class="card nuevo">' +
+      '<div class="folio">' + folio + '</div>' +
+      '<div class="meta">' + nombre + ' · vence ' + inv.vence + '</div>' +
+      '<div class="link">' + link + '</div>' +
+      '<div class="acc"><button class="btn mini" id="copiarNuevo" type="button">Copiar link</button>' +
+      '<a class="btn mini ghost" href="https://wa.me/?text=' + encodeURIComponent('Hola, te mando la invitación: ' + link) + '" target="_blank" rel="noopener">Mandar</a></div></div>';
+    $('copiarNuevo').addEventListener('click', () => copiar(link, $('msgGen')));
+
+    pintar();
+  });
+
+  const copiar = async (texto, donde) => {
+    try {
+      await navigator.clipboard.writeText(texto);
+      donde.className = 'msg';
+      donde.textContent = 'Link copiado.';
+    } catch(e) {
+      donde.className = 'msg err';
+      donde.textContent = 'No se pudo copiar. Mantén apretado el link y cópialo a mano.';
+    }
+  };
+
+  $('lista').addEventListener('click', e => {
+    const c = e.target.closest('[data-copiar]');
+    const x = e.target.closest('[data-cerrar]');
+    const b = e.target.closest('[data-borrar]');
+    const lista = leer();
+    if (c) copiar(lista[+c.dataset.copiar].link, $('msgGen'));
+    if (x) { lista[+x.dataset.cerrar].cerrada = true; guardar(lista); pintar(); }
+    if (b) { lista.splice(+b.dataset.borrar, 1); guardar(lista); pintar(); }
+  });
+
+  $('entrar').addEventListener('click', () => {
+    if ($('clave').value.trim() !== CLAVE) {
+      $('msgClave').className = 'msg err';
+      $('msgClave').textContent = 'Clave incorrecta.';
+      return;
+    }
+    sessionStorage.setItem('chl_inv_ok', '1');
+    abrir();
+  });
+
+  const abrir = () => {
+    $('candado').hidden = true;
+    $('app').hidden = false;
+    pintar();
+  };
+
+  $('salir').addEventListener('click', () => {
+    sessionStorage.removeItem('chl_inv_ok');
+    $('app').hidden = true;
+    $('candado').hidden = false;
+    $('clave').value = '';
+  });
+
+  if (sessionStorage.getItem('chl_inv_ok') === '1') abrir();
+})();
+</script>
+</body>
+</html>
