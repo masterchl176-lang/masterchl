@@ -34,6 +34,13 @@ b{color:var(--fg)}
 .cont b{font-variant-numeric:tabular-nums;font-size:15px;color:#fff}
 .cont.cad{background:rgba(240,104,74,.1);border-color:#5c2a25;color:#f0a396}
 .cad{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(240,104,74,.1);border:1px solid #5c2a25;font-size:13px;color:#f0c0b4}
+.caduco{position:fixed;inset:0;z-index:60;display:none;place-items:center;text-align:center;padding:28px 20px;background:radial-gradient(circle at 50% 20%,rgba(240,104,74,.18),transparent 60%),#070907}
+.caduco.on{display:grid}
+.caduco .in{max-width:460px}
+.caduco .sello2{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;border:2px dashed #b3402a;color:#f0a396;font-size:44px}
+.caduco h2{font-size:clamp(30px,9vw,44px);letter-spacing:-1px;color:#f0c0b4;margin:0 0 10px;line-height:1.05}
+.caduco p{font-size:14.5px;color:var(--muted)}
+.caduco .f2{margin-top:16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--gold-hi);letter-spacing:.5px}
 .bloque{margin-top:26px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
 .who{display:flex;gap:12px;align-items:center}
@@ -235,11 +242,21 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-si
     <button class="btn ghost" id="cerrarExito" type="button" style="margin-top:8px">Volver</button>
   </div>
 </div>
+<div class="caduco" id="caduco">
+  <div class="in">
+    <div class="sello2">✕</div>
+    <h2>Enlace caducado</h2>
+    <p>Esta invitación ya no está disponible. Pídele un link nuevo al Master CHL.</p>
+    <div class="f2"><span id="folioCad"></span> · <span id="ciudadCad2"></span></div>
+  </div>
+</div>
 <div class="conf" id="conf"></div>
 
 <script>
 (function(){
   const WA = '56939229459';
+  const SB = 'https://srmtecyklxtroqozdmyr.supabase.co';
+  const KEY = 'sb_publishable_2ZbYLZfBjSk4BB9mymnmSA_tVFESXks';
   const CIUDADES = { iqq:'Iquique', antf:'Antofagasta', stgo:'Santiago', lser:'La Serena' };
   const qs = new URLSearchParams(location.search);
 
@@ -282,6 +299,10 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-si
     txtReloj.textContent = '';
     document.getElementById('cajaReloj').classList.add('cad');
     document.getElementById('cartelCad').hidden = false;
+    document.getElementById('folioCad').textContent = folio;
+    document.getElementById('ciudadCad2').textContent = ciudad;
+    document.getElementById('caduco').classList.add('on');
+    document.body.style.overflow = 'hidden';
     document.getElementById('tituloExito').textContent = 'Lista de espera en ' + ciudad;
     document.getElementById('textoExito').textContent = 'El plazo de esta invitación terminó. Te anoto para el próximo cupo que se libere y te aviso cuando lo tenga.';
     document.getElementById('waExito').href = link(msjEspera);
@@ -312,8 +333,12 @@ footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-si
   ['no','no2'].forEach(id => document.getElementById(id).href = link(msjNo));
   document.getElementById('waExito').href = link(msjSi);
 
-  if (caducada) aplicarCaducada();
+ if (caducada) aplicarCaducada();
 
+  fetch(SB + '/rest/v1/invitaciones_muertas?folio=eq.' + encodeURIComponent(folio) + '&select=folio', { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
+    .then(r => r.ok ? r.json() : [])
+    .then(a => { if (Array.isArray(a) && a.length) caducar(); })
+    .catch(() => {});
   const conf = document.getElementById('conf');
   const colores = ['#c8a24e','#f3e0b0','#5bd12f','#ffffff'];
   const lluvia = () => {
